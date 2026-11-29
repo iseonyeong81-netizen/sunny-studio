@@ -97,12 +97,14 @@ select:focus,input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 
 .check span{line-height:1.5}
 .hintline{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--muted)}
 .hintline b{color:var(--body)}
-details.adv{border-top:1px solid var(--line2);margin-top:14px;padding-top:12px}
-details.adv summary{font-size:12.5px;font-weight:700;color:var(--body);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.adv{border:1px solid var(--line2);background:#F7F8FA;border-radius:12px;margin-top:14px;padding:0 12px}
+details.adv summary{font-size:12.5px;font-weight:700;color:var(--body);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:11px 0}
 details.adv summary::-webkit-details-marker{display:none}
 details.adv summary:after{content:"＋";font-size:13px;color:var(--muted);font-weight:600}
 details.adv[open] summary:after{content:"－"}
+details.adv[open] summary{border-bottom:1px solid var(--line2)}
 details.adv .field{margin-top:14px}
+details.adv .field:last-child{padding-bottom:14px}
 
 /* ---------- result: money ---------- */
 .res{background:linear-gradient(160deg,#0A1628,#122740 70%,#17334F);color:#fff;border-radius:18px;padding:20px 17px 17px;margin:16px 0 12px;
@@ -586,7 +588,7 @@ details.adv .field{margin-top:14px}
     // 출생연도
     var b = $("birth"), opts = [];
     for(var y = thisYear - 18; y >= 1975; y--){
-      opts.push('<option value="'+y+'"'+(y===S.birth?' selected':'')+'>'+y+'년 ('+(thisYear-y)+'세)</option>');
+      opts.push('<option value="'+y+'"'+(y===S.birth?' selected':'')+'>'+y+'년</option>');
     }
     b.innerHTML = opts.join("");
 
@@ -679,6 +681,9 @@ details.adv .field{margin-top:14px}
     $("rateNote").textContent = "A$1 = " + Math.round(S.rate).toLocaleString("ko-KR") + "원";
     $("rateSub").innerHTML = "오늘 환율은 <b>" + RATE_TODAY.toFixed(2) + "원</b>입니다. 환율이 10원 오르면 총액이 약 " + krwS(d.total * 10) + " 늘어납니다.";
     $("tuitionNote").textContent = S.sch > 0 ? "장학금 " + pct(S.sch) + " 반영" : "장학금 없음";
+    $("prHint").innerHTML = S.pr
+      ? "485 <b>" + aud(PR_485) + "</b> + 189 <b>" + aud(PR_189) + "</b> + 심사·검진 <b>" + aud(PR_ASSESS) + "</b> = <b>" + aud(PR_485+PR_189+PR_ASSESS) + "</b>을 총액에 더했습니다. 485는 호주 안에서 신청해 A$1,500이 붙은 금액이에요."
+      : "켜면 졸업 직후 485 <b>" + aud(PR_485) + "</b> + 영주권 189 <b>" + aud(PR_189) + "</b> + 심사·검진 <b>" + aud(PR_ASSESS) + "</b> = <b>" + aud(PR_485+PR_189+PR_ASSESS) + "</b>이 더해집니다.";
     $("schSub").innerHTML = S.sch > 0
       ? "학비에서 " + pct(S.sch) + "를 뺀 값으로 계산합니다. 실제 장학금은 성적·국가 쿼터에 따라 달라지니 오퍼에서 확인하세요."
       : "SCU 간호석사(GE)는 2027년 등록금 통합할인 대상에서 빠져 있습니다. 장학금 0으로 잡는 게 안전해요.";
@@ -823,7 +828,7 @@ details.adv .field{margin-top:14px}
     }
     if(S.owned * 10000 / Math.max(1,S.rate) < d.visaNeed){
       list.push({ p:88, t:"비자 재정증빙 하한에 아직 못 미칩니다",
-        b:"500 비자는 학비 1년 + 생활비 A$29,710 + 여행비 A$2,000을 계좌로 보여줘야 합니다. 지금 보유 자금은 " + aud(S.owned*10000/S.rate) + "으로, 하한 " + aud(d.visaNeed) + "까지 " + aud(d.visaNeed - S.owned*10000/S.rate) + " 남았습니다.",
+        b:"500 비자는 학비 1년 + 생활비 A$29,710 + 여행비 A$2,000을 계좌로 보여줘야 합니다. 현재 보유 자금은 " + aud(S.owned*10000/S.rate) + "이고, 하한 " + aud(d.visaNeed) + "까지 " + aud(d.visaNeed - S.owned*10000/S.rate) + " 모자랍니다.",
         a:"잔고는 3개월 이상 유지돼야 하고, 단일 캡처보다 자금 형성 과정(거래내역)이 필요합니다." });
     }
     if(S.eng === 10){
