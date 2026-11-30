@@ -908,7 +908,7 @@
     chart.innerHTML = vals.map((v, i) => {
       const h = Math.max(3, Math.round(v / max * 92));
       const hit = g.target && v >= g.target;
-      return '<div class="b"><i class="' + (hit ? "hit" : "") + '" style="height:' + h + 'px"></i><span>' + (i) + '</span></div>';
+      return '<div class="b"><i class="' + (hit ? "hit" : "") + '" style="height:' + h + 'px"></i><span>' + (i + 1) + '</span></div>';
     }).join("");
     const last = vals[11];
     const pct = g.target ? (last / g.target) * 100 : 0;
