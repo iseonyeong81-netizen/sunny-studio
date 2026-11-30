@@ -202,6 +202,12 @@ details.adv .field:last-child{padding-bottom:14px}
 .btn.b{background:linear-gradient(135deg,#E4BC5A,#C79A2E);color:#2A1E00;border:1px solid #B98D25}
 .btn.b .lbl small{color:#5A4308}
 .btn .price{font-size:12px;font-weight:800;white-space:nowrap;background:rgba(42,30,0,.12);padding:4px 8px;border-radius:7px}
+.cta .bridge{margin:14px 0 7px;font-size:11px;font-weight:700;color:#8CA1B9;letter-spacing:-.01em}
+.btn.c{background:rgba(228,188,90,.07);border:1px solid rgba(228,188,90,.3);color:#F2E2BC;margin-bottom:6px}
+.btn.c .lbl small{color:#A9BACD}
+.btn.c .price{background:rgba(228,188,90,.18);color:#F6E7BE}
+.btn.c .tag{display:inline-block;vertical-align:2px;margin-right:6px;padding:2px 6px;border-radius:5px;background:var(--gold-bright);color:#2A1E00;font-size:9.5px;font-weight:800;letter-spacing:.02em}
+.cta .fine{margin:0;font-size:10.5px;line-height:1.6;color:#7E93AB}
 .btn:active{transform:translateY(1px)}
 .tools{display:flex;gap:7px;margin-top:4px}
 .tools button{flex:1;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#CAD8E8;border-radius:10px;padding:9px;font-size:11.5px;font-weight:700}
@@ -478,6 +484,11 @@ details.adv .field:last-child{padding-bottom:14px}
       <a class="btn b" href="https://litt.ly/economicfreedom/sale/0lQ0aPR" target="_blank" rel="noopener">
         <span class="lbl">유학원 없이 준비한 1차 데이터 코어 킷<small>실지출·서류·타임라인 정리</small></span><span class="price">59,000원</span>
       </a>
+      <p class="bridge">내 조건이 남들과 달라서, 하나씩 물어볼 사람이 필요하다면</p>
+      <a class="btn c" href="https://litt.ly/economicfreedom/sale/rsx0lyf" target="_blank" rel="noopener">
+        <span class="lbl"><span class="tag">5명 한정</span>호주 RN 패스 클럽<small>1:1 질문 · 요건 변경 실시간 반영 · 코어 킷 포함</small></span><span class="price">290,000원</span>
+      </a>
+      <p class="fine">코어 킷을 이미 사셨다면 결제 전에 알려 주세요. 확인 후 차액으로 안내드립니다.</p>
       <div class="tools">
         <button id="copyBtn">결과 요약 복사</button>
         <button id="shareBtn">공유하기</button>
@@ -993,7 +1004,8 @@ details.adv .field:last-child{padding-bottom:14px}
       Array.prototype.map.call(document.querySelectorAll(".risk .rt"), function(x, i){ return (i+1) + ". " + x.textContent; }).join("\n"),
       "",
       "무료 체크리스트: https://litt.ly/economicfreedom/sale/UOZETXp",
-      "코어 킷(59,000원): https://litt.ly/economicfreedom/sale/0lQ0aPR"
+      "코어 킷(59,000원): https://litt.ly/economicfreedom/sale/0lQ0aPR",
+      "패스 클럽(290,000원 · 5명 한정): https://litt.ly/economicfreedom/sale/rsx0lyf"
     ];
     if(S.owned > 0) lines.splice(4, 0, "보유 자금: " + krwS(S.owned*10000));
     return lines.join("\n");
