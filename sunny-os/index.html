@@ -1161,7 +1161,18 @@
       const el = e.target;
       if(el.dataset.inc === "kind"){
         const item = state.cf.incomes.find(r => r.id === el.dataset.id);
-        if(item){ item.kind = el.value; save(true); renderIncList(); renderCash(); renderGoal(); renderProjection(); }
+        if(item){
+          item.kind = el.value;
+          // 유형을 바꿔도 금액이 사라지지 않게 서로 환산해 둔다
+          if(item.kind === "hourly" && !item.rate && (item.amount || 0) > 0){
+            item.hours = item.hours || 40;
+            item.rate = Math.max(1, Math.round((item.amount / (52/12)) / (item.hours) / 100) * 100);
+          }
+          if(item.kind === "fixed" && !item.amount && (item.rate || 0) > 0){
+            item.amount = Math.round(incomeMonthly({ kind: "hourly", rate: item.rate, hours: item.hours || 40 }) / 1000) * 1000;
+          }
+          save(true); renderIncList(); renderCash(); renderGoal(); renderProjection();
+        }
         return;
       }
       if(el.dataset.ms === "status"){ onMsField(el); return; }
