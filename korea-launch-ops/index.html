@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny — Korea launch audits for English-first products</title>
+<meta name="description" content="Async Korea market execution for teams that ship in English. Fixed-scope audits of your Korean sign-up, onboarding, checkout and support flows, Korean harm-keyword coverage, and Australian admissions funnels for Korean students. No meetings.">
+<meta name="author" content="Sunny">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your product works in English. Does it work for Koreans on day one?">
+<meta property="og:description" content="Async Korea market execution and audits by Sunny. Zero meetings. Three-business-day turnaround. Written deliverables you can forward to your team.">
+<meta property="og:locale" content="en">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316181d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f6f3ee' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f3ee; --surface:#fffdf9; --surface-2:#efeae2; --ink:#15171c; --muted:#5c616b;
+    --line:#dcd6cc; --line-strong:#b9b2a6; --accent:#a63b25; --accent-ink:#8c2f1c;
+    --accent-soft:#f3e2dc; --good:#1f5b45; --shadow:0 1px 2px rgba(20,23,28,.04),0 12px 32px -18px rgba(20,23,28,.35);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --max:1080px;
+  }
+  html[data-theme="dark"], html[data-theme="auto"]:where(.no-js){
+    --bg:#101216; --surface:#171a20; --surface-2:#1e222a; --ink:#ece8e1; --muted:#9ba2ad;
+    --line:#2a2f38; --line-strong:#3d444f; --accent:#e0704f; --accent-ink:#f08a6c;
+    --accent-soft:#2b1d18; --good:#7fbfa4; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9);
+  }
+  html[data-theme="dark"]{ --bg:#101216; --surface:#171a20; --surface-2:#1e222a; --ink:#ece8e1; --muted:#9ba2ad;
+    --line:#2a2f38; --line-strong:#3d444f; --accent:#e0704f; --accent-ink:#f08a6c; --accent-soft:#2b1d18;
+    --good:#7fbfa4; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9); }
+  @media (prefers-color-scheme: dark){
+    html[data-theme="auto"]{ --bg:#101216; --surface:#171a20; --surface-2:#1e222a; --ink:#ece8e1; --muted:#9ba2ad;
+      --line:#2a2f38; --line-strong:#3d444f; --accent:#e0704f; --accent-ink:#f08a6c; --accent-soft:#2b1d18;
+      --good:#7fbfa4; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.14;margin:0}
+  h1{font-size:clamp(2.15rem,5.2vw,3.7rem)}
+  h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+  h3{font-size:1.18rem;line-height:1.3;letter-spacing:0}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  a:hover{color:var(--accent-ink)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* header */
+  header{position:sticky;top:0;z-index:40;backdrop-filter:saturate(140%) blur(10px);
+    background:color-mix(in srgb, var(--bg) 86%, transparent);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:18px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.06rem;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  .brand .mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--ink);color:var(--bg);
+    font-size:.95rem;line-height:1}
+  .nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+  .nav a{font-size:.86rem;text-decoration:none;color:var(--muted)}
+  .nav a:hover{color:var(--ink)}
+  @media (max-width:860px){ .nav a.hide-sm{display:none} }
+  @media (max-width:560px){
+    .bar{height:56px;gap:10px}
+    .brand{font-size:.98rem}
+    .brand .label{display:none}
+    .nav{gap:10px}
+    .nav a.btn{padding:8px 12px;font-size:.8rem}
+    body{font-size:16px}
+    .term{padding:18px}
+  }
+  .toggle{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--muted);
+    border-radius:999px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;font-size:.9rem}
+  .toggle:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:3px;
+    font-size:.94rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-primary:hover{background:var(--accent);color:#fff}
+  .btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+  .btn-sm{padding:9px 14px;font-size:.84rem}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* hero */
+  .hero{padding:clamp(48px,8vw,96px) 0 clamp(36px,5vw,64px)}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:clamp(28px,5vw,64px);align-items:start}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} }
+  .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .hero p.lede{font-size:clamp(1.02rem,1.6vw,1.17rem);color:var(--muted);max-width:34em;margin:20px 0 0}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .micro{margin-top:16px;font-size:.82rem;color:var(--muted)}
+  .term{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px}
+  .term .label{margin-bottom:14px}
+  .term dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+  .term .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+  .term .row:last-child{border-bottom:0}
+  .term .row dt{color:var(--muted)}
+  .term .row dd{margin:0;font-weight:600;text-align:right}
+  .term .foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+
+  /* sections */
+  section{padding:clamp(44px,6vw,78px) 0}
+  .sec-head{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:38px}
+  @media (max-width:820px){ .sec-head{grid-template-columns:1fr;margin-bottom:28px} }
+  .sec-head h2{max-width:22em}
+  .prose{max-width:38em}
+  .prose p{color:var(--muted)}
+  .prose p strong{color:var(--ink);font-weight:600}
+
+  /* offers */
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:980px){ .offers{grid-template-columns:1fr} }
+  .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);padding:26px 24px 22px;position:relative}
+  .card.flag{border-color:var(--line-strong);box-shadow:var(--shadow)}
+  .card .tag{position:absolute;top:-11px;left:22px;background:var(--ink);color:var(--bg);font-family:var(--mono);
+    font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:2px}
+  .card h3{margin:2px 0 8px}
+  .card .price{font-family:var(--serif);font-size:1.55rem;line-height:1.1;margin:10px 0 2px}
+  .card .price small{font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:0}
+  .card .sub{font-size:.82rem;color:var(--muted);margin:0 0 16px}
+  .card ul{list-style:none;margin:0 0 22px;padding:0;font-size:.9rem}
+  .card ul li{position:relative;padding:7px 0 7px 18px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .card ul li:last-child{border-bottom:0}
+  .card ul li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border:1px solid var(--accent);transform:rotate(45deg)}
+  .card ul li span{color:var(--muted)}
+  .card .foot{margin-top:auto}
+  .card .note{font-size:.76rem;color:var(--muted);margin:12px 0 0}
+
+  /* checklist */
+  .check-wrap{background:var(--surface);border:1px solid var(--line);padding:clamp(22px,3vw,34px)}
+  .check-top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+  .check-top h2{font-size:clamp(1.45rem,2.6vw,1.9rem)}
+  .check-top p{margin:6px 0 0;font-size:.9rem;color:var(--muted);max-width:36em}
+  ol.check{list-style:none;counter-reset:c;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  @media (max-width:820px){ ol.check{grid-template-columns:1fr} }
+  ol.check li{counter-increment:c;padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:10px}
+  ol.check li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:.76rem;color:var(--accent);padding-top:4px}
+  ol.check b{display:block;font-size:.95rem;font-weight:600;line-height:1.4}
+  ol.check span{display:block;font-size:.84rem;color:var(--muted);margin-top:3px;line-height:1.5}
+  .copied{color:var(--good);font-size:.82rem;margin-left:10px;opacity:0;transition:opacity .2s ease}
+  .copied.on{opacity:1}
+
+  /* process */
+  .steps{border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:56px 1.1fr 1.6fr auto;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+  @media (max-width:760px){ .step{grid-template-columns:44px 1fr;gap:6px 14px} .step .when{grid-column:2;color:var(--muted);font-family:var(--mono);font-size:.74rem} .step p{grid-column:2} }
+  .step .n{font-family:var(--mono);font-size:.78rem;color:var(--accent);padding-top:2px}
+  .step h3{font-size:1.02rem;font-family:var(--sans);font-weight:600;letter-spacing:0}
+  .step p{margin:0;font-size:.9rem;color:var(--muted)}
+  .step .when{font-family:var(--mono);font-size:.74rem;color:var(--muted);white-space:nowrap}
+
+  /* fit / not fit */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:820px){ .two{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line);padding:24px;background:var(--surface)}
+  .panel h3{font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .panel ul{list-style:none;margin:0;padding:0}
+  .panel li{padding:9px 0 9px 22px;position:relative;font-size:.92rem;border-bottom:1px solid var(--line)}
+  .panel li:last-child{border-bottom:0}
+  .panel li::before{position:absolute;left:0;top:9px;font-family:var(--mono);font-size:.9rem}
+  .panel.yes li::before{content:"+";color:var(--good)}
+  .panel.no li::before{content:"–";color:var(--muted)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(20px,4vw,56px)}
+  @media (max-width:820px){ .about{grid-template-columns:1fr} }
+  .about .body p{font-size:1.02rem}
+  .about .body p:last-child{margin-bottom:0}
+  .sig{font-family:var(--serif);font-size:1.3rem;margin-top:22px}
+
+  details{border-top:1px solid var(--line);padding:18px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 2px;color:var(--muted);font-size:.93rem;max-width:42em}
+
+  /* closing */
+  .close{background:var(--ink);color:var(--bg);border-radius:2px;padding:clamp(30px,5vw,56px);display:grid;
+    grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}
+  @media (max-width:820px){ .close{grid-template-columns:1fr} }
+  .close h2{color:var(--bg)}
+  .close p{color:color-mix(in srgb,var(--bg) 72%, transparent);margin:12px 0 0;font-size:.98rem}
+  .close .acts{display:flex;flex-direction:column;gap:10px}
+  .close .btn-primary{background:var(--bg);color:var(--ink)}
+  .close .btn-primary:hover{background:var(--accent);color:#fff}
+  .close .btn-ghost{border-color:color-mix(in srgb,var(--bg) 40%, transparent);color:var(--bg)}
+  .close .btn-ghost:hover{background:color-mix(in srgb,var(--bg) 12%, transparent);color:var(--bg)}
+  .close .small{font-size:.76rem;color:color-mix(in srgb,var(--bg) 60%, transparent);text-align:center;margin-top:2px}
+
+  footer{padding:34px 0 46px;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:baseline;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+  .foot-grid a{text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .foot-grid a:hover{border-color:var(--accent)}
+  .fine{margin-top:16px;font-size:.74rem;color:var(--muted);max-width:64em;line-height:1.6}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:8px;background:var(--surface);border:1px solid var(--ink);padding:8px 12px;z-index:99}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark">S</span> Sunny <span class="label" style="margin-left:2px">Korea ops</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#offers">Offers</a>
+      <a href="#checklist" class="hide-sm">Checklist</a>
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+      <a href="#start" class="btn btn-primary btn-sm">Start an audit</a>
+      <button class="toggle" id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span aria-hidden="true">◐</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span class="label">Korea market, executed asynchronously</span></div>
+        <h1>Your product works in English. Does it work for Koreans on day one?</h1>
+        <p class="lede">Async Korea market execution and audits by Sunny. Zero meetings. Three-business-day turnaround. Every finding arrives as a written document you can paste into a ticket.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#start">Request an audit</a>
+          <a class="btn btn-ghost" href="#checklist">Take the free 10-point checklist</a>
+        </div>
+        <p class="micro">Two-minute form. A written scope and a fixed quote within one business day. No calendar link, no call.</p>
+      </div>
+      <aside class="term" aria-label="Terms at a glance">
+        <div class="label">At a glance</div>
+        <dl>
+          <div class="row"><dt>Working language</dt><dd>Korean &amp; English</dd></div>
+          <div class="row"><dt>Time zone</dt><dd>Seoul, KST</dd></div>
+          <div class="row"><dt>Delivery</dt><dd>Written only</dd></div>
+          <div class="row"><dt>Meetings</dt><dd>None</dd></div>
+          <div class="row"><dt>UX Check</dt><dd>$950 fixed</dd></div>
+          <div class="row"><dt>Turnaround</dt><dd>3 business days</dd></div>
+        </dl>
+        <div class="foot">Scope and price are agreed in writing before any work starts. Extra scope is quoted separately and you can decline it.</div>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="gap">
+    <div class="wrap sec-head">
+      <div><span class="label">01 — The gap</span></div>
+      <div class="prose">
+        <h2>Shipping in English is not a Korean launch. It is a translation.</h2>
+        <p>Most English-first teams localize the <strong>words</strong> and stop there. They keep the same sign-up, the same payment options, the same help centre, the same search strategy, and the same idea of what a first screen should look like.</p>
+        <p>Korean users then meet a product that reads like a machine wrote it, asks for details they don't want to give, and hides the price behind a card they cannot use. They don't file a bug. They leave, and your numbers show a conversion rate you will misread as a pricing problem.</p>
+        <p>The fix is rarely a redesign. It is a short, specific list of items: a login method that expects a Korean mobile number, a terms page a person can read, a checkout that accepts a Korean card, an error message that was never written, a landing page Naver can actually surface. That list is what I write.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="offers">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">02 — Offers</span></div>
+        <div>
+          <h2>Three ways to find out where Korea breaks, before your users do.</h2>
+        </div>
+      </div>
+
+      <div class="offers">
+        <article class="card flag">
+          <span class="tag">Most requested</span>
+          <h3>Korea Launch UX Check</h3>
+          <div class="price">$950 <small>· fixed</small></div>
+          <p class="sub">3 business days · 5 key flows</p>
+          <ul>
+            <li>Sign-up <span>— identity verification, login methods, phone-number reality</span></li>
+            <li>Onboarding <span>— first screen, register, what a Korean user expects to see</span></li>
+            <li>Localization <span>— translation quality, tone consistency, untranslated strings</span></li>
+            <li>Checkout <span>— KRW pricing, VAT wording, payment rails, failure states</span></li>
+            <li>Support <span>— Korean-language help path, response promise, policy pages</span></li>
+            <li>Screenshots &amp; fix list <span>— annotated, scored, prioritised, owner-ready</span></li>
+          </ul>
+          <div class="foot">
+            <a class="btn btn-primary btn-sm" href="#start" style="width:100%">Request the check</a>
+            <p class="note">You give me a test account or a staging link. I click through as a Korean user on Android and in-app browsers, and write down what happens.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Korea T&amp;S Harm &amp; Scam Keyword Pilot</h3>
+          <div class="price">Scope quote <small>· free 15-entry sample first</small></div>
+          <p class="sub">Async spreadsheet · delivered in writing</p>
+          <ul>
+            <li>Seed terms <span>— the categories you name, in Korean</span></li>
+            <li>Workaround spellings <span>— spacing, 초성, leetspeak, homophones, mixed script</span></li>
+            <li>Risk level <span>— high / medium / low, with the reason in plain language</span></li>
+            <li>Action guide <span>— block, queue for review, escalate, or policy gap</span></li>
+            <li>Gap notes <span>— where your current policy list would miss the variant</span></li>
+          </ul>
+          <div class="foot">
+            <a class="btn btn-ghost btn-sm" href="#start" style="width:100%">Request the free sample</a>
+            <p class="note">Built from public web and app-store text plus my own knowledge of Korean abuse patterns. No scraped user data, no account access, no enforcement decisions.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Australian Admissions Funnel Audit</h3>
+          <div class="price">Scope quote <small>· per funnel</small></div>
+          <p class="sub">For AU universities, pathway providers and health edtech recruiting in Korea</p>
+          <ul>
+            <li>Enquiry speed <span>— the route a Korean applicant actually takes, timed</span></li>
+            <li>Naver search audit <span>— what a Korean student sees for your course, and who owns the answer</span></li>
+            <li>Requirement clarity <span>— English scores, prerequisites, placement, visa and OSHC costs in Korean</span></li>
+            <li>Agent comparison <span>— what 유학원 pages say about you, and where they contradict your site</span></li>
+            <li>Fix list <span>— the five changes that most reduce drop-off, ranked</span></li>
+          </ul>
+          <div class="foot">
+            <a class="btn btn-ghost btn-sm" href="#start" style="width:100%">Request the audit</a>
+            <p class="note">Written in English for your international office, with Korean source quotes and screenshots attached.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="checklist">
+    <div class="wrap">
+      <div class="check-wrap">
+        <div class="check-top">
+          <div>
+            <span class="label">03 — Free · no form</span>
+            <h2>The Korea Launch UX 10-Point Checklist</h2>
+            <p>Run this against your own product today. It is the same starting list I use before an audit. Copy it into your sprint doc and assign owners.</p>
+          </div>
+          <div>
+            <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy checklist</button><span class="copied" id="copied" role="status">Copied</span>
+          </div>
+        </div>
+
+        <ol class="check" id="checklistText">
+          <li><div><b>Search beyond the default engine</b><span>Search your category in Korean on Naver, not your brand name. If blogs, cafés and shopping results don't mention you, you are invisible to the users who never leave the Naver app.</span></div></li>
+          <li><div><b>A Korean page, not a translated one</b><span>Read your Korean landing page as a local. Does it lead with the problem Korean users have, or restate the English value proposition in translated sentences?</span></div></li>
+          <li><div><b>Sign-up that fits a Korean number</b><span>Can someone register with a Korean mobile number and no international card? Where users expect Naver or Kakao login, is it there, and does the flow still work if they refuse?</span></div></li>
+          <li><div><b>Payment rails that accept Korean money</b><span>Card, KakaoPay, Naver Pay, Toss, bank transfer. Is the price in KRW with the VAT wording locals expect, and does a Korean-issued card actually clear?</span></div></li>
+          <li><div><b>Trust signals on the page</b><span>사업자등록번호, 통신판매업 신고번호, a reachable Korean contact route, and terms of service and privacy policy in Korean that read like they were written for a Korean reader.</span></div></li>
+          <li><div><b>One register, held everywhere</b><span>Pick 합니다 or 해요 and keep it across buttons, emails, notifications and support replies. Mixed register is the fastest way to look like a foreign product.</span></div></li>
+          <li><div><b>Error and empty states in Korean</b><span>Wrong password, expired session, no results, payment declined, permission denied. If any of these is English or a raw string, that is the moment you lose the user.</span></div></li>
+          <li><div><b>A Korean path to a human</b><span>KakaoTalk channel, Korean email, or both. State the hours in KST and the first-response promise, then check whether the last ten tickets met it.</span></div></li>
+          <li><div><b>Price and cancellation clarity</b><span>Total in KRW including VAT, refund and cancellation terms a Korean consumer can act on, and no surprise international transaction fee at the card step.</span></div></li>
+          <li><div><b>Test where Koreans actually are</b><span>Naver and KakaoTalk in-app browsers, Android mid-range devices, and your app-store listing. Desktop Chrome is the least representative environment you own.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">04 — How it works</span></div>
+        <div><h2>Four steps. None of them is a meeting.</h2></div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>You send the form</h3>
+          <p>Name, company, product link, which audit, and where to reply. Two minutes. No discovery call, no qualification deck.</p>
+          <div class="when">2 minutes</div>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>You get scope and a fixed quote</h3>
+          <p>A short written scope: what I will check, what I will deliver, what it costs, when it lands. If it is not a fit, you get one line saying so.</p>
+          <div class="when">1 business day</div>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>I work</h3>
+          <p>No pings unless something blocks me. Access is read-only or a test account; I never touch production data or customer records.</p>
+          <div class="when">3 business days</div>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <h3>You get the document</h3>
+          <p>Annotated screenshots, a prioritised fix list with owners, and a one-page summary your manager can read in three minutes.</p>
+          <div class="when">On the quoted date</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fit">
+    <div class="wrap two">
+      <div class="panel yes">
+        <h3>This fits</h3>
+        <ul>
+          <li>Seed to Series B products entering Korea with an English-first build</li>
+          <li>Trust &amp; safety teams with no Korean-language coverage</li>
+          <li>AU universities and pathway providers with Korean recruitment targets</li>
+          <li>Teams that want a list, not an agency retainer</li>
+          <li>Anyone who would rather read a document than attend a workshop</li>
+        </ul>
+      </div>
+      <div class="panel no">
+        <h3>This is not</h3>
+        <ul>
+          <li>Korean translation or copywriting at volume</li>
+          <li>An engineering shop — I hand your team the fix list, they ship it</li>
+          <li>Growth, paid media or SEO retainer work</li>
+          <li>Enforcement decisions, takedowns or legal advice</li>
+          <li>Anything that needs a promise about revenue, rankings or admission outcomes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="about">
+    <div class="wrap about">
+      <div><span class="label">05 — Who writes it</span></div>
+      <div class="body">
+        <p>I work in Korean and English on the content and trust side of global products: localization, moderation policy, and the unglamorous details that decide whether a Korean user finishes a sign-up.</p>
+        <p>I have sat inside that work on global platforms with Korean-market users, which is why the checklist is specific rather than aspirational. I am independent, I do not subcontract, and I take a small number of audits at a time so the quoted date holds.</p>
+        <p>No client names, no past employers, no borrowed logos. You get the findings and the reasoning behind each one, and you are free to disagree with any of it in writing.</p>
+        <p class="sig">— Sunny, Seoul</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">06 — Questions</span></div>
+        <div><h2>The ones that come up before people send the form.</h2></div>
+      </div>
+
+      <details><summary>Do we really not need a call?</summary>
+        <p>No call. Everything is in writing so you can forward it internally, quote it in a ticket, and hold me to it later. If something is genuinely ambiguous, I ask in the thread.</p></details>
+
+      <details><summary>What access do you need?</summary>
+        <p>A test account on staging, or screenshots and a screen recording if staging is off limits. For T&amp;S work, a copy of your current keyword or policy list is enough. I do not request production access or handle customer data.</p></details>
+
+      <details><summary>How is the price fixed if the scope is not?</summary>
+        <p>The UX Check is $950 flat. The other two are quoted per scope — number of fundraisers, funnel pages, keyword categories — and that number does not move. If you later want something outside the written scope, it gets a separate quote you can decline.</p></details>
+
+      <details><summary>Can you sign an NDA?</summary>
+        <p>Yes. Send yours; if it is a standard mutual NDA I will sign it before access is shared.</p></details>
+
+      <details><summary>What do you do with what you see?</summary>
+        <p>Nothing beyond the deliverable. I do not publish client work, use it as a case study or keep production data after the engagement ends. Notes and screenshots are deleted on request.</p></details>
+
+      <details><summary>Who owns the deliverable?</summary>
+        <p>You do. The document, the fix list and the sheet are yours to edit, share and hand to a vendor.</p></details>
+
+      <details><summary>Why the free checklist and the free T&amp;S sample?</summary>
+        <p>Because both answer the question "does this person know Korea" faster than a proposal does. If the checklist is enough to fix your product, that is a good outcome too.</p></details>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="close">
+        <div>
+          <span class="label" style="color:color-mix(in srgb, var(--bg) 55%, transparent)">07 — Start</span>
+          <h2 style="margin-top:10px">Send the form tonight. Work can start tomorrow.</h2>
+          <p>Two minutes, four questions. You get a written scope and a fixed quote within one business day, Seoul time. If you would rather write a message first, the LinkedIn inbox works.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScHA4mpdmXbGbXFFwjTNO-tpwyWi1Beav2CL2nmiK7uc7SelA/viewform" target="_blank" rel="noopener noreferrer">Open the request form</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sunshine27/" target="_blank" rel="noopener noreferrer">Message on LinkedIn</a>
+          <div class="small">No calls. No calendar links.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>Sunny — Korea market execution, async. Seoul, KST.</div>
+      <div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScHA4mpdmXbGbXFFwjTNO-tpwyWi1Beav2CL2nmiK7uc7SelA/viewform" target="_blank" rel="noopener noreferrer">Request form</a> &nbsp;·&nbsp;
+        <a href="https://www.linkedin.com/in/sunshine27/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;·&nbsp;
+        <a href="#top">Top</a>
+      </div>
+    </div>
+    <p class="fine">Independent practice. Not affiliated with, endorsed by or speaking for any past employer or client; no client names are disclosed. Prices are in USD and are fixed in the written scope before work begins. No guarantee of revenue, search ranking, moderation accuracy or admission outcomes is made or implied. Korean market observations are based on public web and app-store content and on hands-on review of the product you provide.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var KEY = "sunny-korea-ops-theme";
+  var btn = document.getElementById("theme");
+  function apply(mode){
+    if (mode === "dark" || mode === "light") { root.setAttribute("data-theme", mode); }
+    else { root.setAttribute("data-theme", "auto"); }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch(e){}
+  apply(saved || "auto");
+  if (btn) {
+    btn.addEventListener("click", function(){
+      var isDark = root.getAttribute("data-theme") === "dark" ||
+        (root.getAttribute("data-theme") === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var next = isDark ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch(e){}
+    });
+  }
+
+  var copyBtn = document.getElementById("copyBtn");
+  var copied = document.getElementById("copied");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function(){
+      var items = document.querySelectorAll("#checklistText li");
+      var lines = ["Korea Launch UX 10-Point Checklist — Sunny, Seoul"];
+      for (var i = 0; i < items.length; i++) {
+        var b = items[i].querySelector("b");
+        var s = items[i].querySelector("span");
+        var num = (i + 1 < 10 ? "0" : "") + (i + 1);
+        lines.push("");
+        lines.push(num + "  " + (b ? b.textContent.trim() : ""));
+        lines.push("    " + (s ? s.textContent.trim() : ""));
+      }
+      lines.push("");
+      lines.push("Source: Korea launch audits by Sunny — written, async, no meetings.");
+      var text = lines.join("\n");
+      function done(){
+        if (!copied) return;
+        copied.classList.add("on");
+        setTimeout(function(){ copied.classList.remove("on"); }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
