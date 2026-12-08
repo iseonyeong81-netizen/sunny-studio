@@ -288,7 +288,7 @@ details.adv .field:last-child{padding-bottom:14px}
         <div><label class="lab" for="pW" style="font-size:11px;margin-bottom:4px">W</label><input id="pW" type="number" inputmode="numeric" min="0" max="90" step="1" placeholder="W"></div>
         <div><label class="lab" for="pS" style="font-size:11px;margin-bottom:4px">S</label><input id="pS" type="number" inputmode="numeric" min="0" max="90" step="1" placeholder="S"></div>
       </div>
-      <p class="sub" id="engSub">2025.8.7 이후 응시한 PTE는 네 영역(L·R·W·S)을 넣으면 등급이 자동으로 맞춰집니다. Proficient L58 R59 W76 S69 / Superior L69 R70 S88 S85. 2025.8.6 이전 응시 결과는 위 선택에서 직접 골라 주세요(각 65·79 기준).</p>
+      <p class="sub" id="engSub">2025.8.7 이후 응시한 PTE는 네 영역(L·R·W·S)을 넣으면 등급이 자동으로 맞춰집니다. Proficient L58 R59 W69 S76 / Superior L69 R70 W85 S88. 2025.8.6 이전 응시 결과는 위 선택에서 직접 골라 주세요(각 65·79 기준).</p>
     </div>
 
     <div class="field">
@@ -830,7 +830,7 @@ details.adv .field:last-child{padding-bottom:14px}
     if(S.eng === 0){
       list.push({ p:100, t:"영어 성적이 없으면 세 문이 동시에 닫힙니다",
         b:"입학 요건(대개 IELTS 7.0), 비자 점수 0점, AHPRA 등록이 한 번에 걸립니다. 점수표에서 영어는 최대 20점으로, 다른 어떤 항목보다 크게 움직입니다.",
-        a:"PTE를 먼저 잡으세요. 네 영역 모두 69·70·88·85 이상이면 20점, 58·59·76·69 이상이면 10점입니다." });
+        a:"PTE를 먼저 잡으세요. 네 영역 모두 L69 R70 W85 S88 이상이면 20점, L58 R59 W69 S76 이상이면 10점입니다." });
     }
     if(S.months < 8){
       list.push({ p:96, t:"B형간염이 일정의 크리티컬 패스입니다",
