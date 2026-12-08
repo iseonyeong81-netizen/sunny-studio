@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /au-calculator/
+Allow: /korea-launch-ops/
+Allow: /
+Disallow: /sunny-os/
+
+Sitemap: https://iseonyeong81-netizen.github.io/sunny-studio/sitemap.xml
