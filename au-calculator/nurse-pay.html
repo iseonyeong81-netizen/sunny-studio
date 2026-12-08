@@ -76,7 +76,7 @@ if(typeof document!=='undefined'){var ids=['base','extra','fy','sg'];var fmt=fun
 function run(){var i={};ids.forEach(function(k){i[k]=document.getElementById(k).value});var r=calcPay(i);
 document.getElementById('total').textContent=fmt(r.net);
 document.getElementById('rows').innerHTML='<tr><td>과세소득</td><td>'+fmt(r.ti)+'</td></tr><tr><td>소득세</td><td>−'+fmt(r.tax)+'</td></tr><tr><td>Medicare levy</td><td>−'+fmt(r.ml)+'</td></tr><tr><td>월 실수령(÷12)</td><td>'+fmt(r.month)+'</td></tr><tr><td>2주 실수령(÷26)</td><td>'+fmt(r.fn)+'</td></tr><tr><td>고용주 슈퍼(별도 적립)</td><td>'+fmt(r.super)+'</td></tr>';
-document.getElementById('warn').textContent=(i.fy==='2026-27'&&r.ti<40000)?'2026–27 Medicare 저소득 감면 구간은 아직 반영하지 않았습니다 [확인 필요].':'';}
+document.getElementById('warn').textContent=(i.fy==='2026-27'&&r.ti<40000)?'2026–27 Medicare 저소득 감면 구간(과세소득 약 A$4만 이하)은 반영하지 않았습니다.':'';}
 ids.forEach(function(k){document.getElementById(k).addEventListener('input',run)});run();}
 </script></body></html>
 
