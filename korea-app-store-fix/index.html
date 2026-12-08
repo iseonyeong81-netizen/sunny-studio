@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<!-- Korea App Store Listing Fix 랜딩 (Claude 2026-12-08). 배포 전: https://docs.google.com/forms/d/e/1FAIpQLScaCiO6cwd7irh2-zsEWMgpGz8bkI6d5wXIYxmU_fV8HS60WQ/viewform 3곳을 피클이 만든 구글 폼 응답 링크로 교체. 권장 경로: sunny-studio/korea-app-store-fix/index.html -->
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny — Korea App Store Listing Fix</title>
+<meta name="description" content="A fixed-price fix for your Korean App Store and Google Play listing: a scored checklist, Korean store copy ready to paste, and Korean review reply templates. $650, 3 business days, no meetings.">
+<meta name="author" content="Sunny">
+<link rel="canonical" href="https://iseonyeong81-netizen.github.io/sunny-studio/korea-app-store-fix/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Korean store page is the first screen Koreans see.">
+<meta property="og:description" content="Korea App Store Listing Fix by Sunny. $650 fixed, 3 business days, no meetings.">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316181d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f6f3ee' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f3ee; --surface:#fffdf9; --surface-2:#efeae2; --ink:#15171c; --muted:#5c616b;
+    --line:#dcd6cc; --line-strong:#b9b2a6; --accent:#a63b25; --accent-ink:#8c2f1c;
+    --accent-soft:#f3e2dc; --good:#1f5b45; --shadow:0 1px 2px rgba(20,23,28,.04),0 12px 32px -18px rgba(20,23,28,.35);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --max:1080px;
+  }
+  html[data-theme="dark"], html[data-theme="auto"]:where(.no-js){
+    --bg:#101216; --surface:#171a20; --surface-2:#1e222a; --ink:#ece8e1; --muted:#9ba2ad;
+    --line:#2a2f38; --line-strong:#3d444f; --accent:#e0704f; --accent-ink:#f08a6c;
+    --accent-soft:#2b1d18; --good:#7fbfa4; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9);
+  }
+  html[data-theme="dark"]{ --bg:#101216; --surface:#171a20; --surface-2:#1e222a; --ink:#ece8e1; --muted:#9ba2ad;
+    --line:#2a2f38; --line-strong:#3d444f; --accent:#e0704f; --accent-ink:#f08a6c; --accent-soft:#2b1d18;
+    --good:#7fbfa4; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9); }
+  @media (prefers-color-scheme: dark){
+    html[data-theme="auto"]{ --bg:#101216; --surface:#171a20; --surface-2:#1e222a; --ink:#ece8e1; --muted:#9ba2ad;
+      --line:#2a2f38; --line-strong:#3d444f; --accent:#e0704f; --accent-ink:#f08a6c; --accent-soft:#2b1d18;
+      --good:#7fbfa4; --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.14;margin:0}
+  h1{font-size:clamp(2.15rem,5.2vw,3.7rem)}
+  h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+  h3{font-size:1.18rem;line-height:1.3;letter-spacing:0}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  a:hover{color:var(--accent-ink)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* header */
+  header{position:sticky;top:0;z-index:40;backdrop-filter:saturate(140%) blur(10px);
+    background:color-mix(in srgb, var(--bg) 86%, transparent);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:18px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.06rem;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  .brand .mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--ink);color:var(--bg);
+    font-size:.95rem;line-height:1}
+  .nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+  .nav a{font-size:.86rem;text-decoration:none;color:var(--muted)}
+  .nav a:hover{color:var(--ink)}
+  @media (max-width:860px){ .nav a.hide-sm{display:none} }
+  @media (max-width:560px){
+    .bar{height:56px;gap:10px}
+    .brand{font-size:.98rem}
+    .brand .label{display:none}
+    .nav{gap:10px}
+    .nav a.btn{padding:8px 12px;font-size:.8rem}
+    body{font-size:16px}
+    .term{padding:18px}
+  }
+  .toggle{appearance:none;border:1px solid var(--line-strong);background:transparent;color:var(--muted);
+    border-radius:999px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;font-size:.9rem}
+  .toggle:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:3px;
+    font-size:.94rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+  .btn.btn-primary{background:var(--ink);color:var(--bg)}
+  .btn.btn-primary:hover{background:var(--accent);color:#fff}
+  .nav a.btn-primary{color:var(--bg)}
+  .nav a.btn-primary:hover{color:#fff}
+  .btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+  .btn-sm{padding:9px 14px;font-size:.84rem}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* hero */
+  .hero{padding:clamp(48px,8vw,96px) 0 clamp(36px,5vw,64px)}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:clamp(28px,5vw,64px);align-items:start}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} }
+  .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .hero p.lede{font-size:clamp(1.02rem,1.6vw,1.17rem);color:var(--muted);max-width:34em;margin:20px 0 0}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .micro{margin-top:16px;font-size:.82rem;color:var(--muted)}
+  .term{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px}
+  .term .label{margin-bottom:14px}
+  .term dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+  .term .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+  .term .row:last-child{border-bottom:0}
+  .term .row dt{color:var(--muted)}
+  .term .row dd{margin:0;font-weight:600;text-align:right}
+  .term .foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+
+  /* sections */
+  section{padding:clamp(44px,6vw,78px) 0}
+  .sec-head{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:38px}
+  @media (max-width:820px){ .sec-head{grid-template-columns:1fr;margin-bottom:28px} }
+  .sec-head h2{max-width:22em}
+  .prose{max-width:38em}
+  .prose p{color:var(--muted)}
+  .prose p strong{color:var(--ink);font-weight:600}
+
+  /* offers */
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:980px){ .offers{grid-template-columns:1fr} }
+  .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);padding:26px 24px 22px;position:relative}
+  .card.flag{border-color:var(--line-strong);box-shadow:var(--shadow)}
+  .card .tag{position:absolute;top:-11px;left:22px;background:var(--ink);color:var(--bg);font-family:var(--mono);
+    font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:2px}
+  .card h3{margin:2px 0 8px}
+  .card .price{font-family:var(--serif);font-size:1.55rem;line-height:1.1;margin:10px 0 2px}
+  .card .price small{font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--muted);letter-spacing:0}
+  .card .sub{font-size:.82rem;color:var(--muted);margin:0 0 16px}
+  .card .tiers{display:grid;gap:16px;margin:2px 0 20px}
+  .card .tier{border-top:1px solid var(--line);padding-top:13px}
+  .card .tier:first-child{border-top:0;padding-top:0}
+  .card .th{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}
+  .card .tn{font-weight:600;font-size:.95rem}
+  .card .tp{font-family:var(--serif);font-size:1.3rem;line-height:1.1;white-space:nowrap}
+  .card .tp small{font-family:var(--sans);font-size:.72rem;font-weight:400;color:var(--muted);letter-spacing:0}
+  .card .tm{font-size:.78rem;color:var(--muted);margin:2px 0 6px}
+  .card .tier ul{margin:0;font-size:.86rem}
+  .card .tier ul li{padding:5px 0 5px 18px}
+  .card ul{list-style:none;margin:0 0 22px;padding:0;font-size:.9rem}
+  .card ul li{position:relative;padding:7px 0 7px 18px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .card ul li:last-child{border-bottom:0}
+  .card ul li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border:1px solid var(--accent);transform:rotate(45deg)}
+  .card ul li span{color:var(--muted)}
+  .card .foot{margin-top:auto}
+  .card .note{font-size:.76rem;color:var(--muted);margin:12px 0 0}
+
+  /* checklist */
+  .check-wrap{background:var(--surface);border:1px solid var(--line);padding:clamp(22px,3vw,34px)}
+  .check-top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+  .check-top h2{font-size:clamp(1.45rem,2.6vw,1.9rem)}
+  .check-top p{margin:6px 0 0;font-size:.9rem;color:var(--muted);max-width:36em}
+  ol.check{list-style:none;counter-reset:c;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  @media (max-width:820px){ ol.check{grid-template-columns:1fr} }
+  ol.check li{counter-increment:c;padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:10px}
+  ol.check li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:.76rem;color:var(--accent);padding-top:4px}
+  ol.check b{display:block;font-size:.95rem;font-weight:600;line-height:1.4}
+  ol.check span{display:block;font-size:.84rem;color:var(--muted);margin-top:3px;line-height:1.5}
+  .copied{color:var(--good);font-size:.82rem;margin-left:10px;opacity:0;transition:opacity .2s ease}
+  .copied.on{opacity:1}
+
+  /* process */
+  .steps{border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:56px 1.1fr 1.6fr auto;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+  @media (max-width:760px){ .step{grid-template-columns:44px 1fr;gap:6px 14px} .step .when{grid-column:2;color:var(--muted);font-family:var(--mono);font-size:.74rem} .step p{grid-column:2} }
+  .step .n{font-family:var(--mono);font-size:.78rem;color:var(--accent);padding-top:2px}
+  .step h3{font-size:1.02rem;font-family:var(--sans);font-weight:600;letter-spacing:0}
+  .step p{margin:0;font-size:.9rem;color:var(--muted)}
+  .step .when{font-family:var(--mono);font-size:.74rem;color:var(--muted);white-space:nowrap}
+
+  /* fit / not fit */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:820px){ .two{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line);padding:24px;background:var(--surface)}
+  .panel h3{font-family:var(--sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .panel ul{list-style:none;margin:0;padding:0}
+  .panel li{padding:9px 0 9px 22px;position:relative;font-size:.92rem;border-bottom:1px solid var(--line)}
+  .panel li:last-child{border-bottom:0}
+  .panel li::before{position:absolute;left:0;top:9px;font-family:var(--mono);font-size:.9rem}
+  .panel.yes li::before{content:"+";color:var(--good)}
+  .panel.no li::before{content:"–";color:var(--muted)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(20px,4vw,56px)}
+  @media (max-width:820px){ .about{grid-template-columns:1fr} }
+  .about .body p{font-size:1.02rem}
+  .about .body p:last-child{margin-bottom:0}
+  .sig{font-family:var(--serif);font-size:1.3rem;margin-top:22px}
+
+  details{border-top:1px solid var(--line);padding:18px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 2px;color:var(--muted);font-size:.93rem;max-width:42em}
+
+  /* closing */
+  .close{background:var(--ink);color:var(--bg);border-radius:2px;padding:clamp(30px,5vw,56px);display:grid;
+    grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}
+  @media (max-width:820px){ .close{grid-template-columns:1fr} }
+  .close h2{color:var(--bg)}
+  .close p{color:color-mix(in srgb,var(--bg) 72%, transparent);margin:12px 0 0;font-size:.98rem}
+  .close .label{color:color-mix(in srgb,var(--ink) 58%, var(--bg))}
+  .close .acts{display:flex;flex-direction:column;gap:10px}
+  .close .btn.btn-primary{background:var(--bg);color:var(--ink)}
+  .close .btn.btn-primary:hover{background:var(--accent);color:#fff}
+  .close .btn-ghost{border-color:color-mix(in srgb,var(--bg) 40%, transparent);color:var(--bg)}
+  .close .btn-ghost:hover{background:color-mix(in srgb,var(--bg) 12%, transparent);color:var(--bg)}
+  .close .small{font-size:.76rem;color:color-mix(in srgb,var(--bg) 60%, transparent);text-align:center;margin-top:2px}
+
+  footer{padding:34px 0 46px;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:baseline;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+  .foot-grid a{text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .foot-grid a:hover{border-color:var(--accent)}
+  .fine{margin-top:16px;font-size:.74rem;color:var(--muted);max-width:64em;line-height:1.6}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:8px;background:var(--surface);border:1px solid var(--ink);padding:8px 12px;z-index:99}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark">S</span> Sunny <span class="label" style="margin-left:2px">Korea ops</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#get">What you get</a>
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScaCiO6cwd7irh2-zsEWMgpGz8bkI6d5wXIYxmU_fV8HS60WQ/viewform" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Request scope</a>
+      <button class="toggle" id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span aria-hidden="true">◐</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span class="label">Korea App Store Listing Fix</span></div>
+        <h1>Your Korean store page is the first screen Koreans see.</h1>
+        <p class="lede">Many English-first apps already support Korean inside the product, while the Korean App Store and Google Play pages still show an English description. I check both listings as a Korean user and hand you the fixes, ready to paste. Fixed price, written only, no meetings.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScaCiO6cwd7irh2-zsEWMgpGz8bkI6d5wXIYxmU_fV8HS60WQ/viewform" target="_blank" rel="noopener noreferrer">Request a scope</a>
+          <a class="btn btn-ghost" href="#get">See the three deliverables</a>
+        </div>
+        <p class="micro">Two-minute form. A written scope and a fixed quote within one business day, Seoul time. No call.</p>
+      </div>
+      <aside class="term" aria-label="Terms at a glance">
+        <div class="label">At a glance</div>
+        <dl>
+          <div class="row"><dt>Price</dt><dd>$650 fixed</dd></div>
+          <div class="row"><dt>Turnaround</dt><dd>3 business days</dd></div>
+          <div class="row"><dt>Stores</dt><dd>App Store &amp; Google Play (KR)</dd></div>
+          <div class="row"><dt>Deliverables</dt><dd>3, written</dd></div>
+          <div class="row"><dt>Meetings</dt><dd>None</dd></div>
+          <div class="row"><dt>With UX Check</dt><dd>$1,350 for both</dd></div>
+        </dl>
+        <div class="foot">Scope and price are agreed in writing before work starts. No access to your developer accounts is needed.</div>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="get">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">01 — What you get</span></div>
+        <div><h2>Three documents. Your team pastes them in.</h2></div>
+      </div>
+      <div class="offers">
+        <article class="card flag">
+          <span class="tag">01</span>
+          <h3>Listing checklist</h3>
+          <p class="sub">Scored, both Korean stores</p>
+          <ul>
+            <li>Title and subtitle <span>— language, length, what a Korean searcher types</span></li>
+            <li>Description <span>— Korean or English, register, first three lines</span></li>
+            <li>Screenshots <span>— untranslated captions, prices in other currencies</span></li>
+            <li>Listed languages <span>— whether Korean is declared at all</span></li>
+            <li>Reviews <span>— Korean reviews with no reply, and what they ask about</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">02</span>
+          <h3>Korean store copy</h3>
+          <p class="sub">Ready to paste, within store limits</p>
+          <ul>
+            <li>Title and subtitle <span>— Korean, inside character limits</span></li>
+            <li>Description <span>— written for Korean users, one register throughout</span></li>
+            <li>Screenshot captions <span>— short Korean lines for each frame</span></li>
+            <li>What's New <span>— one Korean template for release notes</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">03</span>
+          <h3>Korean review replies</h3>
+          <p class="sub">Templates for your common review types</p>
+          <ul>
+            <li>Billing and refund questions <span>— polite, specific, with the next step</span></li>
+            <li>Bug reports <span>— acknowledge, ask for details, set expectations</span></li>
+            <li>Missing Korean <span>— what to say while localization is in progress</span></li>
+            <li>Positive reviews <span>— short thanks that doesn't read as copy-paste</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">02 — How it works</span></div>
+        <div><h2>Three steps. None of them is a meeting.</h2></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>You send the form</h3><p>App name, store links, which deliverables, and where to reply.</p><div class="when">2 minutes</div></div>
+        <div class="step"><div class="n">02</div><h3>You get scope and a fixed quote</h3><p>What I will check, what I will deliver, the price and the date. If it is not a fit, you get one line saying so.</p><div class="when">1 business day</div></div>
+        <div class="step"><div class="n">03</div><h3>You get the documents</h3><p>Checklist, Korean copy and reply templates, written so your team can paste them in without me.</p><div class="when">3 business days</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bundle">
+    <div class="wrap two">
+      <div class="panel yes">
+        <h3>Listing Fix alone · $650</h3>
+        <ul>
+          <li>Both Korean store pages checked and scored</li>
+          <li>Korean title, subtitle, description and captions</li>
+          <li>Korean review reply templates</li>
+        </ul>
+      </div>
+      <div class="panel yes">
+        <h3>With the Korea Launch UX Check · $1,350</h3>
+        <ul>
+          <li>Everything in the Listing Fix</li>
+          <li>Sign-up, onboarding, checkout and support checked as a Korean user</li>
+          <li>Annotated screenshots and a prioritised fix list (normally $950)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">03 — Questions</span></div>
+        <div><h2>Before you send the form.</h2></div>
+      </div>
+      <details><summary>Will this raise our ranking or downloads?</summary>
+        <p>I don't promise rankings, downloads or conversion. You get a listing that reads as written for Korean users, and a clear list of what was missing.</p></details>
+      <details><summary>Do you need access to App Store Connect or Play Console?</summary>
+        <p>No. I work from your public Korean store pages. Your team pastes the copy in.</p></details>
+      <details><summary>Our app isn't in Korean yet. Is this still useful?</summary>
+        <p>Yes. The checklist shows what Korean users see today, and the reply templates cover what to say while localization is in progress.</p></details>
+      <details><summary>Who does the work?</summary>
+        <p>I do — Sunny, in Seoul. I don't subcontract.</p></details>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="close">
+        <div>
+          <span class="label">04 — Start</span>
+          <h2 style="margin-top:10px">Send your store links. Get a fixed quote tomorrow.</h2>
+          <p>$650 fixed, 3 business days, written only. Add the Korea Launch UX Check and both are $1,350.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScaCiO6cwd7irh2-zsEWMgpGz8bkI6d5wXIYxmU_fV8HS60WQ/viewform" target="_blank" rel="noopener noreferrer">Open the scope form</a>
+          <a class="btn btn-ghost" href="https://iseonyeong81-netizen.github.io/sunny-studio/korea-launch-ops/">See all Korea audits</a>
+          <div class="small">No calls. No calendar links.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>Sunny — Korea market execution, async. Seoul, KST.</div>
+      <div><a href="https://iseonyeong81-netizen.github.io/sunny-studio/korea-launch-ops/">Korea launch audits</a> &nbsp;·&nbsp; <a href="#top">Top</a></div>
+    </div>
+    <p class="fine">Independent practice. Not affiliated with, endorsed by or acting for Apple, Google or any past employer or client. Prices are in USD and fixed in the written scope before work begins. No guarantee of store ranking, downloads or revenue is made or implied.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement, KEY="sunny-korea-ops-theme", btn=document.getElementById("theme");
+  function apply(m){ root.setAttribute("data-theme",(m==="dark"||m==="light")?m:"auto"); }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  apply(saved||"auto");
+  if(btn){ btn.addEventListener("click",function(){
+    var isDark=root.getAttribute("data-theme")==="dark"||(root.getAttribute("data-theme")==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next=isDark?"light":"dark"; apply(next); try{ localStorage.setItem(KEY,next); }catch(e){}
+  }); }
+})();
+</script>
+</body>
+</html>
