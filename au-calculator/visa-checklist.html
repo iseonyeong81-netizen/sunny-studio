@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호주 학생비자 서류 체크리스트 생성기 — 500·485 준비 서류 | Sunny (써니)</title>
+<meta name="description" content="호주 학생비자 서류 체크리스트. 학생비자(500) 또는 졸업생 비자(485)를 고르면 준비 서류 체크리스트를 만들어 주고, 인쇄·PDF 저장까지 됩니다.">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="author" content="Sunny (써니)">
+<link rel="canonical" href="https://iseonyeong81-netizen.github.io/sunny-studio/au-calculator/visa-checklist.html">
+<style>
+:root{--navy:#0A1628;--ink:#0D1726;--body:#42526C;--muted:#5F6E84;--line:#E4E7EE;--line2:#EEF0F5;--cream:#FAF9F5;--white:#fff;--gold:#C79A2E;--gold-ink:#8A6A16;--red:#B23A3A;--r:16px;--shadow:0 10px 30px rgba(13,23,38,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--navy:#F2F4F8;--ink:#E9ECF2;--body:#C3CBD8;--muted:#9AA6B8;--line:#2A3446;--line2:#222B3A;--cream:#0E1420;--white:#151D2B;--gold:#E4BC5A;--gold-ink:#E4BC5A;--red:#F08A8A;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.brandline{display:flex;align-items:center;gap:9px;padding:18px 0 10px;font-size:12px;color:var(--muted)}
+.brandline .mark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:10.5px;background:linear-gradient(145deg,#E4BC5A,#C79A2E);color:#2A1E00}
+.brandline b{color:var(--body);font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(21px,5.6vw,26px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.6}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--body);margin:12px 0 6px}
+input,select{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--white);color:var(--ink);font-size:15px;font-weight:600;font-family:inherit;appearance:none}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(199,154,46,.18)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.total{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:2px 0 8px}
+.verdict{font-size:13.5px;color:var(--body);margin:0 0 10px;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--body);text-align:left}
+td:last-child,th:last-child{text-align:right;font-weight:700;color:var(--ink)}
+.warn{color:var(--red);font-size:12px;margin:8px 0 0}
+.src{color:var(--muted);font-size:11.5px;line-height:1.65;margin:0}
+.next{margin-top:16px}
+.next h2{font-size:16px;margin:0 0 10px;font-weight:800}
+.step{display:block;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.step:hover{border-color:var(--gold)}
+.step .tag{font-size:11px;color:var(--muted);font-weight:700}
+.step .ttl{font-weight:800;margin:2px 0;font-size:14.5px}
+.step .price{color:var(--gold-ink);font-weight:800}
+.step .why{font-size:12.5px;color:var(--body);margin:4px 0 0;line-height:1.55}
+.foot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.foot a{color:var(--gold-ink);font-weight:700}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line2)}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:#C79A2E;appearance:auto}
+.chk .t{font-weight:700;font-size:14px}
+.chk .d{font-size:12.5px;color:var(--body);margin:2px 0 0;line-height:1.55}
+.chk a{color:var(--gold-ink);font-weight:700}
+.prog{font-size:13px;color:var(--body);margin:0 0 6px}
+@media print{.next,.noprint{display:none}body{background:#fff}.card{box-shadow:none}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="brandline"><span class="mark">AU</span><b>Sunny (써니)</b><span>· 호주 간호유학 데이터 노트</span></div>
+<h1>호주 학생비자 서류 체크리스트 생성기</h1>
+<p class="sub">신청할 비자를 고르면 준비 서류 목록이 만들어집니다. 체크한 뒤 인쇄하거나 PDF로 저장하세요.</p>
+<div class="card noprint">
+<label for="visa">어떤 비자를 준비하나요?</label>
+<select id="visa"><option value="500">학생비자 (500) — 입학 전</option><option value="485">졸업생 비자 (485) — 졸업 후 취업</option></select>
+</div>
+<div class="card" aria-live="polite">
+<div class="sub" style="margin:0" id="ttl"></div>
+<div class="total" id="total" style="font-size:24px"></div>
+<p class="prog" id="prog"></p>
+<ul class="chk" id="list"></ul>
+<p class="noprint" style="margin:12px 0 0"><button type="button" onclick="window.print()" style="height:42px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-weight:700;font-family:inherit">인쇄 / PDF로 저장</button></p>
+</div>
+<p class="src">출처: 내무부(immi.homeaffairs.gov.au) 학생비자(500)·졸업생 비자(485) 안내, Study Australia 485 안내(studyaustralia.gov.au, 2026.12 확인), 학생비자 재정능력 기준 LIN 19/198. 영어 점수 기준은 이 사이트 영어 점수 계산기와 같은 값입니다. 서류 목록은 일반적인 경우를 정리한 것이고, 내무부가 개인별로 추가 서류를 요청할 수 있습니다. 신청 직전에 ImmiAccount의 서류 목록과 내무부 원문을 다시 확인하세요. 정보 제공용이며 비자 결과를 보장하지 않습니다.</p>
+<div class="next"><h2>계산은 끝났고, 남은 건 순서입니다.</h2>
+<a class="step" href="https://litt.ly/economicfreedom/sale/UOZETXp"><div class="tag">1단계 · 0원</div><div class="ttl">무료 체크리스트 — 역산 타임라인 24항목</div><p class="why">개강일에서 거꾸로, 언제 무엇을 내야 하는지 먼저 확인하세요.</p></a>
+<a class="step" href="https://litt.ly/economicfreedom/sale/0lQ0aPR"><div class="tag">2단계 · <span class="price">59,000원</span></div><div class="ttl">유학원 없이 준비한 1차 데이터 코어 킷</div><p class="why">학생비자 신청비만 A&#36;2,500입니다. 서류가 빠져 다시 내면 그 비용이 한 번 더 듭니다.</p></a>
+<a class="step" href="https://litt.ly/economicfreedom/sale/rsx0lyf"><div class="tag">3단계 · 5명 한정 · <span class="price">290,000원</span></div><div class="ttl">호주 RN 패스 클럽 — 1:1 질문 + 코어 킷 포함</div><p class="why">내 조건이 표준과 달라 하나씩 물어볼 사람이 필요할 때.</p></a>
+<p class="src">코어 킷을 이미 샀다면 결제 전에 알려 주세요. 확인 후 차액으로 안내합니다. 이 계산기는 정보 제공용이며 입학·비자 결과를 보장하지 않습니다.</p>
+</div>
+<div class="foot">규정은 수시로 바뀌니 신청 직전에 원문을 다시 확인하세요.<br><a href="./">← 실비·영주권 점수 계산기로 돌아가기</a></div>
+</div>
+<script>
+var LISTS={
+'500':{name:'학생비자 (500) 준비 서류',items:[
+['여권','비자 기간 동안 유효한지 먼저 확인하세요. 신원 정보 면을 스캔해 둡니다.'],
+['CoE (입학허가 확인서)','등록하는 과정마다 학교가 발급합니다. 여러 과정을 묶어 가면 각각 필요합니다.'],
+['GS(Genuine Student) 요건 답변','신청서 안의 질문에 답하고, 답을 뒷받침하는 서류(학력·경력·과정 선택 이유)를 준비합니다.'],
+['재정능력 증빙','첫해 학비 + 생활비 + 여행비를 보여 줄 잔고·대출 서류. 금액은 <a href="fund.html">잔고증명 계산기</a>로 확인하세요.'],
+['영어 성적','IELTS 6.0 또는 PTE 47(총점) 이상. 면제 대상이면 면제 근거 서류. 내 점수는 <a href="english.html">영어 점수 계산기</a>로 확인.'],
+['OSHC(유학생 건강보험) 가입 증명','비자 기간 전체를 덮는 보험이어야 합니다.'],
+['비자 신청비 결제 수단','A&#36;2,500 (2026년 7월 1일 기준). 신청 시 카드로 결제합니다.'],
+['건강검진','내무부가 요청하면 지정 병원에서 받습니다. 요청 안내를 받은 뒤 진행하세요.'],
+['범죄경력 증명','요청을 받으면 제출합니다. 발급에 시간이 걸리니 미리 발급 방법을 알아 두세요.'],
+['학력·경력 서류','졸업증명서·성적증명서·경력증명서 등 GS 답변과 입학 근거가 되는 서류.'],
+['동반 가족 여부 확인','2026년 10월 2일 이후 신청은 대부분 가족 동반이 불가합니다(예외: 박사 과정, 정부 후원 등). 해당 여부를 먼저 확인하세요.']]},
+'485':{name:'졸업생 비자 (485) 준비 서류',items:[
+['나이 확인','Post-Higher Education Work stream은 신청 시점에 만 35세 이하여야 합니다(예외 있음).'],
+['학생비자 보유 이력','최근 6개월 안에 학생비자를 보유하고 있었어야 합니다.'],
+['신청 위치','신청할 때 호주 안에 있어야 합니다.'],
+['과정 완료 증빙','CRICOS 등록 학위 과정 완료를 보여 주는 완료 레터와 성적증명서. 호주 학업 요건(Australian study requirement) 충족 근거입니다.'],
+['영어 성적','IELTS 6.5(각 영역 5.5 이상) 또는 PTE 55(L40 R42 W41 S39 이상). 내 점수는 <a href="english.html">영어 점수 계산기</a>로 확인.'],
+['건강보험 가입 증명','비자 기간 동안 유지할 건강보험 증명서.'],
+['호주 연방경찰(AFP) 범죄경력 증명','신청일 기준 12개월 안에 AFP에 신청한 사실을 증빙해야 해요. 이민·시민권 목적용 National Police Certificate여야 하고 주(州)경찰 증명서는 인정되지 않습니다. 해외 체류 이력이 있으면 해당 국가 서류도 필요할 수 있습니다.'],
+['여권','비자 기간 동안 유효한지 확인하세요.'],
+['스트림 선택 확인','자격에 맞는 스트림으로 신청해야 하고, 신청 후에는 스트림을 바꿀 수 없습니다.'],
+['비자 신청비','A&#36;5,750 (2026년 7월 1일 기준). 2026년 11월 28일부터 호주 안에서 신청하면 A&#36;1,500이 더 붙어요. 신청 직전 내무부 수수료 페이지에서 확인하세요.']]}};
+function build(v){return LISTS[v];}
+if(typeof document!=='undefined'){var sel=document.getElementById('visa');
+function prog(){var b=document.querySelectorAll('#list input'),c=0;b.forEach(function(x){if(x.checked)c++});document.getElementById('prog').textContent=c+' / '+b.length+'개 준비 완료';
+document.getElementById('total').textContent=c===b.length?'모두 준비됐어요':'남은 서류 '+(b.length-c)+'개';}
+function run(){var L=build(sel.value);document.getElementById('ttl').textContent=L.name;
+document.getElementById('list').innerHTML=L.items.map(function(it,n){return'<li><input type="checkbox" id="c'+n+'" aria-label="'+it[0]+'"><label for="c'+n+'" style="margin:0;font-weight:400"><div class="t">'+it[0]+'</div><div class="d">'+it[1]+'</div></label></li>';}).join('');
+document.querySelectorAll('#list input').forEach(function(x){x.addEventListener('change',prog)});prog();}
+sel.addEventListener('change',run);run();}
+if(typeof module!=='undefined')module.exports={LISTS:LISTS};
+</script></body></html>

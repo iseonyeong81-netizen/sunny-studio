@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호주 유학 비용 3년 총액 계산기 — 학비·생활비 연도별 표 | Sunny (써니)</title>
+<meta name="description" content="호주 유학 비용 3년 총액 계산기. 과정 기간과 학비를 넣으면 학비·생활비·OSHC·비자 신청비·항공비를 연도별 표와 3년 총액으로 정리합니다.">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="author" content="Sunny (써니)">
+<link rel="canonical" href="https://iseonyeong81-netizen.github.io/sunny-studio/au-calculator/cost-3yr.html">
+<style>
+:root{--navy:#0A1628;--ink:#0D1726;--body:#42526C;--muted:#5F6E84;--line:#E4E7EE;--line2:#EEF0F5;--cream:#FAF9F5;--white:#fff;--gold:#C79A2E;--gold-ink:#8A6A16;--red:#B23A3A;--r:16px;--shadow:0 10px 30px rgba(13,23,38,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--navy:#F2F4F8;--ink:#E9ECF2;--body:#C3CBD8;--muted:#9AA6B8;--line:#2A3446;--line2:#222B3A;--cream:#0E1420;--white:#151D2B;--gold:#E4BC5A;--gold-ink:#E4BC5A;--red:#F08A8A;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.brandline{display:flex;align-items:center;gap:9px;padding:18px 0 10px;font-size:12px;color:var(--muted)}
+.brandline .mark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:10.5px;background:linear-gradient(145deg,#E4BC5A,#C79A2E);color:#2A1E00}
+.brandline b{color:var(--body);font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(21px,5.6vw,26px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.6}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--body);margin:12px 0 6px}
+input,select{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--white);color:var(--ink);font-size:15px;font-weight:600;font-family:inherit;appearance:none}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(199,154,46,.18)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.total{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:2px 0 8px}
+.verdict{font-size:13.5px;color:var(--body);margin:0 0 10px;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--body);text-align:left}
+td:last-child,th:last-child{text-align:right;font-weight:700;color:var(--ink)}
+.warn{color:var(--red);font-size:12px;margin:8px 0 0}
+.src{color:var(--muted);font-size:11.5px;line-height:1.65;margin:0}
+.next{margin-top:16px}
+.next h2{font-size:16px;margin:0 0 10px;font-weight:800}
+.step{display:block;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.step:hover{border-color:var(--gold)}
+.step .tag{font-size:11px;color:var(--muted);font-weight:700}
+.step .ttl{font-weight:800;margin:2px 0;font-size:14.5px}
+.step .price{color:var(--gold-ink);font-weight:800}
+.step .why{font-size:12.5px;color:var(--body);margin:4px 0 0;line-height:1.55}
+.foot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.foot a{color:var(--gold-ink);font-weight:700}
+@media print{.next,.noprint{display:none}body{background:#fff}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="brandline"><span class="mark">AU</span><b>Sunny (써니)</b><span>· 호주 간호유학 데이터 노트</span></div>
+<h1>호주 유학 비용 3년 총액 계산기</h1>
+<p class="sub">과정 기간과 학비를 넣으면 최대 3년(36개월) 동안 드는 학비·생활비·보험·비자·항공비를 연도별로 나눠 보여줍니다. 금액은 모두 호주 달러(A&#36;)입니다.</p>
+<div class="card">
+<div class="row"><div><label for="months">과정 기간 (개월, 최대 36)</label><input id="months" type="number" min="1" max="36" value="24" inputmode="numeric"></div>
+<div><label for="fee">연 학비 (A&#36;, CoE·학교 공지 기준)</label><input id="fee" type="number" min="0" value="37000" inputmode="numeric"></div></div>
+<div class="row"><div><label for="rise">학비 연 인상률 (%) · 학교 공지가 없으면 0</label><input id="rise" type="number" min="0" step="0.5" value="0" inputmode="decimal"></div>
+<div><label for="living">연 생활비 (A&#36;) · 비자 기준액 29,710</label><input id="living" type="number" min="0" value="29710" inputmode="numeric"></div></div>
+<div class="row"><div><label for="oshc">OSHC 연 보험료 (A&#36;) · 보험사 견적</label><input id="oshc" type="number" min="0" value="" placeholder="견적 금액 입력" inputmode="numeric"></div>
+<div><label for="visa">학생비자 신청비 (A&#36;, 1회)</label><input id="visa" type="number" min="0" value="2500" inputmode="numeric"></div></div>
+<div class="row"><div><label for="travel">항공비 (A&#36;, 1회)</label><input id="travel" type="number" min="0" value="2000" inputmode="numeric"></div>
+<div><label for="fx">원화 환산 (1 A&#36; = 원) · 비우면 생략</label><input id="fx" type="number" min="0" step="0.1" value="" placeholder="오늘 환율 입력" inputmode="decimal"></div></div>
+</div>
+<div class="card" aria-live="polite"><div class="sub" style="margin:0">과정 전체 총액</div><div class="total" id="total">A&#36;0</div>
+<p class="verdict" id="verdict"></p>
+<table id="rows"></table><p class="warn" id="warn"></p>
+<p class="noprint" style="margin:12px 0 0"><button type="button" onclick="window.print()" style="height:42px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-weight:700;font-family:inherit">인쇄 / PDF로 저장</button></p></div>
+<p class="src">기준: 연 생활비 기본값 A&#36;29,710은 학생비자(500) 재정증빙 기준액입니다(LIN 19/198, legislation.gov.au/F2024L00529). 실제 생활비는 도시·주거 형태에 따라 다르니 본인 예산으로 바꿔 넣으세요. 학생비자 신청비 A&#36;2,500은 2026년 7월 1일 기준 금액입니다. 항공비 기본값은 재정증빙 계산의 여행비 기준과 같은 금액입니다. 마지막 해가 12개월보다 짧으면 학비·생활비·보험료를 개월 수만큼 나눠 계산합니다. 학비 인상률은 학교 공지 값이 있을 때만 넣으세요. 동반 가족 비용은 넣지 않았습니다(2026년 10월 2일부터 대부분 동반 불가). 정보 제공용이며 입학·비자 결과를 보장하지 않습니다.</p>
+<p class="src" style="margin-top:8px">잔고증명 금액만 필요하다면 → <a href="fund.html" style="color:var(--gold-ink);font-weight:700">학생비자 잔고증명 계산기</a></p>
+<div class="next"><h2>계산은 끝났고, 남은 건 순서입니다.</h2>
+<a class="step" href="https://litt.ly/economicfreedom/sale/UOZETXp"><div class="tag">1단계 · 0원</div><div class="ttl">무료 체크리스트 — 역산 타임라인 24항목</div><p class="why">개강일에서 거꾸로, 언제 무엇을 내야 하는지 먼저 확인하세요.</p></a>
+<a class="step" href="https://litt.ly/economicfreedom/sale/0lQ0aPR"><div class="tag">2단계 · <span class="price">59,000원</span></div><div class="ttl">유학원 없이 준비한 1차 데이터 코어 킷</div><p class="why">학생비자 신청비만 A&#36;2,500입니다. 서류가 빠져 다시 내면 그 비용이 한 번 더 듭니다.</p></a>
+<a class="step" href="https://litt.ly/economicfreedom/sale/rsx0lyf"><div class="tag">3단계 · 5명 한정 · <span class="price">290,000원</span></div><div class="ttl">호주 RN 패스 클럽 — 1:1 질문 + 코어 킷 포함</div><p class="why">내 조건이 표준과 달라 하나씩 물어볼 사람이 필요할 때.</p></a>
+<p class="src">코어 킷을 이미 샀다면 결제 전에 알려 주세요. 확인 후 차액으로 안내합니다. 이 계산기는 정보 제공용이며 입학·비자 결과를 보장하지 않습니다.</p>
+</div>
+<div class="foot">금액은 공개된 공식 자료로 계산한 추정치이고, 입학·비자 결과를 보장하지 않습니다. 규정은 수시로 바뀌니 신청 직전에 원문을 다시 확인하세요.<br><a href="./">← 실비·영주권 점수 계산기로 돌아가기</a></div>
+</div>
+<script>
+function calcCost(i){var m=Math.min(36,Math.max(1,Math.round(+i.months||0))),fee=+i.fee||0,rise=(+i.rise||0)/100,liv=+i.living||0,oshc=+i.oshc||0,visa=+i.visa||0,tr=+i.travel||0;
+var yrs=[],left=m,y=0,total=0;
+while(left>0){var mm=Math.min(12,left),f=mm/12;var row={y:y+1,months:mm,fee:Math.round(fee*Math.pow(1+rise,y)*f),living:Math.round(liv*f),oshc:Math.round(oshc*f),once:y===0?visa+tr:0};
+row.sum=row.fee+row.living+row.oshc+row.once;total+=row.sum;yrs.push(row);left-=mm;y++;}
+return{months:m,years:yrs,total:total,oshcBlank:!(+i.oshc)};}
+function verdict(r){
+if(r.oshcBlank)return'OSHC 보험료가 비어 있어 0으로 계산했어요. 학생비자는 비자 기간 전체 OSHC 가입이 조건이라, 견적 금액을 넣어야 실제 총액이 나옵니다.';
+if(r.months<12)return'1년 미만 과정이라 학비·생활비·보험료를 '+r.months+'개월 비율로 계산했어요. 비자 신청비와 항공비는 그대로 1회 들어갑니다.';
+return'첫해에 비자 신청비와 항공비가 몰려 있어서 1년 차 금액이 가장 큽니다. 1년 차 금액부터 먼저 준비하세요.';}
+if(typeof document!=='undefined'){var ids=['months','fee','rise','living','oshc','visa','travel','fx'];
+var fmt=function(n){return'A$'+n.toLocaleString('en-AU')};
+var won=function(n,fx){return fx>0?' (약 '+Math.round(n*fx/10000).toLocaleString('ko-KR')+'만 원)':''};
+function run(){var i={};ids.forEach(function(k){i[k]=document.getElementById(k).value});var r=calcCost(i),fx=+i.fx||0;
+document.getElementById('total').textContent=fmt(r.total)+won(r.total,fx);
+document.getElementById('verdict').textContent=verdict(r);
+var h='<tr><th>연차 (개월)</th><th>학비</th><th>생활비</th><th>OSHC</th><th>비자·항공</th><th>합계</th></tr>';
+r.years.forEach(function(x){h+='<tr><td>'+x.y+'년 차 ('+x.months+')</td><td>'+x.fee.toLocaleString('en-AU')+'</td><td>'+x.living.toLocaleString('en-AU')+'</td><td>'+x.oshc.toLocaleString('en-AU')+'</td><td>'+x.once.toLocaleString('en-AU')+'</td><td>'+x.sum.toLocaleString('en-AU')+'</td></tr>';});
+document.getElementById('rows').innerHTML=h;
+document.getElementById('warn').textContent=(+i.months>36)?'36개월까지만 계산했어요. 그 이후 기간은 따로 더해 주세요.':'';}
+ids.forEach(function(k){document.getElementById(k).addEventListener('input',run)});run();}
+if(typeof module!=='undefined')module.exports={calcCost:calcCost,verdict:verdict};
+</script></body></html>

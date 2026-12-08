@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Australian Nurse Take-Home Pay Calculator (2026–27) | Sunny</title>
+<meta name="description" content="Work out an Australian nurse's take-home pay after income tax and the 2% Medicare levy, using 2026–27 resident tax rates. Yearly, monthly and fortnightly pay plus employer super.">
+<meta name="theme-color" content="#FAF9F5">
+<meta name="author" content="Sunny">
+<link rel="canonical" href="https://iseonyeong81-netizen.github.io/sunny-studio/au-calculator/en/nurse-pay.html">
+<style>
+:root{--navy:#0A1628;--ink:#0D1726;--body:#42526C;--muted:#5F6E84;--line:#E4E7EE;--line2:#EEF0F5;--cream:#FAF9F5;--white:#fff;--gold:#C79A2E;--gold-ink:#8A6A16;--red:#B23A3A;--r:16px;--shadow:0 10px 30px rgba(13,23,38,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--navy:#F2F4F8;--ink:#E9ECF2;--body:#C3CBD8;--muted:#9AA6B8;--line:#2A3446;--line2:#222B3A;--cream:#0E1420;--white:#151D2B;--gold:#E4BC5A;--gold-ink:#E4BC5A;--red:#F08A8A;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+.brandline{display:flex;align-items:center;gap:9px;padding:18px 0 10px;font-size:12px;color:var(--muted)}
+.brandline .mark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:10.5px;background:linear-gradient(145deg,#E4BC5A,#C79A2E);color:#2A1E00}
+.brandline b{color:var(--body);font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(21px,5.6vw,26px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.6}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--body);margin:12px 0 6px}
+input,select{width:100%;height:46px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--white);color:var(--ink);font-size:15px;font-weight:600;font-family:inherit;appearance:none}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(199,154,46,.18)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.total{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:2px 0 8px}
+.verdict{font-size:13.5px;color:var(--body);margin:0 0 10px;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--body);text-align:left}
+td:last-child,th:last-child{text-align:right;font-weight:700;color:var(--ink)}
+.warn{color:var(--red);font-size:12px;margin:8px 0 0}
+.src{color:var(--muted);font-size:11.5px;line-height:1.65;margin:0}
+.next{margin-top:16px}
+.next h2{font-size:16px;margin:0 0 10px;font-weight:800}
+.step{display:block;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.step:hover{border-color:var(--gold)}
+.step .tag{font-size:11px;color:var(--muted);font-weight:700}
+.step .ttl{font-weight:800;margin:2px 0;font-size:14.5px}
+.step .price{color:var(--gold-ink);font-weight:800}
+.step .why{font-size:12.5px;color:var(--body);margin:4px 0 0;line-height:1.55}
+.foot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.foot a{color:var(--gold-ink);font-weight:700}
+</style></head>
+<body>
+<div class="wrap">
+<div class="brandline"><span class="mark">AU</span><b>Sunny</b><span>· Australia study notes</span></div>
+<h1>Nurse take-home pay calculator (Australia)</h1>
+<p class="sub">For Australian tax residents. Enter your salary and any penalty rates or overtime to see what lands in your account after income tax and the Medicare levy.</p>
+<div class="card">
+<div class="row"><div><label for="base">Base salary per year (A&#36;, before tax)</label><input id="base" type="number" min="0" value="76000" inputmode="numeric"></div>
+<div><label for="extra">Penalty rates and overtime per year (A&#36;)</label><input id="extra" type="number" min="0" value="0" inputmode="numeric"></div></div>
+<div class="row"><div><label for="fy">Tax year</label><select id="fy"><option value="2026-27">2026–27 (from 1 July 2026)</option><option value="2025-26">2025–26</option></select></div>
+<div><label for="sg">Employer super (%) · 12% in 2026–27</label><input id="sg" type="number" min="0" step="0.5" value="12" inputmode="decimal"></div></div>
+</div>
+<div class="card" aria-live="polite"><div class="sub" style="margin:0">Take-home pay per year</div><div class="total" id="total">A&#36;0</div>
+<p class="verdict" id="verdict"></p>
+<table id="rows"></table><p class="warn" id="warn"></p></div>
+<p class="src">Tax rates for residents. 2026–27: 0% up to 18,200 · 15% from 18,201 to 45,000 · 30% from 45,001 to 135,000 · 37% from 135,001 to 190,000 · 45% above 190,000. 2025–26 is the same except the first bracket is 16% (Treasury Laws Amendment (More Cost of Living Relief) Act 2025, ato.gov.au). Medicare levy 2%; the 2025–26 low-income reduction range for a single person is 28,011 to 35,013 (ato.gov.au). All amounts in Australian dollars. Deductions, HELP repayments and the Medicare levy surcharge are not included. The low income tax offset (LITO) is zero from a taxable income of 66,667, so it makes no difference at a typical nurse salary. Super is paid by your employer on top of your pay, so it is not taken out of take-home pay. Super applies to ordinary time earnings, which include shift, weekend and public holiday penalty rates but not overtime (ATO). Estimate only, not tax advice.</p>
+<div class="next"><h2>Know your pay. Now plan the move.</h2>
+<a class="step" href="english.html"><div class="tag">Next step · free</div><div class="ttl">Check your English score first</div><p class="why">Registration needs a set score in every section. See where your PTE or IELTS result lands before you book another test.</p></a>
+<a class="step" href="./"><div class="tag">All free calculators</div><div class="ttl">Australia study and nursing calculators</div><p class="why">Take-home pay and English score checks in one place.</p></a>
+</div>
+<div class="foot">Figures are estimates worked out from published government sources. Your pay slip depends on your award, roster and employer. Rules change, so check the source again before you rely on a number.<br><a href="../nurse-pay.html">한국어로 보기 (Korean version)</a> · <a href="./">All calculators</a></div>
+</div>
+<script>
+var BR={'2026-27':[[18200,0],[45000,.15],[135000,.30],[190000,.37],[Infinity,.45]],'2025-26':[[18200,0],[45000,.16],[135000,.30],[190000,.37],[Infinity,.45]]};
+function incomeTax(ti,fy){var b=BR[fy],t=0,lo=0;for(var k=0;k<b.length;k++){var hi=b[k][0];if(ti>lo)t+=(Math.min(ti,hi)-lo)*b[k][1];lo=hi;}return t;}
+function medicare(ti,fy){if(fy==='2025-26'){if(ti<=28011)return 0;if(ti<=35013)return Math.min(.1*(ti-28011),.02*ti);}return .02*ti;}
+function calcPay(i){var base=+i.base||0,extra=+i.extra||0,ti=base+extra,tax=incomeTax(ti,i.fy),ml=medicare(ti,i.fy),net=ti-tax-ml;
+return{ti:ti,extra:extra,fy:i.fy,tax:Math.round(tax),ml:Math.round(ml),net:Math.round(net),month:Math.round(net/12),fn:Math.round(net/26),sup:Math.round(base*(+i.sg||0)/100)};}
+function verdict(r){
+if(r.fy==='2025-26')return'You are using last year’s rates. From 1 July 2026 the first bracket drops from 16% to 15%, so the same salary takes home a little more.';
+if(r.extra>0)return'This includes penalty rates and overtime. Your real pay changes with your roster, so treat this as one possible year.';
+return'This is base pay only. Night, weekend and public holiday shifts add to it, so your actual pay can be higher than this.';}
+if(typeof document!=='undefined'){var ids=['base','extra','fy','sg'];
+var fmt=function(n){return'A$'+n.toLocaleString('en-AU')};
+function run(){var i={};ids.forEach(function(k){i[k]=document.getElementById(k).value});var r=calcPay(i);
+document.getElementById('total').textContent=fmt(r.net);
+document.getElementById('verdict').textContent=verdict(r);
+document.getElementById('rows').innerHTML='<tr><td>Taxable income</td><td>'+fmt(r.ti)+'</td></tr><tr><td>Income tax</td><td>−'+fmt(r.tax)+'</td></tr><tr><td>Medicare levy</td><td>−'+fmt(r.ml)+'</td></tr><tr><td>Per month (÷12)</td><td>'+fmt(r.month)+'</td></tr><tr><td>Per fortnight (÷26)</td><td>'+fmt(r.fn)+'</td></tr><tr><td>Employer super (on top)</td><td>'+fmt(r.sup)+'</td></tr>';
+document.getElementById('warn').textContent=(r.fy==='2026-27'&&r.ti<40000)?'The 2026–27 Medicare low-income reduction is not applied here yet.':'';}
+ids.forEach(function(k){document.getElementById(k).addEventListener('input',run)});run();}
+if(typeof module!=='undefined')module.exports={calcPay:calcPay,verdict:verdict};
+</script></body></html>
