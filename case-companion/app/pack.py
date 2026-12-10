@@ -39,51 +39,53 @@ DISCLAIMER = watcher.DISCLAIMER + (" We are not a registered migration agent (MA
                                   "Case Companion is not affiliated with AHPRA, NMBA, ANMAC "
                                   "or the Department of Home Affairs.")
 
-STAGES = [
-    ("Pick your stream and check the English standard",
-     "AHPRA / NMBA set the streams and the English evidence each one needs. Confirm yours "
-     "before you book a test.",
-     "NMBA — Registration standards"),
-    ("Book or confirm your English test",
-     "OET, IELTS or PTE results have a validity window. Note the date yours was issued.",
-     "NMBA — Registration standards"),
-    ("Collect the documents nobody warns you about",
-     "Passport, degree certificate and transcripts, proof of registration in every country "
-     "you have practised in, and a statement of service for each employer you are claiming.",
-     "NMBA — Requirements for registration"),
-    ("Skills assessment (if your pathway needs one)",
-     "ANMAC assesses qualifications and English for migration purposes. Fees and stream "
-     "names change — check the fee table the day you pay.",
-     "ANMAC — Skilled migrants"),
-    ("Lodge with AHPRA",
-     "Application, photo, certified documents and the fee. Keep the lodgement receipt: it "
-     "is the date everything else is measured from.",
-     "AHPRA / NMBA — Registration standards"),
-    ("Outcomes and the OSCE window",
-     "If you are asked to sit the OSCE, your eligibility window and booking dates are set "
-     "by the boards. Put both dates in your calendar the day you are told.",
-     "NMBA — Registration standards"),
-    ("Visa timing",
-     "Visa requirements and processing times move without notice. Read the quarterly "
-     "reporting and the news archive before you fix a departure date.",
-     "Home Affairs — News archive / Visa processing times"),
-    ("Keep watching after you lodge",
-     "Most of the damage happens after lodging: a fee change, a new English standard, a "
-     "cut-off date. That is what the alerts in section 4 are for.",
-     "All four sources"),
-]
-
 # (target id, heading, keywords to quote)
 QUOTE_SECTIONS = [
-    ("nmba-registration-standards", "Registration standards — the lines that decide your case",
+    ("nmba-registration-standards", "Registration standards — quoted from the page today",
      ("english", "standard", "osce", "stream", "fee")),
-    ("anmac-skilled-migrants", "Skills assessment — what the page says today",
+    ("anmac-skilled-migrants", "Skilled migrants — quoted from the page today",
      ("fee", "assessment", "english", "stream", "portal")),
-    ("homeaffairs-news", "Home Affairs — latest news headlines",
+    ("homeaffairs-news", "Home Affairs news — headlines on the page today",
      ("visa", "nurs", "skill", "english", "processing")),
-    ("homeaffairs-processing-times", "Processing times — reporting",
+    ("homeaffairs-processing-times", "Processing times — quoted from the page today",
      ("quarter", "processing", "report")),
 ]
+
+
+def register_rows() -> list[dict]:
+    """One row per watched page: where it is, how it was read, and when.
+
+    Only facts we actually hold are shown — the checker's own state — so nothing in the
+    pack can be read as a statement about someone's eligibility.
+    """
+    last_sources = {}
+    try:
+        last = watcher.json.loads((watcher.STATE / "last_run.json").read_text("utf-8"))
+        for res in last.get("results") or []:
+            last_sources[res.get("id")] = res.get("source")
+    except Exception:  # noqa: BLE001
+        pass
+    rows = []
+    for t in watcher.TARGETS:
+        st = watcher.load_state(t["id"])
+        src = last_sources.get(t["id"])
+        if src == "archive":
+            route = "Internet Archive copy · 1–2 day delay possible"
+        elif src == "direct":
+            route = "Read directly from the page"
+        elif t.get("archive_fallback"):
+            route = "Direct, or the Internet Archive copy if the site blocks us"
+        else:
+            route = "Read directly from the page"
+        rows.append({
+            "id": t["id"],
+            "name": t["name"],
+            "url": t["url"],
+            "route": route,
+            "watching_since": (st.get("baseline_at") or "—")[:10],
+            "last_checked": (st.get("last_run") or "—")[:16].replace("T", " ") + " UTC",
+        })
+    return rows
 
 
 def styles():
@@ -182,7 +184,7 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
 
     # ---- header ---------------------------------------------------------- #
     flow.append(Paragraph("EARLY-BIRD CASE PACK · A$29", st["kicker"]))
-    flow.append(Paragraph("Your registration case, dated and sourced", st["h1"]))
+    flow.append(Paragraph("The four official pages, dated and logged", st["h1"]))
     flow.append(Paragraph(
         f"Prepared {checked_label} at {checked.strftime('%H:%M')} UTC"
         + (f" for {esc(buyer_email)}" if buyer_email else "")
@@ -192,10 +194,11 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
     flow.append(Spacer(1, 6))
 
     first_box = Table([[Paragraph(
-        "<b>What this is.</b> A dated checklist of the steps, documents and sources in an "
-        "overseas-qualified nurse or midwife's Australian registration case, with the exact "
-        "official page behind each step.<br/><br/>"
-        "<b>What this is not.</b> " + esc(DISCLAIMER), st["box"])]],
+        "<b>What this is.</b> A dated log of what four official pages said on the day this pack "
+        "was made, with the official URL and the date behind every line — a change log and a "
+        "verified source index.<br/><br/>"
+        "<b>What this is not.</b> It is not a document checklist, an assessment of your "
+        "eligibility, or advice about what to submit. " + esc(DISCLAIMER), st["box"])]],
         colWidths=[doc.width])
     first_box.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), ACCENT_BG),
@@ -207,18 +210,23 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
     ]))
     flow.append(first_box)
 
-    # ---- the case in order ---------------------------------------------- #
-    flow.append(Paragraph("1 · Your case in order", st["h2"]))
+    # ---- the register --------------------------------------------------- #
+    reg = register_rows()
+    flow.append(Paragraph("1 · The four pages, logged", st["h2"]))
     flow.append(Paragraph(
-        "Eight stages. Tick them off as you go; the right-hand column is the page that decides "
-        "that stage, and we watch all of them for you.", st["small"]))
-    rows = [[Paragraph("<b>Stage</b>", st["small"]), Paragraph("<b>What to do</b>", st["small"]),
-             Paragraph("<b>Source</b>", st["small"])]]
-    for i, (title, what, src) in enumerate(STAGES, 1):
-        rows.append([Paragraph("[  ] " + esc(title), st["body"]),
-                     Paragraph(esc(what), st["body"]),
-                     Paragraph(esc(src), st["small"])])
-    t = Table(rows, colWidths=[doc.width * 0.27, doc.width * 0.50, doc.width * 0.23])
+        "Every page this pack covers, the exact URL, how it was read and when. A page you can "
+        "open yourself in one click.", st["small"]))
+    rows = [[Paragraph("<b>Page</b>", st["small"]), Paragraph("<b>Official URL</b>", st["small"]),
+             Paragraph("<b>Read via</b>", st["small"]), Paragraph("<b>Watching since</b>", st["small"]),
+             Paragraph("<b>Last checked</b>", st["small"])]]
+    for r in reg:
+        rows.append([Paragraph(esc(r["name"]), st["body"]),
+                     Paragraph(esc(r["url"]), st["small"]),
+                     Paragraph(esc(r["route"]), st["small"]),
+                     Paragraph(esc(r["watching_since"]), st["small"]),
+                     Paragraph(esc(r["last_checked"]), st["small"])])
+    t = Table(rows, colWidths=[doc.width * 0.22, doc.width * 0.34, doc.width * 0.18,
+                               doc.width * 0.12, doc.width * 0.14])
     t.setStyle(TableStyle([
         ("GRID", (0, 0), (-1, -1), 0.4, LINE),
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f5f8f7")),
@@ -232,7 +240,7 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
 
     # ---- quotes ---------------------------------------------------------- #
     flow.append(Spacer(1, 8))
-    flow.append(Paragraph("2 · What the official pages say today", st["h2"]))
+    flow.append(Paragraph("2 · What the pages said on the day this pack was made", st["h2"]))
     flow.append(Paragraph(
         f"Quoted verbatim from the page text captured on {checked_label}. If a line is not here, "
         "the page did not state it in a form worth quoting — open the link.", st["small"]))
@@ -255,21 +263,17 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
         blk.append(Paragraph("Source: " + esc(target["url"]), st["small"]))
         flow.append(KeepTogether(blk))
 
-    # ---- your dates ------------------------------------------------------ #
-    flow.append(Paragraph("3 · Your dates (fill these in)", st["h2"]))
+    # ---- source sheet ---------------------------------------------------- #
+    flow.append(Paragraph("3 · Your source sheet", st["h2"]))
     flow.append(Paragraph(
-        "Most missed deadlines are not on any page — they are the gaps between your own dates. "
-        "Write them once, here, and check them against the sources in section 2.", st["small"]))
-    date_rows = [
-        ["English test", "date taken", "result valid until"],
-        ["Documents finished", "date", "certified copy done?"],
-        ["Skills assessment", "lodged", "decision"],
-        ["AHPRA application", "lodged", "fee paid"],
-        ["OSCE / outcome", "invited", "window ends"],
-        ["Visa", "lodged", "must enter by"],
-    ]
-    dt = Table([[Paragraph(esc(c), st["small"]) for c in r] for r in date_rows],
-               colWidths=[doc.width * .28, doc.width * .36, doc.width * .36])
+        "The same four links, with the date this pack checked them and a blank column for the "
+        "date you check them yourself. Keep it next to whatever you are preparing — every line "
+        "in it can be verified at the URL beside it.", st["small"]))
+    sheet = [["Source", "Official URL", "Checked for this pack", "I checked it on"]]
+    for r in reg:
+        sheet.append([r["name"], r["url"], checked_label, ""])
+    dt = Table([[Paragraph(esc(c), st["small"]) for c in r] for r in sheet],
+               colWidths=[doc.width * .26, doc.width * .40, doc.width * .17, doc.width * .17])
     dt.setStyle(TableStyle([
         ("GRID", (0, 0), (-1, -1), 0.4, LINE),
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f5f8f7")),
@@ -282,10 +286,15 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
     flow.append(Paragraph("4 · How you will know when any of this changes", st["h2"]))
     flow.append(Paragraph(
         "Your address is already on the alert list from this purchase — nothing else to do. "
-        "Every day we read the four pages in section 2 and compare their text. A change only "
+        "Every day we read the four pages in section 1 and compare their text. A change only "
         "counts once it appears on two checks in a row, so a timestamp or a rotating banner never "
         "reaches you. When it does count, you get one email: the changed lines, the page, and both "
         "dates. Unsubscribe from any email, one click.", st["body"]))
+    flow.append(Paragraph(
+        "Coverage: instant alerts cover ANMAC and the two Home Affairs pages, read directly. "
+        "NMBA is read through the Internet Archive copy, which can be 1–2 days behind, so NMBA "
+        "changes are sent in the free weekly digest only and are never part of the paid instant "
+        "alerts.", st["small"]))
     flow.append(Paragraph(
         "Alerts included until " + (checked + timedelta(days=365)).strftime("%d %B %Y")
         + " — 12 months from this pack.", st["small"]))

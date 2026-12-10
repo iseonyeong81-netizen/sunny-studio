@@ -116,13 +116,15 @@ Your Early-Bird Case Pack is attached. It was generated at the time of this emai
 text we last captured from the official pages, so every quote carries the date it was read.
 
 What is inside
-  1. Your case in order — eight stages with the page that decides each one
-  2. What the official pages say today — quoted verbatim, with the source link
-  3. Your dates — the gaps between them are what get missed
-  4. How you will know when any of this changes
+  1. The four pages, logged — the exact URL, how it was read, and when
+  2. What the pages said on the day the pack was made — quoted verbatim, with the source link
+  3. Your source sheet — the same four links, to verify yourself
+  4. How you will know when any of it changes
 
-You are already on the alert list: roughly 12 months of change emails for
-NMBA, ANMAC and Home Affairs. Nothing else to set up. Unsubscribe from any email, one click.
+You are already on the alert list: roughly 12 months of change emails — instant on ANMAC and
+the two Home Affairs pages, and the free weekly digest for NMBA, which is read through the
+Internet Archive copy and can be 1–2 days behind. Nothing else to set up. Unsubscribe from
+any email, one click.
 
 If the attachment is missing or will not open, reply to this email and it is re-sent
 automatically — you do not need to explain anything.
@@ -140,10 +142,13 @@ def monthly_email(buyer: str) -> tuple[str, str]:
     subject = "You are on the list — instant alerts are on"
     body = f"""Hi,
 
-Instant alerts are active for this address. Every day we read the NMBA registration standards,
-the ANMAC skilled migration page, the Home Affairs news archive and the Home Affairs quarterly
-processing report. When the text changes twice in a row, you get one email: the changed lines,
-the page, and both dates.
+Instant alerts are active for this address. Every day we read the ANMAC skilled migration page,
+the Home Affairs news archive and the Home Affairs quarterly processing report. When the text
+changes twice in a row, you get one email: the changed lines, the page, and both dates.
+
+NMBA is read through the Internet Archive copy, which can be 1–2 days behind, so NMBA changes
+reach you in the free weekly digest instead of the instant alert — every digest says which copy
+it read.
 
 Nothing else to do. Cancel any time from the footer of any email.
 

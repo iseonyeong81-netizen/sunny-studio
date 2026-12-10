@@ -44,7 +44,7 @@ REPORTS = Path(os.environ.get("CC_REPORTS_DIR", ROOT / "reports"))
 
 DISCLAIMER = ("This service only alerts you to changes on official pages. "
               "It is not migration or legal advice.")
-SITE = os.environ.get("CC_SITE_URL", "https://iseonyeong81-netizen.github.io/sunny-studio/case-companion/")
+SITE = os.environ.get("CC_SITE_URL", "https://iseonyeong81-netizen.github.io/case-companion/")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/121.0.0.0 Safari/537.36")
 
