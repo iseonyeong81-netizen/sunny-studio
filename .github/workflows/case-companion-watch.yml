@@ -1,0 +1,61 @@
+name: case-companion-watch
+
+# Daily check of the four official pages, weekly summary on Mondays.
+# Runs without secrets: it simply writes what it found and sends nothing.
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 06:17 AEST daily
+    - cron: "5 22 * * 0"    # 07:05 AEST Monday — digest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore watcher state
+        uses: actions/cache/restore@v4
+        with:
+          path: case-companion/app/state
+          key: cc-state-${{ github.run_id }}
+          restore-keys: cc-state-
+
+      - name: Check the pages
+        env:
+          CC_RESEND_API_KEY: ${{ secrets.CC_RESEND_API_KEY }}
+          CC_FROM: ${{ secrets.CC_FROM }}
+          CC_GUMROAD_TOKEN: ${{ secrets.CC_GUMROAD_TOKEN }}
+          CC_SUBSCRIBERS_URL: ${{ secrets.CC_SUBSCRIBERS_URL }}
+          CC_SITE_URL: ${{ vars.CC_SITE_URL }}
+        run: |
+          if [ -f case-companion/app/state/snapshots/anmac-skilled-migrants.txt ] && [ "$(date +%u)" = "1" ] && [ "${{ github.event.schedule }}" = "5 22 * * 0" ]; then
+            python3 case-companion/app/watcher.py --digest || true
+          fi
+          python3 case-companion/app/watcher.py --once
+
+      - name: Save watcher state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: case-companion/app/state
+          key: cc-state-${{ github.run_id }}
+
+      - name: Keep the diff files for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ github.run_id }}
+          path: |
+            case-companion/app/reports
+            case-companion/app/outbox
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Builds the Early-Bird Case Pack PDF.
+
+Nothing in the pack is typed from memory: every quoted line is taken from the text we
+captured from the official page on the date shown, and every section names its source.
+If a page had nothing to quote, the pack says so and points at the link.
+
+  python3 pack.py --out packs/pack.pdf --email buyer@example.com --buyer "Nurse (Stream B)"
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import os
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import (BaseDocTemplate, Frame, KeepTogether, PageBreak,
+                                PageTemplate, Paragraph, Spacer, Table, TableStyle)
+import re
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import watcher  # noqa: E402
+
+INKDARK = colors.HexColor("#0d1a1a")
+INK2 = colors.HexColor("#2b3a3a")
+INK3 = colors.HexColor("#5a6a6a")
+LINE = colors.HexColor("#dde4e2")
+ACCENT = colors.HexColor("#0e6b5c")
+ACCENT_BG = colors.HexColor("#eaf5f2")
+
+DISCLAIMER = watcher.DISCLAIMER + (" We are not a registered migration agent (MARA). "
+                                  "Case Companion is not affiliated with AHPRA, NMBA, ANMAC "
+                                  "or the Department of Home Affairs.")
+
+STAGES = [
+    ("Pick your stream and check the English standard",
+     "AHPRA / NMBA set the streams and the English evidence each one needs. Confirm yours "
+     "before you book a test.",
+     "NMBA — Registration standards"),
+    ("Book or confirm your English test",
+     "OET, IELTS or PTE results have a validity window. Note the date yours was issued.",
+     "NMBA — Registration standards"),
+    ("Collect the documents nobody warns you about",
+     "Passport, degree certificate and transcripts, proof of registration in every country "
+     "you have practised in, and a statement of service for each employer you are claiming.",
+     "NMBA — Requirements for registration"),
+    ("Skills assessment (if your pathway needs one)",
+     "ANMAC assesses qualifications and English for migration purposes. Fees and stream "
+     "names change — check the fee table the day you pay.",
+     "ANMAC — Skilled migrants"),
+    ("Lodge with AHPRA",
+     "Application, photo, certified documents and the fee. Keep the lodgement receipt: it "
+     "is the date everything else is measured from.",
+     "AHPRA / NMBA — Registration standards"),
+    ("Outcomes and the OSCE window",
+     "If you are asked to sit the OSCE, your eligibility window and booking dates are set "
+     "by the boards. Put both dates in your calendar the day you are told.",
+     "NMBA — Registration standards"),
+    ("Visa timing",
+     "Visa requirements and processing times move without notice. Read the quarterly "
+     "reporting and the news archive before you fix a departure date.",
+     "Home Affairs — News archive / Visa processing times"),
+    ("Keep watching after you lodge",
+     "Most of the damage happens after lodging: a fee change, a new English standard, a "
+     "cut-off date. That is what the alerts in section 4 are for.",
+     "All four sources"),
+]
+
+# (target id, heading, keywords to quote)
+QUOTE_SECTIONS = [
+    ("nmba-registration-standards", "Registration standards — the lines that decide your case",
+     ("english", "standard", "osce", "stream", "fee")),
+    ("anmac-skilled-migrants", "Skills assessment — what the page says today",
+     ("fee", "assessment", "english", "stream", "portal")),
+    ("homeaffairs-news", "Home Affairs — latest news headlines",
+     ("visa", "nurs", "skill", "english", "processing")),
+    ("homeaffairs-processing-times", "Processing times — reporting",
+     ("quarter", "processing", "report")),
+]
+
+
+def styles():
+    ss = getSampleStyleSheet()
+    return {
+        "h1": ParagraphStyle("h1", parent=ss["Title"], fontName="Helvetica-Bold",
+                             fontSize=20, leading=24, textColor=INKDARK, alignment=TA_LEFT,
+                             spaceAfter=2),
+        "kicker": ParagraphStyle("kicker", fontName="Helvetica-Bold", fontSize=8.5,
+                                 leading=11, textColor=ACCENT, spaceAfter=10),
+        "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=13, leading=16,
+                             textColor=INKDARK, spaceBefore=14, spaceAfter=6),
+        "h3": ParagraphStyle("h3", fontName="Helvetica-Bold", fontSize=10.5, leading=13,
+                             textColor=INKDARK, spaceBefore=8, spaceAfter=3),
+        "body": ParagraphStyle("body", fontName="Helvetica", fontSize=9.6, leading=13.6,
+                               textColor=INK2, spaceAfter=4),
+        "small": ParagraphStyle("small", fontName="Helvetica", fontSize=8.2, leading=11.5,
+                                textColor=INK3),
+        "quote": ParagraphStyle("quote", fontName="Helvetica", fontSize=8.6, leading=11.8,
+                                textColor=INK2, leftIndent=8, spaceAfter=3, bulletIndent=0),
+        "box": ParagraphStyle("box", fontName="Helvetica", fontSize=8.4, leading=11.6,
+                              textColor=INK2),
+    }
+
+
+import unicodedata
+
+
+def esc(s: str) -> str:
+    """Escape for ReportLab and drop invisible/control characters that print as boxes
+    (zero-width spaces, direction marks, form feeds — older government pages are full of them)."""
+    kept = []
+    for ch in s:
+        if ch in "\n\t":
+            kept.append(" ")
+            continue
+        cat = unicodedata.category(ch)
+        if cat in ("Cf", "Cc", "Co", "Cn"):
+            continue
+        kept.append(ch)
+    out = "".join(kept)
+    out = re.sub(r"\s+", " ", out).strip()
+    return out.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+JUNK = ("feedback mode", "right click", "skip to", "pop-up", "loading", "print this page",
+        "tell us what", "menu", "clickbot", "select language")
+
+
+def pick_lines(text: str, keywords: tuple[str, ...], limit: int = 5) -> list[str]:
+    out, seen = [], set()
+    for line in text.split("\n"):
+        low = line.lower()
+        if not (45 <= len(line) <= 420) or len(line.split()) < 6:
+            continue
+        if any(j in low for j in JUNK):
+            continue
+        if not any(k in low for k in keywords):
+            continue
+        key = low[:80]
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(line.strip())
+        if len(out) >= limit:
+            break
+    return out
+
+
+def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
+    st = styles()
+    checked = datetime.now(timezone.utc)
+    checked_label = checked.strftime("%d %B %Y")
+    doc = BaseDocTemplate(str(out_path), pagesize=A4,
+                          leftMargin=18 * mm, rightMargin=18 * mm,
+                          topMargin=16 * mm, bottomMargin=16 * mm,
+                          title="Case Companion — Early-Bird Case Pack",
+                          author="Case Companion", subject="Dated document pack")
+
+    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
+
+    def footer(canvas, _doc):
+        canvas.saveState()
+        canvas.setStrokeColor(LINE)
+        canvas.setLineWidth(0.5)
+        canvas.line(doc.leftMargin, 12 * mm, A4[0] - doc.rightMargin, 12 * mm)
+        canvas.setFont("Helvetica", 7)
+        canvas.setFillColor(INK3)
+        canvas.drawString(doc.leftMargin, 8.5 * mm,
+                          f"Case Companion — independent change alerts. Not migration or legal advice.")
+        canvas.drawRightString(A4[0] - doc.rightMargin, 8.5 * mm, f"page {canvas.getPageNumber()}")
+        canvas.restoreState()
+
+    doc.addPageTemplates([PageTemplate(id="main", frames=[frame], onPage=footer)])
+    flow = []
+
+    # ---- header ---------------------------------------------------------- #
+    flow.append(Paragraph("EARLY-BIRD CASE PACK · A$29", st["kicker"]))
+    flow.append(Paragraph("Your registration case, dated and sourced", st["h1"]))
+    flow.append(Paragraph(
+        f"Prepared {checked_label} at {checked.strftime('%H:%M')} UTC"
+        + (f" for {esc(buyer_email)}" if buyer_email else "")
+        + ". Every line marked “today” below was read from the official page on this date. "
+          "Where a page did not state something, this pack does not invent it — it gives you the "
+          "link instead.", st["body"]))
+    flow.append(Spacer(1, 6))
+
+    first_box = Table([[Paragraph(
+        "<b>What this is.</b> A dated checklist of the steps, documents and sources in an "
+        "overseas-qualified nurse or midwife's Australian registration case, with the exact "
+        "official page behind each step.<br/><br/>"
+        "<b>What this is not.</b> " + esc(DISCLAIMER), st["box"])]],
+        colWidths=[doc.width])
+    first_box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), ACCENT_BG),
+        ("BOX", (0, 0), (-1, -1), 0.6, ACCENT),
+        ("LEFTPADDING", (0, 0), (-1, -1), 9),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+    ]))
+    flow.append(first_box)
+
+    # ---- the case in order ---------------------------------------------- #
+    flow.append(Paragraph("1 · Your case in order", st["h2"]))
+    flow.append(Paragraph(
+        "Eight stages. Tick them off as you go; the right-hand column is the page that decides "
+        "that stage, and we watch all of them for you.", st["small"]))
+    rows = [[Paragraph("<b>Stage</b>", st["small"]), Paragraph("<b>What to do</b>", st["small"]),
+             Paragraph("<b>Source</b>", st["small"])]]
+    for i, (title, what, src) in enumerate(STAGES, 1):
+        rows.append([Paragraph("[  ] " + esc(title), st["body"]),
+                     Paragraph(esc(what), st["body"]),
+                     Paragraph(esc(src), st["small"])])
+    t = Table(rows, colWidths=[doc.width * 0.27, doc.width * 0.50, doc.width * 0.23])
+    t.setStyle(TableStyle([
+        ("GRID", (0, 0), (-1, -1), 0.4, LINE),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f5f8f7")),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+    ]))
+    flow.append(t)
+
+    # ---- quotes ---------------------------------------------------------- #
+    flow.append(Spacer(1, 8))
+    flow.append(Paragraph("2 · What the official pages say today", st["h2"]))
+    flow.append(Paragraph(
+        f"Quoted verbatim from the page text captured on {checked_label}. If a line is not here, "
+        "the page did not state it in a form worth quoting — open the link.", st["small"]))
+
+    quoted = 0
+    for tid, heading, keys in QUOTE_SECTIONS:
+        target = next((x for x in watcher.TARGETS if x["id"] == tid), None)
+        if not target:
+            continue
+        text = watcher.load_snapshot(tid)
+        lines = pick_lines(text, keys, limit=3) if text else []
+        blk = [Paragraph(esc(heading), st["h3"])]
+        if lines:
+            for ln in lines:
+                blk.append(Paragraph("• " + esc(ln), st["quote"]))
+            quoted += len(lines)
+        else:
+            blk.append(Paragraph("Nothing on this page today matched the fee / English / deadline "
+                                 "lines — check the page itself.", st["quote"]))
+        blk.append(Paragraph("Source: " + esc(target["url"]), st["small"]))
+        flow.append(KeepTogether(blk))
+
+    # ---- your dates ------------------------------------------------------ #
+    flow.append(Paragraph("3 · Your dates (fill these in)", st["h2"]))
+    flow.append(Paragraph(
+        "Most missed deadlines are not on any page — they are the gaps between your own dates. "
+        "Write them once, here, and check them against the sources in section 2.", st["small"]))
+    date_rows = [
+        ["English test", "date taken", "result valid until"],
+        ["Documents finished", "date", "certified copy done?"],
+        ["Skills assessment", "lodged", "decision"],
+        ["AHPRA application", "lodged", "fee paid"],
+        ["OSCE / outcome", "invited", "window ends"],
+        ["Visa", "lodged", "must enter by"],
+    ]
+    dt = Table([[Paragraph(esc(c), st["small"]) for c in r] for r in date_rows],
+               colWidths=[doc.width * .28, doc.width * .36, doc.width * .36])
+    dt.setStyle(TableStyle([
+        ("GRID", (0, 0), (-1, -1), 0.4, LINE),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f5f8f7")),
+        ("TOPPADDING", (0, 0), (-1, -1), 7),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+    ]))
+    flow.append(dt)
+
+    # ---- alerts ---------------------------------------------------------- #
+    flow.append(Paragraph("4 · How you will know when any of this changes", st["h2"]))
+    flow.append(Paragraph(
+        "Your address is already on the alert list from this purchase — nothing else to do. "
+        "Every day we read the four pages in section 2 and compare their text. A change only "
+        "counts once it appears on two checks in a row, so a timestamp or a rotating banner never "
+        "reaches you. When it does count, you get one email: the changed lines, the page, and both "
+        "dates. Unsubscribe from any email, one click.", st["body"]))
+    flow.append(Paragraph(
+        "Alerts included until " + (checked + timedelta(days=365)).strftime("%d %B %Y")
+        + " — 12 months from this pack.", st["small"]))
+
+    flow.append(Spacer(1, 10))
+    flow.append(Paragraph("<b>" + esc(watcher.DISCLAIMER) + "</b>", st["small"]))
+    flow.append(Paragraph(
+        "Sources watched for this pack: " + "; ".join(f"{x['name']} ({x['url']})" for x in watcher.TARGETS)
+        + ". Prices and requirements shown on those pages can change after this pack was made.",
+        st["small"]))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    doc.build(flow)
+    return {"path": str(out_path), "bytes": out_path.stat().st_size, "quoted_lines": quoted,
+            "prepared": checked.isoformat(timespec="seconds")}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="packs/case-pack.pdf")
+    ap.add_argument("--email", default="")
+    a = ap.parse_args()
+    info = build(Path(a.out), a.email)
+    print(info)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

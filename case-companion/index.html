@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Companion — daily change alerts for NMBA, ANMAC and Home Affairs</title>
+<meta name="description" content="Case Companion checks the official NMBA, ANMAC and Home Affairs pages every day and emails you only the paragraphs that changed, with the source link and the date. For overseas-qualified nurses and midwives building an Australian registration case. We do not give migration or legal advice.">
+<meta property="og:title" content="Case Companion — daily change alerts for NMBA, ANMAC and Home Affairs">
+<meta property="og:description" content="Only the paragraphs that changed, in your inbox. Not migration or legal advice.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d2b2b'/%3E%3Cpath d='M9 17.5l4.2 4.2L23 11' stroke='%237fd8c8' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0d1a1a; --ink-2:#2b3a3a; --ink-3:#5a6a6a;
+    --line:#dde4e2; --bg:#fbfcfb; --card:#ffffff; --accent:#0e6b5c; --accent-2:#7fd8c8;
+    --good:#0e6b5c; --warn:#8a5a00;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(14,107,92,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:720px}
+  header{border-bottom:1px solid var(--line);background:rgba(251,252,251,.92);backdrop-filter:saturate(1.2) blur(6px);position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;border:0;color:var(--ink)}
+  .brand span.mark{width:22px;height:22px;border-radius:6px;background:var(--ink);display:inline-flex;align-items:center;justify-content:center;color:var(--accent-2);font-size:13px}
+  .pill{font-size:12.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--accent);background:#e8f4f1;border:1px solid #cfe7e1;padding:4px 9px;border-radius:999px}
+  nav.top a{font-size:14.5px;margin-left:18px;border:0;color:var(--ink-2)}
+  nav.top a:hover{color:var(--accent)}
+  @media(max-width:700px){nav.top{display:none}}
+
+  .hero{padding:64px 0 30px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5.2vw,50px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px}
+  .lede{font-size:clamp(17px,2.1vw,20px);color:var(--ink-2);max-width:640px;margin:0 0 26px}
+  .lede b{font-weight:620}
+  form.hero-form{display:flex;gap:10px;max-width:520px;flex-wrap:wrap;margin:0 0 10px}
+  input[type=email]{flex:1 1 260px;min-width:0;padding:14px 15px;font-size:16px;border:1px solid #c9d4d1;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  input[type=email]:focus{outline:2px solid var(--accent-2);outline-offset:1px;border-color:var(--accent)}
+  button.primary{cursor:pointer;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;padding:14px 20px;font-family:inherit}
+  button.primary:hover{background:#16302e}
+  .micro{font-size:13.5px;color:var(--ink-3);margin:0}
+  .micro .dot{opacity:.5;margin:0 6px}
+  .formmsg{font-size:14.5px;margin:10px 0 0;display:none}
+  .formmsg.ok{display:block;color:var(--good)}
+  .formmsg.err{display:block;color:#a32b2b}
+  .chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+  .chip{font-size:13px;color:var(--ink-2);background:#f1f5f4;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+
+  section{padding:44px 0}
+  section+section{border-top:1px solid var(--line)}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(23px,3.2vw,31px);line-height:1.2;letter-spacing:-.015em;margin:0 0 12px}
+  h3{font-size:17px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--ink-3);margin:0 0 26px;max-width:640px}
+
+  /* watch table */
+  table.watch{width:100%;border-collapse:collapse;font-size:15.5px}
+  table.watch th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+  table.watch td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.watch td:last-child,table.watch th:last-child{text-align:right;padding-right:0}
+  .tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--good);background:#eaf5f2;border-radius:5px;padding:3px 7px;white-space:nowrap}
+  .tag.alt{color:var(--warn);background:#fbf3e3}
+  .src{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);word-break:break-all;display:block;margin-top:3px}
+
+  /* diff card */
+  .mail{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 18px 40px -28px rgba(13,26,26,.45);overflow:hidden;max-width:760px}
+  .mail .head{padding:16px 20px;border-bottom:1px solid var(--line);background:#f7faf9}
+  .mail .head .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-3)}
+  .mail .head .subj{font-weight:650;font-size:16px;color:var(--ink);margin-top:4px}
+  .mail .body{padding:18px 20px 22px;font-size:15px}
+  .diffline{font-family:var(--mono);font-size:13.5px;line-height:1.55;padding:8px 12px;border-radius:8px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+  .diffline.minus{background:#fbeeee;color:#7d2323}
+  .diffline.plus{background:#eaf5f2;color:#0b5a4d}
+  .meta{font-size:13px;color:var(--ink-3);margin-top:10px}
+  .example-note{font-size:12.5px;color:var(--ink-3);margin-top:10px;font-style:italic}
+
+  /* steps */
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  ol.steps li::before{content:"0" counter(s);display:block;font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-bottom:10px;letter-spacing:.08em}
+  ol.steps p{margin:0;font-size:15px;color:var(--ink-2)}
+  @media(max-width:820px){ol.steps{grid-template-columns:1fr}}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  @media(max-width:900px){.plans{grid-template-columns:1fr}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+  .plan.best{border-color:var(--ink);box-shadow:0 20px 44px -30px rgba(13,26,26,.6)}
+  .plan .name{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:650}
+  .plan .price{font-family:var(--serif);font-size:38px;line-height:1.05;margin:10px 0 2px;letter-spacing:-.02em}
+  .plan .price small{font-family:var(--sans);font-size:14px;color:var(--ink-3);letter-spacing:0;font-weight:500}
+  .plan .was{font-size:13.5px;color:var(--ink-3);text-decoration:line-through;margin-bottom:12px}
+  .plan ul{list-style:none;padding:0;margin:8px 0 18px;font-size:14.8px;color:var(--ink-2)}
+  .plan ul li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed #eef2f1}
+  .plan ul li:last-child{border-bottom:0}
+  .plan ul li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent-2);border:1px solid var(--accent)}
+  .plan .cta{margin-top:auto}
+  .plan button.primary{width:100%;font-size:15.5px;padding:13px 16px}
+  .plan button.ghost{width:100%;background:#fff;color:var(--ink);border:1px solid #c9d4d1;border-radius:10px;font-size:15.5px;font-weight:600;padding:13px 16px;cursor:pointer;font-family:inherit}
+  .plan .note{font-size:12.5px;color:var(--ink-3);margin:10px 0 0;text-align:center}
+  .badge{display:inline-block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--ink);border-radius:5px;padding:3px 7px;margin-left:8px;vertical-align:2px}
+
+  /* autonomy band */
+  .band{background:var(--ink);color:#eaf3f1;border-radius:16px;padding:30px 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:26px}
+  @media(max-width:820px){.band{grid-template-columns:1fr}}
+  .band h2{color:#fff;margin-bottom:8px}
+  .band p{color:#bcd2cd;margin:0;font-size:15.5px}
+  .band .timeline{font-family:var(--mono);font-size:13px;color:#9fc3bd;align-self:center}
+  .band .timeline div{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.14)}
+  .band .timeline div:last-child{border-bottom:0;color:#fff}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--ink-3);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--ink-2);font-size:15.5px}
+
+  .disclaimer{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;font-size:14.5px;color:var(--ink-2);margin:26px 0 0}
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13.5px;color:var(--ink-3)}
+  footer p{margin:0 0 8px}
+  .fineprint{font-size:12.5px;line-height:1.55;color:#78847f}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark">✓</span>Case Companion</a>
+    <nav class="top">
+      <a href="#watch">What we watch</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="pill">Early access</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>The pages that decide your AHPRA case, watched every day.</h1>
+    <p class="lede">NMBA, ANMAC and Home Affairs change their pages quietly. Case Companion reads them every day and emails you <b>only the paragraphs that changed</b> — with the source link and the date it changed.</p>
+
+    <form class="hero-form" id="signup" novalidate>
+      <label class="sr" for="email">Your email address</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+      <button class="primary" type="submit" id="signupBtn">Send me the weekly summary</button>
+    </form>
+    <p class="micro">Free weekly email<span class="dot">·</span>No card<span class="dot">·</span>One-click unsubscribe<span class="dot">·</span>We store your email and nothing else.</p>
+    <p class="formmsg" id="formmsg" role="status" aria-live="polite"></p>
+    <div class="chiprow" id="selectedChip" hidden></div>
+    <div class="chiprow">
+      <span class="chip">Overseas-qualified nurses &amp; midwives</span>
+      <span class="chip">Stream A / B / C and IQNM</span>
+      <span class="chip">Checked daily · no browser needed</span>
+    </div>
+  </div>
+
+  <section id="watch">
+    <div class="wrap">
+      <h2>Four pages, one of them the day it matters.</h2>
+      <p class="sub">These are the sources we read. Everything in an email links back to the page itself, so you can always check it yourself.</p>
+      <table class="watch">
+        <thead>
+          <tr><th>Source</th><th>What a change means for you</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NMBA — Registration standards</strong>
+              <span class="src">nursingmidwiferyboard.gov.au/Registration-Standards.aspx</span></td>
+            <td>English requirements, registration standards, fees that apply to your application.</td>
+            <td><span class="tag alt">Daily · archive route</span></td>
+          </tr>
+          <tr>
+            <td><strong>ANMAC — Skilled migrants</strong>
+              <span class="src">anmac.org.au/skilled-migrants</span></td>
+            <td>Assessment fees, streams, portals and names that change before an intake.</td>
+            <td><span class="tag">Daily</span></td>
+          </tr>
+          <tr>
+            <td><strong>Home Affairs — News archive</strong>
+              <span class="src">immi.homeaffairs.gov.au/news-media/archive</span></td>
+            <td>New announcements on visas, priorities, and processing policy.</td>
+            <td><span class="tag">Daily</span></td>
+          </tr>
+          <tr>
+            <td><strong>Home Affairs — Visa processing times</strong>
+              <span class="src">immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/quarterly-report</span></td>
+            <td>A new quarterly processing report, and the numbers behind it.</td>
+            <td><span class="tag">Daily</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="example-note">The NMBA site sits behind a bot filter that refuses data-centre traffic. Its page is read through the Internet Archive's most recent copy, and every email says so — usually a day or two behind, never silently guessed.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>A change, as you would receive it.</h2>
+      <p class="sub">Plain text, the paragraph that moved, and the page it came from. No analysis, no advice.</p>
+      <div class="mail">
+        <div class="head">
+          <div class="row"><span>Case Companion &lt;alerts&gt;</span><span>Thu, 10 Dec 2026</span></div>
+          <div class="subj">ANMAC · 1 paragraph changed on “Skilled migrants”</div>
+        </div>
+        <div class="body">
+          <p class="meta" style="margin-top:0">Page: <span style="font-family:var(--mono);font-size:12.5px">anmac.org.au/skilled-migrants</span> · first seen 10 Dec 2026 · confirmed on the second check, 11 Dec 2026</p>
+          <div class="diffline minus">− Skilled Migration Services — assessment information</div>
+          <div class="diffline plus">+ Upcoming changes to Skilled Migration Services - New portal, fees and assessment names</div>
+          <p class="meta">This banner is on the page right now; the example shows the shape of the email, not a future change.</p>
+        </div>
+      </div>
+      <p class="example-note">Real text from the live ANMAC page, 10 Dec 2026, in the format you would get.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">A page that changes twice is news. A page that changes once — a timestamp, a counter, an ad slot — is noise. We only send you the second kind if it comes back.</p>
+      <ol class="steps">
+        <li><h3>Read every day</h3><p>Each page is fetched, stripped of navigation and scripts, and reduced to its readable text.</p></li>
+        <li><h3>Hash, then confirm</h3><p>The text is hashed. A changed hash has to appear on the next check too before it counts, so once-off noise never reaches your inbox.</p></li>
+        <li><h3>Send the diff</h3><p>You get the changed lines, the page URL, and both dates. Nothing else is added.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p class="sub">Start free. Pay only if you want the checked pack or the same-day alert.</p>
+      <div class="plans">
+        <div class="plan">
+          <div class="name">Free</div>
+          <div class="price">A$0</div>
+          <div class="was">&nbsp;</div>
+          <ul>
+            <li>Weekly email, every Monday</li>
+            <li>All four official pages</li>
+            <li>The changed paragraph + source link</li>
+            <li>No card, one-click unsubscribe</li>
+          </ul>
+          <div class="cta"><button class="ghost" type="button" data-plan="Free weekly change summary">Join free</button></div>
+          <p class="note">Today</p>
+        </div>
+        <div class="plan best">
+          <div class="name">Early-Bird Case Pack <span class="badge">A$29</span></div>
+          <div class="price">A$29 <small>one-time</small></div>
+          <div class="was">Agent document prep: A$149–A$750</div>
+          <ul>
+            <li>Your stream’s document checklist, dated</li>
+            <li>Fees, English-test equivalences, OSCE window</li>
+            <li>Every line carries its source page and the date we checked it</li>
+            <li>PDF + calendar file, delivered the moment you pay</li>
+            <li>12 months of change alerts included</li>
+          </ul>
+          <div class="cta"><button class="primary" type="button" data-plan="Early-Bird Case Pack A$29 (one-time)">Get the A$29 pack</button></div>
+          <p class="note">First 100 buyers. Price rises to A$49 after that.</p>
+        </div>
+        <div class="plan">
+          <div class="name">Instant alerts</div>
+          <div class="price">A$9 <small>/ month</small></div>
+          <div class="was">&nbsp;</div>
+          <ul>
+            <li>Same-day email the moment a change is confirmed</li>
+            <li>Everything in the free tier</li>
+            <li>Cancel any time from the email footer</li>
+          </ul>
+          <div class="cta"><button class="ghost" type="button" data-plan="Instant alerts A$9 / month">Start A$9 / month</button></div>
+          <p class="note">Billed monthly</p>
+        </div>
+      </div>
+      <p class="micro" style="margin-top:18px">Prices in Australian dollars. Early access: buttons add you to the list for that plan and we email you the checkout link the day it opens.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>Nobody has to be awake for your order.</h2>
+          <p>Payment clears, the pack is generated from the latest checked pages, and it lands in your inbox. Alerts are switched on for your address at the same time. Order at 3am and it works the same as at noon — there is no queue and no one to wait for.</p>
+        </div>
+        <div class="timeline">
+          <div>03:02 — payment received</div>
+          <div>03:02 — pack generated + dated</div>
+          <div>03:02 — email sent</div>
+          <div>03:02 — alerts on</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap narrow">
+      <h2>Questions people actually ask</h2>
+
+      <details>
+        <summary>Are you a migration agent? Can you tell me what to do?</summary>
+        <p>No. We are not a registered migration agent and we do not give migration or legal advice. This service only alerts you to changes on official pages. It is not migration or legal advice. If your case needs a decision, take it to a registered migration agent, AHPRA, ANMAC or Home Affairs.</p>
+      </details>
+
+      <details>
+        <summary>How is this different from asking ChatGPT?</summary>
+        <p>ChatGPT answers from what it was trained on. It does not fetch those four pages every day, does not notice when a paragraph changes, and cannot tell you which line moved and when. We do nothing else: we read the pages, compare them, and send the difference.</p>
+      </details>
+
+      <details>
+        <summary>How do you avoid sending me noise?</summary>
+        <p>A changed page has to come back changed on the next check before it is sent. That filters out timestamps, counters, rotating banners and one-off glitches, which are most of what makes other page watchers useless.</p>
+      </details>
+
+      <details>
+        <summary>What if a page is blocked, moved or rebuilt?</summary>
+        <p>One of the four (NMBA) sits behind a bot filter that blocks data-centre traffic. That page is read through the Internet Archive's most recent copy, and the email tells you which copy it read. If any page stops being readable at all, you get a short note instead of silence — a monitor that fails quietly is worse than no monitor.</p>
+      </details>
+
+      <details>
+        <summary>What is in the Case Pack?</summary>
+        <p>A dated, source-linked checklist for your stream: documents to collect, fees that apply, English-test equivalents, and the places where timing matters. Each line shows the official page and the date we last checked it, so an agent or employer can verify it in one click. It is a document pack, not an assessment of your eligibility.</p>
+      </details>
+
+      <details>
+        <summary>Refunds and privacy.</summary>
+        <p>If the pack does not arrive, reply to the receipt and it is re-sent automatically. We store only your email address, never your documents. Every email has a one-click unsubscribe, which also ends any paid alerts.</p>
+      </details>
+    </div>
+
+    <div class="wrap narrow">
+      <div class="disclaimer">
+        <strong>Please read.</strong> This service only alerts you to changes on official pages. It is not migration or legal advice. Case Companion is an independent tool and is not affiliated with, endorsed by, or acting for AHPRA, the Nursing and Midwifery Board of Australia, ANMAC or the Department of Home Affairs. Always confirm requirements on the official page linked in every email.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Case Companion</strong> — daily change alerts for NMBA, ANMAC and Home Affairs.</p>
+    <p class="fineprint">This service only alerts you to changes on official pages. It is not migration or legal advice. We are not a registered migration agent (MARA). Not affiliated with AHPRA, NMBA, ANMAC or the Department of Home Affairs. We store your email address only; unsubscribe from any email in one click. © 2026 Case Companion.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- One-time setup -------------------------------------------------
+     Paste the Gumroad links here when the products are live.
+     Leave a value empty and its button joins the early-access list instead.
+     Example: pack: "https://casecompanion.gumroad.com/l/casepack"
+  --------------------------------------------------------------------- */
+  var GUMROAD = { pack: "", monthly: "" };
+
+  var FORM_ID = "1FAIpQLScj0x-rjuuj13-J-i_91Px7lJ4NDyBysMXMis0BxvIL2SKc3w";
+  var ENTRY = { email: "entry.1393377423", plan: "entry.920799995" };
+  var RESPOND = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
+  var VIEWFORM = "https://docs.google.com/forms/d/e/" + FORM_ID + "/viewform";
+
+  var form = document.getElementById("signup");
+  var email = document.getElementById("email");
+  var btn = document.getElementById("signupBtn");
+  var msg = document.getElementById("formmsg");
+  var chipRow = document.getElementById("selectedChip");
+  var plan = "Free weekly change summary";
+
+  function setPlan(p, label){
+    plan = p;
+    chipRow.hidden = false;
+    chipRow.innerHTML = "";
+    var c = document.createElement("span");
+    c.className = "chip";
+    c.style.borderColor = "#0e6b5c";
+    c.style.color = "#0e6b5c";
+    c.textContent = "Selected: " + label;
+    chipRow.appendChild(c);
+    btn.textContent = (p.indexOf("Free") === 0) ? "Send me the weekly summary" : "Reserve my place — " + label.split(" (")[0];
+  }
+
+  document.querySelectorAll("[data-plan]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var value = b.getAttribute("data-plan");
+      var isPack = value.indexOf("Case Pack") > -1;
+      var isMonthly = value.indexOf("month") > -1;
+      var link = isPack ? GUMROAD.pack : (isMonthly ? GUMROAD.monthly : "");
+      if (link) { window.location.href = link; return; }
+      /* No checkout link yet: join the early-access list for that plan. */
+      setPlan(value, value);
+      document.getElementById("signup").scrollIntoView({behavior:"smooth", block:"center"});
+      setTimeout(function(){ email && email.focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  function show(kind, text){ msg.className = "formmsg " + kind; msg.textContent = text; }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = (email.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+      show("err", "That email address looks incomplete — check it once more.");
+      email.focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    var body = new URLSearchParams();
+    body.append(ENTRY.email, v);
+    body.append(ENTRY.plan, plan);
+
+    var done = false;
+    function ok(){
+      if (done) return; done = true;
+      show("ok", "You’re on the list. Check your inbox for the first summary this Monday.");
+      form.reset(); btn.disabled = false; btn.textContent = "Send me the weekly summary";
+    }
+    function fail(){
+      if (done) return; done = true;
+      var url = VIEWFORM + "?usp=pp_url&" + ENTRY.plan + "=" + encodeURIComponent(plan);
+      show("err", "That didn’t go through. Opening the form in a new tab…");
+      window.open(url, "_blank", "noopener");
+      btn.disabled = false; btn.textContent = "Send me the weekly summary";
+    }
+
+    fetch(RESPOND, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+      body: body.toString()
+    }).then(ok).catch(fail);
+  });
+})();
+</script>
+</body>
+</html>

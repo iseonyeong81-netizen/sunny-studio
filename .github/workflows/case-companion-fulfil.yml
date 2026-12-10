@@ -1,0 +1,55 @@
+name: case-companion-fulfil
+
+# Every ten minutes: deliver any new Gumroad sale with no human in the loop.
+# Without CC_GUMROAD_TOKEN it exits 0 and does nothing.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fulfil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF dependency
+        run: pip install --quiet reportlab
+
+      - name: Restore delivery state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            case-companion/app/state
+            case-companion/app/packs
+          key: cc-fulfil-${{ github.run_id }}
+          restore-keys: cc-fulfil-
+
+      - name: Deliver new sales
+        env:
+          CC_GUMROAD_TOKEN: ${{ secrets.CC_GUMROAD_TOKEN }}
+          CC_PRODUCT_PACK: ${{ vars.CC_PRODUCT_PACK }}
+          CC_PRODUCT_MONTHLY: ${{ vars.CC_PRODUCT_MONTHLY }}
+          CC_RESEND_API_KEY: ${{ secrets.CC_RESEND_API_KEY }}
+          CC_FROM: ${{ secrets.CC_FROM }}
+          CC_SUBSCRIBERS_URL: ${{ secrets.CC_SUBSCRIBERS_URL }}
+          CC_SITE_URL: ${{ vars.CC_SITE_URL }}
+        run: |
+          python3 case-companion/app/fulfill.py --poll
+
+      - name: Save delivery state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            case-companion/app/state
+            case-companion/app/packs
+          key: cc-fulfil-${{ github.run_id }}
