@@ -22,6 +22,7 @@ SUBS = ROOT / "subscribers.json"
 DEFAULT_FORM = "157zkzOWtW_bHvM0PAbzd3oKktS-kkcQkjfeqOOD4bj0"
 EMAIL_Q = "530d408f"      # "Your email"
 PLAN_Q = "36e24afb"       # "What would you like first?"
+SRC_Q = "2e96e229"        # "How did you find us? (optional)" — filled from ?src= on the landing page
 
 
 def main() -> int:
@@ -44,8 +45,9 @@ def main() -> int:
         ans = r.get("answers", {})
         email = (ans.get(EMAIL_Q, {}).get("textAnswers", {}).get("answers") or [{}])[0].get("value", "")
         plan = (ans.get(PLAN_Q, {}).get("textAnswers", {}).get("answers") or [{}])[0].get("value", "")
+        src = (ans.get(SRC_Q, {}).get("textAnswers", {}).get("answers") or [{}])[0].get("value", "")
         if email and "@" in email:
-            rows.append({"email": email.strip(), "plan": plan, "added": r.get("createTime", ""),
+            rows.append({"email": email.strip(), "plan": plan, "src": src, "added": r.get("createTime", ""),
                          "active_until": (datetime.now(timezone.utc) + timedelta(days=365)).date().isoformat()})
 
     data_old = {"subscribers": []}

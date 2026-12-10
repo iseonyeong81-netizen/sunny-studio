@@ -263,7 +263,7 @@
           <ul>
             <li>Official page change log — all four pages, dated</li>
             <li>Verified source links — every entry carries its official URL and the date it changed</li>
-            <li>What each page said on the day the pack was made, quoted verbatim</li>
+            <li>What each page said on the day the pack was made, in short verbatim excerpts</li>
             <li>PDF, delivered the moment you pay</li>
             <li>12 months of alerts: instant on ANMAC and Home Affairs, weekly digest on NMBA</li>
           </ul>
@@ -331,7 +331,7 @@
 
       <details>
         <summary>What is in the Case Pack?</summary>
-        <p>A dated record of the four official pages. For each one: what it said on the day the pack was made, quoted verbatim, the official URL, and the changes we have logged since we started watching. Every line carries the page it came from and the date it was read, so anyone advising you can check it in one click. It is a change log and a link index, not an assessment of your eligibility and not advice about what to submit.</p>
+        <p>A dated record of the four official pages. For each one: what it said on the day the pack was made — short excerpts, word for word — the official URL to read it in full, and the changes we have logged since we started watching. Every line carries the page it came from and the date it was read, so anyone advising you can check it in one click. It is a change log and a link index, not an assessment of your eligibility and not advice about what to submit.</p>
       </details>
 
       <details>
@@ -370,7 +370,7 @@
   };
 
   var FORM_ID = "1FAIpQLScj0x-rjuuj13-J-i_91Px7lJ4NDyBysMXMis0BxvIL2SKc3w";
-  var ENTRY = { email: "entry.1393377423", plan: "entry.920799995" };
+  var ENTRY = { email: "entry.1393377423", plan: "entry.920799995", src: "entry.781640233" };
   var RESPOND = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
   var VIEWFORM = "https://docs.google.com/forms/d/e/" + FORM_ID + "/viewform";
 
@@ -382,8 +382,9 @@
   var plan = "Free weekly change summary";
 
   /* ?src= records where the visitor came from (au_calc, reddit, …). Only a short, plain
-     token is kept, so a stray query string cannot break the form; it is appended to the
-     plan value when the form is submitted and never shown on the page. */
+     token is kept, so a stray query string cannot break the form. It goes in its own
+     optional field: the plan answer is a fixed choice, and Google discards a submission
+     whose choice value is not one of the listed options. */
   var SRC = (function(){
     try {
       var s = (new URLSearchParams(window.location.search).get("src") || "")
@@ -391,10 +392,6 @@
       return /^[a-z0-9_-]{1,24}$/.test(s) ? s : "";
     } catch (e) { return ""; }
   })();
-
-  function planValue(){
-    return SRC ? plan + " (src: " + SRC + ")" : plan;
-  }
 
   function setPlan(p, label){
     plan = p;
@@ -437,7 +434,8 @@
     btn.textContent = "Sending…";
     var body = new URLSearchParams();
     body.append(ENTRY.email, v);
-    body.append(ENTRY.plan, planValue());
+    body.append(ENTRY.plan, plan);
+    if (SRC) body.append(ENTRY.src, SRC);
 
     var done = false;
     function ok(){
@@ -447,7 +445,8 @@
     }
     function fail(){
       if (done) return; done = true;
-      var url = VIEWFORM + "?usp=pp_url&" + ENTRY.plan + "=" + encodeURIComponent(planValue());
+      var url = VIEWFORM + "?usp=pp_url&" + ENTRY.plan + "=" + encodeURIComponent(plan)
+        + (SRC ? "&" + ENTRY.src + "=" + encodeURIComponent(SRC) : "");
       show("err", "That didn’t go through. Opening the form in a new tab…");
       window.open(url, "_blank", "noopener");
       btn.disabled = false; btn.textContent = "Get the weekly summary";
