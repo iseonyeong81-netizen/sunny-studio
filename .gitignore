@@ -6,3 +6,9 @@ DEPLOY.md
 README.md
 .cache/
 *.zip
+
+case-companion/app/packs/
+case-companion/app/state/
+case-companion/app/reports/
+case-companion/app/outbox/
+__pycache__/
