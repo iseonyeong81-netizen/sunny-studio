@@ -38,8 +38,9 @@
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5.2vw,50px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px}
   .lede{font-size:clamp(17px,2.1vw,20px);color:var(--ink-2);max-width:640px;margin:0 0 26px}
   .lede b{font-weight:620}
-  form.hero-form{display:flex;gap:10px;max-width:520px;flex-wrap:wrap;margin:0 0 10px}
-  input[type=email]{flex:1 1 260px;min-width:0;padding:14px 15px;font-size:16px;border:1px solid #c9d4d1;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  form.hero-form{display:flex;gap:10px;max-width:580px;flex-wrap:nowrap;margin:0 0 10px}
+  @media(max-width:560px){form.hero-form{flex-wrap:wrap}}
+  input[type=email]{flex:1 1 auto;min-width:0;padding:14px 15px;font-size:16px;border:1px solid #c9d4d1;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
   input[type=email]:focus{outline:2px solid var(--accent-2);outline-offset:1px;border-color:var(--accent)}
   button.primary{cursor:pointer;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;padding:14px 20px;font-family:inherit}
   button.primary:hover{background:#16302e}
@@ -149,7 +150,7 @@
     <form class="hero-form" id="signup" novalidate>
       <label class="sr" for="email">Your email address</label>
       <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-      <button class="primary" type="submit" id="signupBtn">Send me the weekly summary</button>
+      <button class="primary" type="submit" id="signupBtn">Get the weekly summary</button>
     </form>
     <p class="micro">Free weekly email<span class="dot">·</span>No card<span class="dot">·</span>One-click unsubscribe<span class="dot">·</span>We store your email and nothing else.</p>
     <p class="formmsg" id="formmsg" role="status" aria-live="polite"></p>
@@ -381,7 +382,7 @@
     c.style.color = "#0e6b5c";
     c.textContent = "Selected: " + label;
     chipRow.appendChild(c);
-    btn.textContent = (p.indexOf("Free") === 0) ? "Send me the weekly summary" : "Reserve my place — " + label.split(" (")[0];
+    btn.textContent = (p.indexOf("Free") === 0) ? "Get the weekly summary" : "Reserve my place — " + label.split(" (")[0];
   }
 
   document.querySelectorAll("[data-plan]").forEach(function(b){
@@ -418,14 +419,14 @@
     function ok(){
       if (done) return; done = true;
       show("ok", "You’re on the list. Check your inbox for the first summary this Monday.");
-      form.reset(); btn.disabled = false; btn.textContent = "Send me the weekly summary";
+      form.reset(); btn.disabled = false; btn.textContent = "Get the weekly summary";
     }
     function fail(){
       if (done) return; done = true;
       var url = VIEWFORM + "?usp=pp_url&" + ENTRY.plan + "=" + encodeURIComponent(plan);
       show("err", "That didn’t go through. Opening the form in a new tab…");
       window.open(url, "_blank", "noopener");
-      btn.disabled = false; btn.textContent = "Send me the weekly summary";
+      btn.disabled = false; btn.textContent = "Get the weekly summary";
     }
 
     fetch(RESPOND, {
