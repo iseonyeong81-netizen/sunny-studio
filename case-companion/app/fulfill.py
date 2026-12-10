@@ -113,11 +113,12 @@ def pack_email(buyer: str, info: dict) -> tuple[str, str]:
     body = f"""Hi,
 
 Your Early-Bird Case Pack is attached. It was generated at the time of this email from the
-text we last captured from the official pages, so every quote carries the date it was read.
+text we last captured from the official pages, so every excerpt carries the date it was read.
 
 What is inside
   1. The four pages, logged — the exact URL, how it was read, and when
-  2. What the pages said on the day the pack was made — quoted verbatim, with the source link
+  2. What the pages said on the day the pack was made — short verbatim excerpts, each with
+     the official source link
   3. Your source sheet — the same four links, to verify yourself
   4. How you will know when any of it changes
 

@@ -381,6 +381,21 @@
   var chipRow = document.getElementById("selectedChip");
   var plan = "Free weekly change summary";
 
+  /* ?src= records where the visitor came from (au_calc, reddit, …). Only a short, plain
+     token is kept, so a stray query string cannot break the form; it is appended to the
+     plan value when the form is submitted and never shown on the page. */
+  var SRC = (function(){
+    try {
+      var s = (new URLSearchParams(window.location.search).get("src") || "")
+        .trim().toLowerCase();
+      return /^[a-z0-9_-]{1,24}$/.test(s) ? s : "";
+    } catch (e) { return ""; }
+  })();
+
+  function planValue(){
+    return SRC ? plan + " (src: " + SRC + ")" : plan;
+  }
+
   function setPlan(p, label){
     plan = p;
     chipRow.hidden = false;
@@ -422,7 +437,7 @@
     btn.textContent = "Sending…";
     var body = new URLSearchParams();
     body.append(ENTRY.email, v);
-    body.append(ENTRY.plan, plan);
+    body.append(ENTRY.plan, planValue());
 
     var done = false;
     function ok(){
@@ -432,7 +447,7 @@
     }
     function fail(){
       if (done) return; done = true;
-      var url = VIEWFORM + "?usp=pp_url&" + ENTRY.plan + "=" + encodeURIComponent(plan);
+      var url = VIEWFORM + "?usp=pp_url&" + ENTRY.plan + "=" + encodeURIComponent(planValue());
       show("err", "That didn’t go through. Opening the form in a new tab…");
       window.open(url, "_blank", "noopener");
       btn.disabled = false; btn.textContent = "Get the weekly summary";

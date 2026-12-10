@@ -134,6 +134,61 @@ def esc(s: str) -> str:
 JUNK = ("feedback mode", "right click", "skip to", "pop-up", "loading", "print this page",
         "tell us what", "menu", "clickbot", "select language")
 
+# Quotation limits. The pack quotes short excerpts for verification, not the page's
+# paragraphs: one or two sentences per excerpt, a hard cap per excerpt and a budget per
+# section, with the official URL printed under every one. The full text stays on the
+# official page — this keeps a paid PDF from reproducing a government page wholesale.
+EXCERPT_MAX = 175          # characters in one excerpt
+MAX_EXCERPTS = 2           # excerpts per section
+SECTION_BUDGET = 260       # total quoted characters per section
+MIN_EXCERPT = 30           # anything shorter is a fragment, not a statement
+YEARISH = re.compile(r"(?:19|20)\d{2}")
+
+
+def excerpt(line: str, max_chars: int = EXCERPT_MAX) -> str:
+    """Shorten a captured line to one or two sentences.
+
+    Keeps the opening sentence(s) of the line up to max_chars: it prefers a clean
+    sentence break near the end of the allowance, otherwise cuts on a word boundary
+    and marks the omission with an ellipsis. Nothing is paraphrased — the words that
+    remain are the page's own.
+    """
+    s = re.sub(r"\s+", " ", line).strip()
+    if len(s) <= max_chars:
+        return s
+    cut = s[:max_chars]
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", cut)]
+    if ends and ends[-1] >= max_chars * 0.55:
+        return cut[:ends[-1]].strip()
+    head = cut.rsplit(" ", 1)[0].rstrip(",;:-")
+    return head + " …"
+
+
+def pick_excerpts(text: str, keywords: tuple[str, ...]) -> list[str]:
+    """Up to MAX_EXCERPTS short excerpts from a page, within SECTION_BUDGET characters."""
+    cands = pick_lines(text, keywords, limit=8)
+    # A menu label (“Framework for assessing standards for practice”) quotes nothing useful;
+    # prefer lines that actually say something — ten words, or a dated headline.
+    useful = [ln for ln in cands if len(ln.split()) >= 10 or YEARISH.search(ln)]
+    out: list[str] = []
+    seen: set[str] = set()
+    used = 0
+    for line in (useful or cands):
+        ex = excerpt(line)
+        if len(ex) < MIN_EXCERPT:
+            continue
+        key = ex.lower()[:60]
+        if key in seen:
+            continue
+        if used and used + len(ex) > SECTION_BUDGET:
+            break
+        seen.add(key)
+        out.append(ex)
+        used += len(ex)
+        if len(out) >= MAX_EXCERPTS:
+            break
+    return out
+
 
 def pick_lines(text: str, keywords: tuple[str, ...], limit: int = 5) -> list[str]:
     out, seen = [], set()
@@ -198,7 +253,8 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
         "was made, with the official URL and the date behind every line — a change log and a "
         "verified source index.<br/><br/>"
         "<b>What this is not.</b> It is not a document checklist, an assessment of your "
-        "eligibility, or advice about what to submit. " + esc(DISCLAIMER), st["box"])]],
+        "eligibility, or advice about what to submit. Quoted text is a short excerpt only — "
+        "the official page you can open is the authoritative version. " + esc(DISCLAIMER), st["box"])]],
         colWidths=[doc.width])
     first_box.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), ACCENT_BG),
@@ -242,8 +298,10 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
     flow.append(Spacer(1, 8))
     flow.append(Paragraph("2 · What the pages said on the day this pack was made", st["h2"]))
     flow.append(Paragraph(
-        f"Quoted verbatim from the page text captured on {checked_label}. If a line is not here, "
-        "the page did not state it in a form worth quoting — open the link.", st["small"]))
+        f"Short excerpts — one or two sentences each — quoted word for word from the page text "
+        f"captured on {checked_label}, with the official URL where you can read the rest. We do "
+        "not reprint the pages themselves, and a line that is not here was left out rather than "
+        "paraphrased: open the link.", st["small"]))
 
     quoted = 0
     for tid, heading, keys in QUOTE_SECTIONS:
@@ -251,16 +309,16 @@ def build(out_path: Path, buyer_email: str = "", source: str = "watch") -> dict:
         if not target:
             continue
         text = watcher.load_snapshot(tid)
-        lines = pick_lines(text, keys, limit=3) if text else []
+        lines = pick_excerpts(text, keys) if text else []
         blk = [Paragraph(esc(heading), st["h3"])]
         if lines:
             for ln in lines:
-                blk.append(Paragraph("• " + esc(ln), st["quote"]))
+                blk.append(Paragraph("“" + esc(ln) + "”", st["quote"]))
             quoted += len(lines)
         else:
             blk.append(Paragraph("Nothing on this page today matched the fee / English / deadline "
                                  "lines — check the page itself.", st["quote"]))
-        blk.append(Paragraph("Source: " + esc(target["url"]), st["small"]))
+        blk.append(Paragraph("Read it in full: " + esc(target["url"]), st["small"]))
         flow.append(KeepTogether(blk))
 
     # ---- source sheet ---------------------------------------------------- #

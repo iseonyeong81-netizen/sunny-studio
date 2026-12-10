@@ -104,7 +104,7 @@ python3 case-companion/app/pack.py --out packs/pack.pdf --email buyer@example.co
 ```
 index.html          landing page (Pages root)
 case-companion/app/watcher.py      fetcher, hash confirm, diff, mail, subscribers
-case-companion/app/pack.py         Case Pack PDF — every quote taken from the captured page text
+case-companion/app/pack.py         Case Pack PDF — short verbatim excerpts (1–2 sentences) + the official URL
 case-companion/app/fulfill.py      Gumroad poll → pack → email → subscribe → mark done
 app/tools/demo_change.py   real-content end-to-end demo
 ops/watch.yml       daily check + weekly digest workflow (copy to .github/workflows/)
@@ -122,4 +122,7 @@ outbox/             messages written when no transport is set (git-ignored)
   report is what is watched there; the numbers inside the tool are not scraped.
 - Page markup changes are the maintenance cost: if a site is rebuilt, `read_target` may need a
   new selector. `--status` shows `unreadable` instead of failing silently, and the email says so.
+- The pack quotes **short excerpts**: one or two sentences per section, capped, each with the
+  official URL to read the rest. It does not reprint the watched pages, which keeps a paid PDF
+  clear of copying a government page wholesale; what you buy is the dated log and the links.
 - Nothing here gives advice. It reports what an official page said, and when.
