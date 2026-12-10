@@ -46,6 +46,21 @@ MONTHLY_PERMALINK = os.environ.get("CC_PRODUCT_MONTHLY", "alerts")
 
 
 # --------------------------------------------------------------------------- #
+def ensure_snapshots(max_age_hours: float = 6.0) -> bool:
+    """A pack must quote today's page text, so refresh the captured text if it is missing or
+    stale. This is what makes the order path independent of the daily check's cache."""
+    import time
+    stale = False
+    for t in watcher.TARGETS:
+        snap = watcher.STATE / "snapshots" / f"{t['id']}.txt"
+        if not snap.exists() or (time.time() - snap.stat().st_mtime) > max_age_hours * 3600:
+            stale = True
+    if stale:
+        print("refreshing captured page text before building the pack…")
+        watcher.run_once(quiet=True, email=False)
+    return stale
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -152,6 +167,7 @@ def fulfil_sale(sale: dict, dry: bool = True) -> dict:
 
     attachments = None
     if is_pack:
+        ensure_snapshots()
         out = PACKS / f"case-pack-{sale_id[:12]}.pdf"
         info = packmod.build(out, buyer_email=email)
         attachments = [(out.name, out.read_bytes(), "application/pdf")]
