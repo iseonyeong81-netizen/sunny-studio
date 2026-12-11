@@ -39,6 +39,7 @@
   }
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--cream); color:var(--ink);
@@ -75,9 +76,12 @@ h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--gold-
 input[type=date],input[type=number]{
   width:100%; min-width:0; height:48px; padding:0 13px; border:1px solid var(--line); border-radius:var(--r-sm);
   background:var(--cream); color:var(--ink); font-size:15px; font-weight:600; font-family:inherit;
-  appearance:none; -webkit-appearance:none;
 }
-input[type=date]{padding-right:8px}
+input[type=number]{appearance:none; -webkit-appearance:none}
+input[type=date]{padding-right:6px}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer; opacity:.5; padding:2px; margin-left:2px}
+input[type=date]::-webkit-calendar-picker-indicator:hover{opacity:.9}
+@media (prefers-color-scheme:dark){ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.6)} }
 input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(199,154,46,.18); background:var(--white)}
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit;
@@ -173,6 +177,7 @@ input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(19
 .sec>summary .r::after{content:"▾"; font-size:10px; transition:transform .2s; display:inline-block; color:var(--muted)}
 .sec[open]>summary .r::after{transform:rotate(180deg)}
 .sec>summary .r b{color:var(--gold-ink)}
+.sec>summary .cnt{white-space:nowrap}
 .sec[open]>summary{border-bottom:1px solid var(--line2)}
 .sec ul{list-style:none; margin:0; padding:4px 0 8px}
 
@@ -297,8 +302,9 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   <section class="card" aria-labelledby="fxTitle">
     <h2 id="fxTitle">오늘의 호주달러</h2>
     <div class="fx-main">
+      <span class="fx-unit">1 AUD =</span>
       <span class="fx-rate" id="fxRate">—</span>
-      <span class="fx-unit">1 AUD = 원</span>
+      <span class="fx-unit">원</span>
     </div>
     <p class="fx-meta" id="fxMeta">환율을 불러오는 중…</p>
     <div class="fx-conv">
@@ -330,19 +336,19 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
 
   <!-- 체크리스트 -->
   <details class="sec" id="secDocs" open>
-    <summary><span class="l"><span class="dot" aria-hidden="true"></span>서류</span><span class="r"><b id="cDocs">0</b>/8</span></summary>
+    <summary><span class="l"><span class="dot" aria-hidden="true"></span>서류</span><span class="r"><span class="cnt"><b id="cDocs">0</b>/8</span></span></summary>
     <ul id="listDocs"></ul>
   </details>
   <details class="sec" id="secVisa">
-    <summary><span class="l"><span class="dot" aria-hidden="true"></span>비자</span><span class="r"><b id="cVisa">0</b>/8</span></summary>
+    <summary><span class="l"><span class="dot" aria-hidden="true"></span>비자</span><span class="r"><span class="cnt"><b id="cVisa">0</b>/8</span></span></summary>
     <ul id="listVisa"></ul>
   </details>
   <details class="sec" id="secOut">
-    <summary><span class="l"><span class="dot" aria-hidden="true"></span>출국</span><span class="r"><b id="cOut">0</b>/8</span></summary>
+    <summary><span class="l"><span class="dot" aria-hidden="true"></span>출국</span><span class="r"><span class="cnt"><b id="cOut">0</b>/8</span></span></summary>
     <ul id="listOut"></ul>
   </details>
   <details class="sec" id="secLand">
-    <summary><span class="l"><span class="dot" aria-hidden="true"></span>정착</span><span class="r"><b id="cLand">0</b>/6</span></summary>
+    <summary><span class="l"><span class="dot" aria-hidden="true"></span>정착</span><span class="r"><span class="cnt"><b id="cLand">0</b>/6</span></span></summary>
     <ul id="listLand"></ul>
   </details>
 
