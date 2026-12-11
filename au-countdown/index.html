@@ -729,7 +729,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     var clickedAt = readJSON(K_CLICK, null);
     if(!clickedAt){
       writeJSON(K_CLICK, new Date().toISOString());
-      hitCounter("au-countdown-pass-click").then(function(v){
+      hitCounter("acd-v1-open").then(function(v){
         if(v !== null) writeJSON("auday.clickCount", v);
       });
     }
@@ -742,8 +742,8 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   }
 
   function tierKey(v){
-    return ({ "9900":"au-countdown-survey-9900", "19000":"au-countdown-survey-19000",
-              "29000":"au-countdown-survey-29000", "0":"au-countdown-survey-nobuy" })[v] || null;
+    return ({ "9900":"acd-v1-survey-9900", "19000":"acd-v1-survey-19000",
+              "29000":"acd-v1-survey-29000", "0":"acd-v1-survey-nobuy" })[v] || null;
   }
   var TIER_LABEL = { "9900":"9,900원", "19000":"19,000원", "29000":"29,000원", "0":"안 살 것 같아요" };
 
@@ -763,7 +763,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
 
     var tasks = [];
     if(isNew){
-      tasks.push(hitCounter("au-countdown-survey-total"));
+      tasks.push(hitCounter("acd-v1-survey-total"));
       if(tierKey(v)) tasks.push(hitCounter(tierKey(v)));
     } else if(prev.v !== v){
       /* 응답을 바꾼 경우: 새 선택만 +1, 총계는 그대로 (카운터는 감산 불가) */
@@ -789,8 +789,8 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     var box = el("surveyAgg");
     box.innerHTML = "";
     Promise.all([
-      readCounter("au-countdown-survey-total"),
-      readCounter("au-countdown-pass-click")
+      readCounter("acd-v1-survey-total"),
+      readCounter("acd-v1-open")
     ]).then(function(v){
       var total = v[0], clicks = v[1];
       var parts = [];
@@ -935,13 +935,13 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   /* 관리용: ?stats=1 → 집계 숫자 보기 */
   document.documentElement.setAttribute("data-app", "ready");
   if(/[?&]stats=1/.test(location.search)){
-    var keys = ["au-countdown-pass-click","au-countdown-survey-total","au-countdown-survey-9900",
-                "au-countdown-survey-19000","au-countdown-survey-29000","au-countdown-survey-nobuy"];
+    var keys = ["acd-v1-open","acd-v1-survey-total","acd-v1-survey-9900",
+                "acd-v1-survey-19000","acd-v1-survey-29000","acd-v1-survey-nobuy"];
     Promise.all(keys.map(readCounter)).then(function(vals){
       var box = document.createElement("section");
       box.className = "card";
       box.innerHTML = "<h2>집계 (공개 카운터)</h2><div class='agg'>" + keys.map(function(k,i){
-        return "<span>" + k.replace("au-countdown-","") + " <b>" + (vals[i] === null ? "—" : vals[i]) + "</b></span>";
+        return "<span>" + k.replace("acd-v1-","") + " <b>" + (vals[i] === null ? "—" : vals[i]) + "</b></span>";
       }).join("") + "</div><p class='hint'>브라우저 저장값: 클릭 " +
         (readJSON(K_CLICK, null) ? "있음" : "없음") + " · 설문 " +
         (function(){ var s = readJSON(K_SURVEY, null); return s && s.v ? TIER_LABEL[s.v] || s.v : "없음"; })() + "</p>";
