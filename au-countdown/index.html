@@ -264,7 +264,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   <!-- D-day -->
   <section class="card" aria-labelledby="ddTitle">
     <h2 id="ddTitle" class="sr">출국일과 D-day</h2>
-    <div id="ddEmpty">
+    <div id="ddEmpty" class="dd-empty">
       <label for="dep">출국일 (또는 목표일)</label>
       <div class="row2">
         <input type="text" id="dep" inputmode="numeric" autocomplete="off" maxlength="10"
@@ -273,7 +273,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
       </div>
       <p class="hint" id="depHint">예: 2027-08-16 · 20270816 처럼 적어도 됩니다. 입력한 날짜는 이 브라우저에만 저장돼요.</p>
     </div>
-    <div id="ddSet" hidden>
+    <div id="ddSet" class="dd-set" hidden>
       <div class="dd-top">
         <span class="dd-label" id="ddLabel">출국까지</span>
         <span class="dd-num" id="ddNum">D-0</span>
