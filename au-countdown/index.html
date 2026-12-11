@@ -749,6 +749,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
 
     var prev = readJSON(K_SURVEY, null);
     var isNew = !(prev && prev.v);
+    var same = !isNew && prev.v === v;
     writeJSON(K_SURVEY, {v:v, at:new Date().toISOString()});
     logEvent({t:"survey", v:v, at:new Date().toISOString()});
 
@@ -766,10 +767,12 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
       el("surveyDone").hidden = false;
       el("surveyDoneMsg").textContent = (isNew
         ? "선택: " + TIER_LABEL[v] + " · 응답이 기록됐어요."
-        : "선택을 " + TIER_LABEL[v] + "(으)로 바꿔 기록했어요.")
+        : same
+          ? "선택: " + TIER_LABEL[v] + " · 이미 같은 선택으로 응답했어요."
+          : "선택을 " + TIER_LABEL[v] + "(으)로 바꿔 기록했어요.")
         + (serverOk ? "" : " (집계 서버에 연결하지 못해 이 브라우저에만 저장됐어요.)");
-      btn.hidden = true;
-      el("surveyNote").hidden = true;
+      btn.disabled = true;
+      btn.textContent = "보냈어요";
       showAgg();
     });
   }
@@ -898,7 +901,10 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !el("modal").hidden) closeModal(); });
 
   Array.prototype.forEach.call(document.querySelectorAll('input[name="price"]'), function(r){
-    r.addEventListener("change", function(){ el("surveySend").disabled = false; });
+    r.addEventListener("change", function(){
+      var s = el("surveySend");
+      s.disabled = false; s.textContent = "응답 보내기";
+    });
   });
   el("surveySend").addEventListener("click", sendSurvey);
 
