@@ -68,12 +68,14 @@ h1 em{font-style:normal; background:linear-gradient(transparent 62%, var(--gold-
 .card{background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:18px 16px; margin-bottom:12px; box-shadow:var(--shadow)}
 .card h2{margin:0 0 4px; font-size:16px; font-weight:800; letter-spacing:-.02em}
 .hint{color:var(--muted); font-size:12px; line-height:1.55; margin:10px 0 0}
+.hint.bad{color:var(--red)}
+.hint.good{color:var(--green); font-weight:700}
 .hint a{color:var(--muted)}
 
 /* D-day */
 .dd-empty label{display:block; font-size:12.5px; font-weight:700; color:var(--body); margin:0 0 6px}
 .row2{display:grid; grid-template-columns:1fr auto; gap:8px; align-items:stretch}
-input[type=date],input[type=number]{
+input[type=text],input[type=date],input[type=number]{
   width:100%; min-width:0; height:48px; padding:0 13px; border:1px solid var(--line); border-radius:var(--r-sm);
   background:var(--cream); color:var(--ink); font-size:15px; font-weight:600; font-family:inherit;
 }
@@ -265,10 +267,11 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     <div id="ddEmpty">
       <label for="dep">출국일 (또는 목표일)</label>
       <div class="row2">
-        <input type="date" id="dep" aria-describedby="depHint">
+        <input type="text" id="dep" inputmode="numeric" autocomplete="off" maxlength="10"
+               placeholder="2027-08-16" aria-describedby="depHint">
         <button class="btn btn-gold" id="depSave" type="button">D-day 계산</button>
       </div>
-      <p class="hint" id="depHint">입력한 날짜는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+      <p class="hint" id="depHint">예: 2027-08-16 · 20270816 처럼 적어도 됩니다. 입력한 날짜는 이 브라우저에만 저장돼요.</p>
     </div>
     <div id="ddSet" hidden>
       <div class="dd-top">
@@ -787,17 +790,58 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   }
 
   /* ───────── 이벤트 ───────── */
+  var HINT_DEFAULT = "예: 2027-08-16 · 20270816 처럼 적어도 됩니다. 입력한 날짜는 이 브라우저에만 저장돼요.";
+
+  function ymdOK(y, m, d){
+    y = Number(y); m = Number(m); d = Number(d);
+    if(!(y >= 1950 && y <= 2100) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return null;
+    var dt = new Date(y, m - 1, d);
+    if(dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+
+  function parseLoose(s){
+    if(!s) return null;
+    var t = String(s).trim();
+    var m = t.match(/^(\d{4})\s*[-.\/년]?\s*(\d{1,2})\s*[-.\/월]?\s*(\d{1,2})/);
+    if(m) return ymdOK(m[1], m[2], m[3]);
+    var dg = t.replace(/\D/g, "");
+    if(dg.length === 8) return ymdOK(dg.slice(0, 4), dg.slice(4, 6), dg.slice(6, 8));
+    if(dg.length === 6) return ymdOK("20" + dg.slice(0, 2), dg.slice(2, 4), dg.slice(4, 6));
+    return null;
+  }
+
+  function updateDepHint(){
+    var h = el("depHint"), v = el("dep").value;
+    if(!v){ h.textContent = HINT_DEFAULT; h.className = "hint"; return; }
+    var iso = parseLoose(v);
+    if(iso){
+      var d = parseYMD(iso);
+      var n = Math.round((d - todayMidnight()) / 86400000);
+      h.textContent = fmtK(d) + " (" + WEEK[d.getDay()] + ") · " + (n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "D+" + Math.abs(n)) + " 버튼을 누르면 저장돼요";
+      h.className = "hint good";
+    } else {
+      h.textContent = "날짜를 읽지 못했어요. 2027-08-16 또는 20270816 형식으로 적어 주세요.";
+      h.className = "hint bad";
+    }
+  }
+
   el("depSave").addEventListener("click", function(){
-    var v = el("dep").value;
-    if(!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)){ el("dep").focus(); el("depHint").textContent = "날짜를 골라 주세요."; return; }
-    dep = v; saveDep(); renderDday(); renderToday();
-    if(dep) logEvent({t:"dep", v:dep, at:new Date().toISOString()});
+    var iso = parseLoose(el("dep").value);
+    if(!iso){ updateDepHint(); el("dep").focus(); return; }
+    dep = iso; saveDep();
+    el("dep").value = iso;
+    renderDday(); renderToday();
+    var h = el("depHint"); h.textContent = "저장됐어요. 언제든 날짜를 바꿀 수 있습니다."; h.className = "hint good";
+    logEvent({t:"dep", v:iso, at:new Date().toISOString()});
   });
-  el("dep").addEventListener("keydown", function(e){ if(e.key === "Enter") el("depSave").click(); });
+  el("dep").addEventListener("input", updateDepHint);
+  el("dep").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); el("depSave").click(); } });
 
   el("depEdit").addEventListener("click", function(){
     el("depEmpty").hidden = false; el("ddSet").hidden = true;
     el("dep").value = dep || "";
+    updateDepHint();
     el("dep").focus();
   });
 
@@ -807,6 +851,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     try{ localStorage.removeItem(K_STATE); localStorage.removeItem(K_DEP); localStorage.removeItem(K_SURVEY);
          localStorage.removeItem(K_CLICK); localStorage.removeItem("auday.clickCount"); }catch(e){}
     el("dep").value = "";
+    updateDepHint();
     renderDday(); renderLists(); renderToday();
   });
 
@@ -870,7 +915,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
 
   if(!hasStorage()){
     var h = el("depHint");
-    if(h) h.textContent = "이 브라우저에서 저장이 막혀 있어요(시크릿 모드 등). 지금은 체크가 이번 방문에만 유지됩니다.";
+    if(h){ h.textContent = "이 브라우저에서 저장이 막혀 있어요(시크릿 모드 등). 지금은 체크가 이번 방문에만 유지됩니다."; h.className = "hint bad"; }
   }
 
   /* 관리용: ?stats=1 → 집계 숫자 보기 */
