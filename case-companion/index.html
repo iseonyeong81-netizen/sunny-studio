@@ -441,7 +441,8 @@
     var done = false;
     function ok(){
       if (done) return; done = true;
-      show("ok", "You’re on the list. Check your inbox for the first summary this Monday.");
+      msg.className = "formmsg ok";
+      msg.innerHTML = "Your first summary arrives Monday. If a change lands on Tuesday, you'll hear about it 6 days later. Want it the same day? → <a href='https://localeforge.gumroad.com/l/alerts?src=form_thanks' style='font-weight:700;text-decoration:underline'>Start A$9/month (cancel anytime)</a>";
       form.reset(); btn.disabled = false; btn.textContent = "Get the weekly summary";
     }
     function fail(){
