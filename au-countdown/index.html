@@ -955,13 +955,13 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     try{
       var params = new URLSearchParams(location.search);
       var srcParam = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
-      var SRC_OK = { "threads":1, "threads2":1, "insta":1, "card":1 };
+      var SRC_ALLOW = ["threads", "threads2", "insta", "card"];
       if(!sessionStorage.getItem("acd_v1_visit_counted")){
         sessionStorage.setItem("acd_v1_visit_counted", "1");
         /* 두 요청을 동시에 보내면 한 건이 드롭되므로, 총계가 끝난 뒤 잠깐 쉬었다가 유입원을 센다.
            총계 요청이 실패해도 유입원은 찍히도록 성공·실패 양쪽에 같은 콜백을 건다(.then(fn, fn)). */
         var doneTotal = function(){
-          if(SRC_OK[srcParam]){
+          if(SRC_ALLOW.indexOf(srcParam) >= 0){
             setTimeout(function(){ hitCounter("acd-v1-src-" + srcParam); }, 250);
           }
         };
