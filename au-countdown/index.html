@@ -934,8 +934,22 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
 
   /* 관리용: ?stats=1 → 집계 숫자 보기 */
   document.documentElement.setAttribute("data-app", "ready");
+  if(!/[?&]stats=1/.test(location.search)){
+    try{
+      var params = new URLSearchParams(location.search);
+      var srcParam = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      if(!sessionStorage.getItem("acd_v1_visit_counted")){
+        sessionStorage.setItem("acd_v1_visit_counted", "1");
+        hitCounter("acd-v1-visit-total");
+        if(srcParam === "threads" || srcParam === "insta"){
+          hitCounter("acd-v1-src-" + srcParam);
+        }
+      }
+    }catch(e){}
+  }
   if(/[?&]stats=1/.test(location.search)){
-    var keys = ["acd-v1-open","acd-v1-survey-total","acd-v1-survey-9900",
+    var keys = ["acd-v1-visit-total","acd-v1-src-threads","acd-v1-src-insta",
+                "acd-v1-open","acd-v1-survey-total","acd-v1-survey-9900",
                 "acd-v1-survey-19000","acd-v1-survey-29000","acd-v1-survey-nobuy"];
     Promise.all(keys.map(readCounter)).then(function(vals){
       var box = document.createElement("section");
