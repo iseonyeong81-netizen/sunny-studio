@@ -761,16 +761,20 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     writeJSON(K_SURVEY, {v:v, at:new Date().toISOString()});
     logEvent({t:"survey", v:v, at:new Date().toISOString()});
 
-    var tasks = [];
+    var surveyKeys = [];
     if(isNew){
-      tasks.push(hitCounter("acd-v1-survey-total"));
-      if(tierKey(v)) tasks.push(hitCounter(tierKey(v)));
+      surveyKeys.push("acd-v1-survey-total");
+      if(tierKey(v)) surveyKeys.push(tierKey(v));
     } else if(prev.v !== v){
       /* 응답을 바꾼 경우: 새 선택만 +1, 총계는 그대로 (카운터는 감산 불가) */
-      if(tierKey(v)) tasks.push(hitCounter(tierKey(v)));
+      if(tierKey(v)) surveyKeys.push(tierKey(v));
     }
 
-    Promise.all(tasks).then(function(vals){
+    /* 두 건을 동시에 보내면 한 건이 드롭되므로, 총계를 먼저 치고 250ms 뒤에 가격대 키를 치는 순차 방식.
+       hitCounter는 실패해도 null로 끝나므로 실패해도 다음 키는 그대로 진행하고,
+       vals는 기존 Promise.all 결과와 같은 '키 순서대로의 값 배열'이라 아래 문구·서버 상태 로직은 그대로다. */
+    var vals = [];
+    var finishSurvey = function(){
       var serverOk = vals.length === 0 || vals.some(function(x){ return x !== null; });
       el("surveyDone").hidden = false;
       el("surveyDoneMsg").textContent = (isNew
@@ -782,7 +786,20 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
       btn.disabled = true;
       btn.textContent = "보냈어요";
       showAgg();
-    });
+    };
+    var hitSurveyKey = function(i){
+      var step = function(r){
+        vals[i] = (typeof r === "number") ? r : null;
+        if(i + 1 < surveyKeys.length){
+          setTimeout(function(){ hitSurveyKey(i + 1); }, 250);
+        } else {
+          finishSurvey();
+        }
+      };
+      hitCounter(surveyKeys[i]).then(step, step);
+    };
+    if(surveyKeys.length === 0) finishSurvey();
+    else hitSurveyKey(0);
   }
 
   function showAgg(){
@@ -938,19 +955,23 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     try{
       var params = new URLSearchParams(location.search);
       var srcParam = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      var SRC_OK = { "threads":1, "threads2":1, "insta":1, "card":1 };
       if(!sessionStorage.getItem("acd_v1_visit_counted")){
         sessionStorage.setItem("acd_v1_visit_counted", "1");
-        /* 두 요청을 동시에 보내면 한 건이 드롭되므로, 총계가 끝난 뒤 잠깐 쉬었다가 유입원을 센다 */
-        hitCounter("acd-v1-visit-total").then(function(){
-          if(srcParam === "threads" || srcParam === "insta"){
+        /* 두 요청을 동시에 보내면 한 건이 드롭되므로, 총계가 끝난 뒤 잠깐 쉬었다가 유입원을 센다.
+           총계 요청이 실패해도 유입원은 찍히도록 성공·실패 양쪽에 같은 콜백을 건다(.then(fn, fn)). */
+        var doneTotal = function(){
+          if(SRC_OK[srcParam]){
             setTimeout(function(){ hitCounter("acd-v1-src-" + srcParam); }, 250);
           }
-        });
+        };
+        hitCounter("acd-v1-visit-total").then(doneTotal, doneTotal);
       }
     }catch(e){}
   }
   if(/[?&]stats=1/.test(location.search)){
     var keys = ["acd-v1-visit-total","acd-v1-src-threads","acd-v1-src-insta",
+                "acd-v1-src-threads2","acd-v1-src-card",
                 "acd-v1-open","acd-v1-survey-total","acd-v1-survey-9900",
                 "acd-v1-survey-19000","acd-v1-survey-29000","acd-v1-survey-nobuy"];
     Promise.all(keys.map(readCounter)).then(function(vals){
