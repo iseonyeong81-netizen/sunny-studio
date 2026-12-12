@@ -940,10 +940,12 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
       var srcParam = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
       if(!sessionStorage.getItem("acd_v1_visit_counted")){
         sessionStorage.setItem("acd_v1_visit_counted", "1");
-        hitCounter("acd-v1-visit-total");
-        if(srcParam === "threads" || srcParam === "insta"){
-          hitCounter("acd-v1-src-" + srcParam);
-        }
+        /* 두 요청을 동시에 보내면 한 건이 드롭되므로, 총계가 끝난 뒤 잠깐 쉬었다가 유입원을 센다 */
+        hitCounter("acd-v1-visit-total").then(function(){
+          if(srcParam === "threads" || srcParam === "insta"){
+            setTimeout(function(){ hitCounter("acd-v1-src-" + srcParam); }, 250);
+          }
+        });
       }
     }catch(e){}
   }
