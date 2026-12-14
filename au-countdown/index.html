@@ -955,7 +955,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     try{
       var params = new URLSearchParams(location.search);
       var srcParam = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
-      var SRC_ALLOW = ["threads", "threads2", "insta", "card"];
+      var SRC_ALLOW = ["threads", "threads2", "threads3", "insta", "card"];
       if(!sessionStorage.getItem("acd_v1_visit_counted")){
         sessionStorage.setItem("acd_v1_visit_counted", "1");
         /* 두 요청을 동시에 보내면 한 건이 드롭되므로, 총계가 끝난 뒤 잠깐 쉬었다가 유입원을 센다.
@@ -971,7 +971,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   }
   if(/[?&]stats=1/.test(location.search)){
     var keys = ["acd-v1-visit-total","acd-v1-src-threads","acd-v1-src-insta",
-                "acd-v1-src-threads2","acd-v1-src-card",
+                "acd-v1-src-threads2","acd-v1-src-threads3","acd-v1-src-card",
                 "acd-v1-open","acd-v1-survey-total","acd-v1-survey-9900",
                 "acd-v1-survey-19000","acd-v1-survey-29000","acd-v1-survey-nobuy"];
     Promise.all(keys.map(readCounter)).then(function(vals){
