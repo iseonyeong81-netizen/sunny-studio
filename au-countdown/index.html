@@ -17,6 +17,14 @@
 <link rel="canonical" href="https://iseonyeong81-netizen.github.io/sunny-studio/au-countdown/">
 <link rel="icon" href="../assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<!-- GA4 · au-countdown -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DMN1PNSLKN"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-DMN1PNSLKN');
+</script>
 <style>
 :root{
   --navy:#0A1628; --navy-2:#122740; --ink:#0D1726; --body:#43536E; --muted:#6B798F;
@@ -85,6 +93,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer; opacity:.5; 
 input[type=date]::-webkit-calendar-picker-indicator:hover{opacity:.9}
 @media (prefers-color-scheme:dark){ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.6)} }
 input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(199,154,46,.18); background:var(--white)}
+input::placeholder{color:var(--muted); opacity:.62}
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit;
   font-size:14.5px; font-weight:700; line-height:1; padding:0 18px; min-height:48px;
@@ -241,6 +250,48 @@ input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(19
 .agg{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:12px; color:var(--body)}
 .agg span b{font-variant-numeric:tabular-nums; color:var(--ink)}
 
+/* streak */
+.streak{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:13px; padding-top:12px; border-top:1px dashed var(--gold-line)}
+.streak .l{display:flex; align-items:baseline; gap:6px; font-size:12.5px; font-weight:700; color:var(--body)}
+.streak .l b{font-size:17px; font-weight:800; color:var(--gold-ink); font-variant-numeric:tabular-nums}
+.streak .r{font-size:11.5px; font-weight:700; color:var(--muted); text-align:right; line-height:1.4}
+.streak .r.on{color:var(--green)}
+
+/* fund */
+.fund .fx-conv{margin-top:12px}
+.fund-bar{height:8px; border-radius:99px; background:var(--line2); margin:14px 0 0; overflow:hidden}
+.fund-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#E4BC5A,#C79A2E); width:0; transition:width .5s ease}
+.fund-meta{margin:9px 0 0; font-size:12.5px; color:var(--body); line-height:1.6}
+.fund-meta b{color:var(--gold-ink); font-variant-numeric:tabular-nums}
+.fund-meta .as{display:block; font-size:11.5px; color:var(--muted); margin-top:3px}
+
+/* share card */
+.share canvas{width:100%; height:auto; margin-top:12px; border-radius:12px; border:1px solid var(--line); background:#0A1628}
+.share-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+.share-actions .btn{min-height:46px; font-size:13.5px; padding:0 10px}
+#shareSend{background:var(--navy); color:#fff; box-shadow:0 6px 16px rgba(10,22,40,.18)}
+@media (prefers-color-scheme:dark){ #shareSend{color:#0C1119} }
+#shareSend[disabled],#shareSave[disabled]{opacity:.45; cursor:default; box-shadow:none}
+
+/* signup */
+.signup{border-color:var(--gold-line); background:linear-gradient(180deg,var(--gold-lite),var(--white) 70%)}
+.signup .pill{margin-bottom:2px}
+.signup .lead{margin:8px 0 14px; font-size:13.5px; color:var(--body); line-height:1.6}
+.signup label.top{display:block; font-size:12px; font-weight:700; color:var(--body); margin:0 0 6px}
+.signup input[type=email]{width:100%; min-width:0; height:48px; padding:0 13px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--white); color:var(--ink); font-size:15px; font-weight:600; font-family:inherit}
+.signup input[type=email]:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(199,154,46,.18)}
+.consent{display:flex; gap:9px; align-items:flex-start; margin:11px 0 0; font-size:12.5px; color:var(--body); line-height:1.5; cursor:pointer}
+.consent input{appearance:none; -webkit-appearance:none; flex:none; width:19px; height:19px; margin:1px 0 0; border:1.5px solid var(--line); border-radius:6px; background:var(--white); position:relative; cursor:pointer; transition:background .15s, border-color .15s}
+.consent input:checked{background:var(--gold); border-color:var(--gold)}
+.consent input:checked::after{content:""; position:absolute; left:5px; top:1.5px; width:5px; height:9.5px; border:solid #fff; border-right-width:2px; border-bottom-width:2px; transform:rotate(42deg)}
+.consent input:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.consent span{flex:1; min-width:0}
+.consent b{font-weight:800; color:var(--ink)}
+.consent em{font-style:normal; color:var(--muted)}
+.signup .btn{width:100%; margin-top:14px; min-height:50px}
+.privacy{margin:12px 0 0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--white); font-size:11px; color:var(--muted); line-height:1.65}
+.privacy b{color:var(--body); font-weight:800}
+
 /* footer */
 footer{margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted); line-height:1.7}
 footer p{margin:0 0 8px}
@@ -297,7 +348,11 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     <h3 id="todayTitle"><span class="num">1</span>여권 유효기간 확인</h3>
     <p class="desc" id="todayDesc">체류 기간 내내 유효한지 확인</p>
     <div class="chips" id="todayLinks"></div>
-    <button class="btn btn-gold" id="todayDone" type="button" hidden>완료했어요</button>
+    <button class="btn btn-gold" id="todayDone" type="button" title="오늘 할 일 1개를 완료로 표시하고 연속 기록에 남깁니다" hidden>완료했어요</button>
+    <div class="streak" id="streakRow">
+      <span class="l">🔥 연속 기록 <b id="streakNum">0일</b></span>
+      <span class="r" id="streakMsg">오늘 1개 완료하면 1일</span>
+    </div>
     <p class="next" id="todayNext"></p>
   </section>
 
@@ -321,6 +376,18 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
       <button type="button" data-krw="1000000">100만 원</button>
     </div>
     <p class="hint">시장 기준 환율입니다. 실제 환전·해외결제에는 수수료가 붙고, 은행·카드사 고시 환율과 다를 수 있어요.</p>
+  </section>
+
+  <!-- 목표 자금 -->
+  <section class="card fund" aria-labelledby="fundTitle">
+    <h2 id="fundTitle">목표 자금</h2>
+    <p class="hint" style="margin-top:2px">모아야 할 금액과 지금까지 모은 금액을 넣으면 달성률과 호주달러 환산이 나옵니다. 숫자는 이 브라우저에만 저장돼요.</p>
+    <div class="fx-conv">
+      <label for="fundGoal">목표 금액 (원)<input id="fundGoal" type="text" inputmode="numeric" autocomplete="off" placeholder="150,000,000"></label>
+      <label for="fundSaved">모은 금액 (원)<input id="fundSaved" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+    </div>
+    <div class="fund-bar" aria-hidden="true"><i id="fundBar"></i></div>
+    <p class="fund-meta" id="fundMeta">목표 금액을 넣으면 달성률이 보여요.</p>
   </section>
 
   <!-- 준비 패스 -->
@@ -354,6 +421,46 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     <summary><span class="l"><span class="dot" aria-hidden="true"></span>정착</span><span class="r"><span class="cnt"><b id="cLand">0</b>/6</span></span></summary>
     <ul id="listLand"></ul>
   </details>
+
+  <!-- 이메일 신청 -->
+  <section class="card signup" id="signupCard" aria-labelledby="signupTitle">
+    <span class="pill">무료 · 메일로 받기</span>
+    <h2 id="signupTitle" style="margin-top:6px">체크리스트, 메일로 받기</h2>
+    <p class="lead">이 화면의 30개 체크리스트를 메일로 보내 드려요. 비자·정착 안내가 바뀌면 그것도 알려 드립니다. 광고는 보내지 않아요.</p>
+    <form id="signupForm" novalidate>
+      <label class="top" for="signupEmail">이메일 주소</label>
+      <input id="signupEmail" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="consent" for="agreePrivacy">
+        <input type="checkbox" id="agreePrivacy" name="agreePrivacy">
+        <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다. <em>체크리스트·안내 메일 발송 목적에만 쓰고, 제3자에게 넘기지 않아요.</em></span>
+      </label>
+      <label class="consent" for="agreeMail">
+        <input type="checkbox" id="agreeMail" name="agreeMail">
+        <span><b>[선택]</b> 안내 메일 수신에 동의합니다. <em>체크하지 않아도 신청은 됩니다.</em></span>
+      </label>
+      <button class="btn btn-gold" id="signupSend" type="submit">체크리스트 받기</button>
+      <p class="hint" id="signupHint" aria-live="polite"></p>
+      <div class="privacy">
+        <b>수집 항목</b> 이메일 주소 · <b>수집·이용 목적</b> 체크리스트 및 안내 발송 · <b>보관 기간</b> 목적 달성 또는 삭제 요청 시까지 · <b>삭제 요청</b> <a href="mailto:iseonyeong81@gmail.com">iseonyeong81@gmail.com</a>
+      </div>
+    </form>
+    <div class="done-box" id="signupDone" hidden>
+      <b>신청을 보냈어요.</b><br>
+      <span id="signupDoneMsg"></span>
+    </div>
+  </section>
+
+  <!-- 공유 카드 -->
+  <section class="card share" aria-labelledby="shareTitle">
+    <h2 id="shareTitle">공유 카드 만들기</h2>
+    <p class="hint" style="margin-top:2px">D-day · 준비 <b id="shareProg">0/30</b> · 연속 기록을 한 장 이미지로 저장해요.</p>
+    <canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="D-day와 준비 진행률, 연속 기록을 담은 공유 카드 미리보기"></canvas>
+    <div class="share-actions">
+      <button class="btn btn-gold" id="shareSave" type="button">이미지 저장</button>
+      <button class="btn" id="shareSend" type="button">공유하기</button>
+    </div>
+    <p class="hint" id="shareHint">이미지 아래 주소(?src=card)로 들어온 방문은 카드 유입으로 집계돼요.</p>
+  </section>
 
   <section class="card refs" aria-labelledby="refsTitle">
     <h2 id="refsTitle">참고 링크</h2>
@@ -610,6 +717,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
       links.innerHTML = "";
       btn.hidden = true;
       next.innerHTML = "";
+      refreshExtras();
       return;
     }
     card.classList.remove("all-done");
@@ -624,6 +732,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     next.innerHTML = nx
       ? "다음 항목 · <b>" + nx.n + ". " + nx.t + "</b>"
       : "이 항목이 마지막이에요.";
+    refreshExtras();
   }
 
   /* ───────── 환율 ───────── */
@@ -637,6 +746,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     m.textContent = meta;
     m.className = "fx-meta" + (warn ? " warn" : "");
     syncConv("aud");
+    renderFund();
   }
 
   function fxFail(){
@@ -686,6 +796,386 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
       a.value = isFinite(kv) && k.value !== "" ? (Math.round((kv / fxRate) * 100) / 100).toString() : "";
     }
     lockConv = false;
+  }
+
+  /* ───────── 연속 기록 (Streak) ───────── */
+  var K_STREAK = "auday.streak";
+  var K_FUND = "auday.fund";
+  var K_SIGNUP = "auday.signup";
+
+  function pad2(n){ n = Number(n); return n < 10 ? "0" + n : String(n); }
+  function dayKey(dt){
+    dt = dt || new Date();
+    return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate());
+  }
+  function daysBetween(fromKey, toKey){
+    return Math.round((parseYMD(toKey) - parseYMD(fromKey)) / 86400000);
+  }
+
+  var streak = readJSON(K_STREAK, null);
+  if(!streak || typeof streak !== "object" || typeof streak.last !== "string" || typeof streak.n !== "number"){
+    streak = {last:null, n:0};
+  }
+
+  /* 오늘 기준 연속 기록: 오늘 이미 기록 / 어제까지 이어짐 / 끊김 */
+  function streakView(){
+    if(!streak.last || !streak.n) return {n:0, recorded:false, alive:false};
+    var g = daysBetween(streak.last, dayKey());
+    if(g === 0) return {n:streak.n, recorded:true, alive:true};
+    if(g === 1) return {n:streak.n, recorded:false, alive:true};
+    return {n:0, recorded:false, alive:false};
+  }
+
+  function renderStreak(){
+    var num = el("streakNum"), msg = el("streakMsg");
+    if(!num || !msg) return;
+    var v = streakView();
+    num.textContent = v.n + "일";
+    if(v.recorded){
+      msg.className = "r on"; msg.textContent = "오늘 완료 ✓ 내일 또 하나";
+    } else if(v.alive && v.n > 0){
+      msg.className = "r"; msg.textContent = "오늘 1개 완료하면 " + (v.n + 1) + "일";
+    } else {
+      msg.className = "r"; msg.textContent = "오늘 1개 완료하면 1일";
+    }
+  }
+
+  /* 하루 한 번만 기록. 하루를 건너뛰면 1일부터 다시. */
+  function recordStreak(){
+    var today = dayKey();
+    if(streak.last === today) return false;
+    var g = streak.last ? daysBetween(streak.last, today) : null;
+    streak.n = (g === 1) ? (streak.n || 0) + 1 : 1;
+    streak.last = today;
+    writeJSON(K_STREAK, streak);
+    renderStreak();
+    return true;
+  }
+
+  /* ───────── 목표 자금 (auday.fund) ───────── */
+  var fund = readJSON(K_FUND, null);
+  if(!fund || typeof fund !== "object") fund = {goal:0, saved:0};
+  fund.goal = isFinite(Number(fund.goal)) && Number(fund.goal) > 0 ? Math.min(Number(fund.goal), 999999999999) : 0;
+  fund.saved = isFinite(Number(fund.saved)) && Number(fund.saved) > 0 ? Math.min(Number(fund.saved), 999999999999) : 0;
+
+  function fmtWon(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
+  function fmtAud(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
+
+  function applyFundInputs(){
+    var g = el("fundGoal"), s = el("fundSaved");
+    if(g) g.value = fund.goal ? fmtWon(fund.goal) : "";
+    if(s) s.value = fund.saved ? fmtWon(fund.saved) : "";
+  }
+
+  function renderFund(){
+    var bar = el("fundBar"), meta = el("fundMeta");
+    if(!bar || !meta) return;
+    var pct = fund.goal > 0 ? (fund.saved / fund.goal) * 100 : 0;
+    bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    if(!fund.goal){
+      meta.innerHTML = "목표 금액을 넣으면 달성률이 보여요.";
+      return;
+    }
+    var pctTxt = pct >= 100 ? "100" : (Math.round(pct * 10) / 10).toString();
+    var html = (pct >= 100 ? "<b>목표 달성</b> · " : "<b>" + pctTxt + "%</b> 달성 · ") +
+      "모은 금액 " + fmtWon(fund.saved) + "원 / 목표 " + fmtWon(fund.goal) + "원";
+    if(fxRate){
+      html += '<span class="as">오늘 환율로 모은 금액 A$' + fmtAud(fund.saved / fxRate) +
+              " · 목표 A$" + fmtAud(fund.goal / fxRate) +
+              " (1 A$ = " + fxRate.toLocaleString("ko-KR", {minimumFractionDigits:2, maximumFractionDigits:2}) + "원)</span>";
+    } else {
+      html += '<span class="as">환율을 불러오면 호주달러 환산도 함께 보여 줘요.</span>';
+    }
+    meta.innerHTML = html;
+  }
+
+  function bindFundInput(id, key){
+    var inp = el(id);
+    if(!inp) return;
+    inp.addEventListener("input", function(){
+      var digits = inp.value.replace(/[^0-9]/g, "").slice(0, 12);
+      var n = digits ? Number(digits) : 0;
+      fund[key] = isFinite(n) ? n : 0;
+      inp.value = digits ? fmtWon(fund[key]) : "";
+      writeJSON(K_FUND, fund);
+      renderFund();
+      renderShare();
+    });
+  }
+
+  /* ───────── 공유 카드 (Canvas) ───────── */
+  var CARD_PATH = "iseonyeong81-netizen.github.io/sunny-studio/au-countdown/?src=card";
+  var CARD_URL = "https://" + CARD_PATH;
+  var CARD_FONT = '"Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Roboto,"Helvetica Neue",Arial,sans-serif';
+
+  function cardRoundRect(c, x, y, w, h, r){
+    if(w < 2 * r) r = w / 2;
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function cardText(c, text, x, y, size, weight, color, maxWidth){
+    var s = size;
+    c.font = weight + " " + s + "px " + CARD_FONT;
+    if(maxWidth){
+      while(c.measureText(text).width > maxWidth && s > 12){
+        s -= 2;
+        c.font = weight + " " + s + "px " + CARD_FONT;
+      }
+    }
+    c.fillStyle = color;
+    c.fillText(text, x, y);
+    return s;
+  }
+
+  function cardStat(c, x, y, w, h, label, value, note){
+    cardRoundRect(c, x, y, w, h, 22);
+    c.fillStyle = "rgba(255,255,255,.055)";
+    c.fill();
+    c.strokeStyle = "rgba(255,255,255,.1)";
+    c.lineWidth = 1.5;
+    c.stroke();
+    cardText(c, label, x + 26, y + 46, 21, "700", "rgba(226,232,242,.55)");
+    cardText(c, value, x + 26, y + 116, 48, "800", "#FFFFFF", w - 52);
+    cardText(c, note, x + 26, y + 158, 20, "600", "rgba(226,232,242,.6)", w - 52);
+  }
+
+  function drawCard(){
+    var cv = el("shareCanvas");
+    if(!cv || !cv.getContext) return;
+    var c = cv.getContext("2d");
+    var W = cv.width, H = cv.height, pad = 84, inner = W - pad * 2;
+
+    if(c.setTransform) c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    var bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#0B1A2E");
+    bg.addColorStop(.6, "#0A1628");
+    bg.addColorStop(1, "#10233C");
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
+
+    var glow = c.createRadialGradient(W * .88, H * .1, 0, W * .88, H * .1, W * .8);
+    glow.addColorStop(0, "rgba(199,154,46,.30)");
+    glow.addColorStop(1, "rgba(199,154,46,0)");
+    c.fillStyle = glow;
+    c.fillRect(0, 0, W, H);
+
+    c.textAlign = "left";
+    c.textBaseline = "alphabetic";
+
+    /* 브랜드 */
+    cardRoundRect(c, pad, pad, 66, 66, 19);
+    c.fillStyle = "#C79A2E";
+    c.fill();
+    c.fillStyle = "#2A1E00";
+    c.font = "800 30px " + CARD_FONT;
+    c.textAlign = "center";
+    c.fillText("S", pad + 33, pad + 45);
+    c.textAlign = "left";
+    cardText(c, "Sunny (써니)", pad + 84, pad + 33, 30, "800", "#F4F7FC");
+    cardText(c, "호주 가는 날까지", pad + 84, pad + 64, 23, "600", "rgba(226,232,242,.62)");
+    c.textAlign = "right";
+    cardText(c, "준비 체크리스트 30", W - pad, pad + 42, 22, "600", "rgba(226,232,242,.5)");
+    c.textAlign = "left";
+
+    /* D-day */
+    var n = diffDays();
+    var label = "출국까지", big = "D-day", sub = "출국일을 넣으면 카드가 완성돼요", dow = "";
+    if(n !== null){
+      var t = parseYMD(dep);
+      sub = fmtK(t);
+      dow = " (" + WEEK[t.getDay()] + ")";
+      if(n > 0){ label = "출국까지"; big = "D-" + n; }
+      else if(n === 0){ label = "오늘"; big = "D-DAY"; }
+      else { label = "출국일로부터"; big = "D+" + Math.abs(n); }
+    }
+    cardText(c, label, pad, 330, 26, "800", "#E4BC5A");
+    cardText(c, big, pad - 6, 542, 210, "800", "#FFFFFF", inner + 6);
+    cardText(c, sub + dow, pad, 612, 30, "600", "rgba(226,232,242,.8)", inner);
+
+    /* 진행 바 */
+    var done = countDone();
+    var by = 676, bh = 14;
+    cardRoundRect(c, pad, by, inner, bh, 7);
+    c.fillStyle = "rgba(255,255,255,.13)";
+    c.fill();
+    var p = Math.max(0, Math.min(1, done / 30));
+    if(p > 0){
+      cardRoundRect(c, pad, by, Math.max(bh, inner * p), bh, 7);
+      c.fillStyle = "#C79A2E";
+      c.fill();
+    }
+
+    /* 스탯 두 칸 */
+    var sv = streakView();
+    var boxY = 726, boxH = 190, gap = 26, boxW = (inner - gap) / 2;
+    cardStat(c, pad, boxY, boxW, boxH, "준비", done + " / 30", "체크리스트 " + done + "개 완료");
+    cardStat(c, pad + boxW + gap, boxY, boxW, boxH, "연속 기록", sv.n + "일",
+      sv.recorded ? "오늘 완료 ✓" : (sv.n > 0 ? "오늘 하나면 " + (sv.n + 1) + "일" : "오늘 하나면 1일부터"));
+
+    /* 한 줄 */
+    cardText(c, "오늘 하나만 하면 돼요", pad, 1012, 34, "700", "rgba(228,236,246,.72)", inner);
+    cardText(c, "서류 8 · 비자 8 · 출국 8 · 정착 6", pad, 1074, 24, "600", "rgba(226,232,242,.45)", inner);
+
+    /* 구분선 + 주소 */
+    c.fillStyle = "rgba(255,255,255,.1)";
+    c.fillRect(pad, H - 200, inner, 1);
+    cardText(c, CARD_PATH, pad, H - 136, 25, "700", "rgba(228,236,246,.72)", inner);
+    cardText(c, "무료 · 로그인 없음 · 서류 30개 체크리스트", pad, H - 78, 22, "600", "rgba(226,232,242,.42)", inner);
+  }
+
+  function renderShare(){
+    var prog = el("shareProg"), hint = el("shareHint");
+    var on = diffDays() !== null;
+    if(prog) prog.textContent = countDone() + "/30";
+    if(el("shareSave")) el("shareSave").disabled = !on;
+    if(el("shareSend")) el("shareSend").disabled = !on;
+    if(hint){
+      hint.className = "hint";
+      hint.textContent = on
+        ? "이미지 아래 주소(?src=card)로 들어온 방문은 카드 유입으로 집계돼요."
+        : "출국일을 먼저 넣으면 카드가 완성돼요.";
+    }
+    drawCard();
+  }
+
+  function cardFileName(){ return "au-countdown-dday.png"; }
+
+  function saveCard(){
+    var cv = el("shareCanvas"), hint = el("shareHint");
+    if(!cv || diffDays() === null) return;
+    try{
+      var a = document.createElement("a");
+      a.href = cv.toDataURL("image/png");
+      a.download = cardFileName();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if(hint){ hint.className = "hint good"; hint.textContent = "이미지를 저장했어요. 카드 아래 주소로 공유하면 카드 유입으로 집계돼요."; }
+    }catch(e){
+      if(hint){ hint.className = "hint bad"; hint.textContent = "이미지를 저장하지 못했어요. 화면을 길게 눌러 저장해 주세요."; }
+    }
+  }
+
+  function shareCard(){
+    var cv = el("shareCanvas"), hint = el("shareHint");
+    if(!cv || diffDays() === null) return;
+    var text = "호주 가는 날까지 · " + (function(){
+      var n = diffDays();
+      return n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "D+" + Math.abs(n);
+    })() + " · 준비 " + countDone() + "/30 · 연속 " + streakView().n + "일\n" + CARD_URL;
+    try{
+      cv.toBlob(function(blob){
+        var file = null;
+        if(blob && typeof File === "function"){
+          try{ file = new File([blob], cardFileName(), {type:"image/png"}); }catch(e){ file = null; }
+        }
+        if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+          navigator.share({files:[file], text:text}).catch(function(){});
+        } else if(navigator.share){
+          navigator.share({text:text}).catch(function(){});
+        } else {
+          saveCard();
+        }
+      }, "image/png");
+    }catch(e){
+      saveCard();
+    }
+  }
+
+  /* ───────── 이메일 신청 (Google Forms) ───────── */
+  var SIGNUP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMAora14AgI0hw2ROb4jRu4q4FWe0bqqVU5AtbaIyjkX7w2Q/formResponse";
+  var E_EMAIL = "entry.1471250757";
+  var E_PRIVACY = "entry.1809039569";
+  var E_MAIL = "entry.145881164";
+
+  function signupHint(msg, kind){
+    var h = el("signupHint");
+    if(!h) return;
+    h.textContent = msg || "";
+    h.className = "hint" + (kind ? " " + kind : "");
+  }
+  function emailLooksOK(v){
+    return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v);
+  }
+  function showSignupDone(){
+    var f = el("signupForm");
+    if(f) f.hidden = true;
+    var d = el("signupDone");
+    if(d) d.hidden = false;
+  }
+  function initSignup(){
+    var saved = readJSON(K_SIGNUP, null);
+    if(saved && saved.at){
+      showSignupDone();
+      var m = el("signupDoneMsg");
+      if(m) m.textContent = "이 브라우저에서는 이미 신청했어요. 다시 받으려면 iseonyeong81@gmail.com 으로 알려 주세요.";
+    }
+    var f = el("signupForm");
+    if(f) f.addEventListener("submit", submitSignup);
+  }
+  function submitSignup(e){
+    if(e) e.preventDefault();
+    var emailIn = el("signupEmail");
+    if(!emailIn) return;
+    var email = (emailIn.value || "").trim();
+    var priv = el("agreePrivacy").checked;
+    var mail = el("agreeMail").checked;
+
+    if(!email){ signupHint("이메일 주소를 적어 주세요.", "bad"); emailIn.focus(); return; }
+    if(!emailLooksOK(email)){ signupHint("이메일 주소를 다시 확인해 주세요. 예: name@example.com", "bad"); emailIn.focus(); return; }
+    if(!priv){ signupHint("개인정보 수집·이용 동의(필수)에 체크해 주세요.", "bad"); el("agreePrivacy").focus(); return; }
+
+    var btn = el("signupSend");
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+    signupHint("", "");
+
+    var body = new URLSearchParams();
+    body.append(E_EMAIL, email);
+    body.append(E_PRIVACY, "동의합니다");
+    body.append(E_MAIL, mail ? "동의합니다" : "동의하지 않습니다");
+
+    fetch(SIGNUP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: body
+    }).then(function(){
+      writeJSON(K_SIGNUP, {at:new Date().toISOString(), mail:mail});
+      showSignupDone();
+      var m = el("signupDoneMsg");
+      if(m) m.textContent = (mail
+        ? "체크리스트와 함께 안내 메일도 보내 드릴게요."
+        : "체크리스트를 메일로 보내 드릴게요.") + " 주소를 잘못 적었다면 iseonyeong81@gmail.com 으로 알려 주세요.";
+      logEvent({t:"signup", mail:mail, at:new Date().toISOString()});
+      if(typeof gtag === "function"){
+        try{ gtag("event", "email_signup", {marketing: mail ? "yes" : "no"}); }catch(err){}
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = "체크리스트 받기";
+      signupHint("지금은 신청을 보내지 못했어요. 잠시 뒤 다시 시도하시거나 iseonyeong81@gmail.com 으로 보내 주세요.", "bad");
+    });
+  }
+
+  function countDone(){
+    var d = 0;
+    ITEMS.forEach(function(it){ if(state.done[it.n]) d++; });
+    return d;
+  }
+
+  function refreshExtras(){
+    renderStreak();
+    renderFund();
+    renderShare();
   }
 
   /* ───────── 모달 + 설문 ───────── */
@@ -874,10 +1364,11 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   });
 
   el("depClear").addEventListener("click", function(){
-    if(!confirm("출국일과 체크한 기록을 모두 지울까요? 되돌릴 수 없어요.")) return;
+    if(!confirm("출국일과 체크한 기록, 연속 기록을 모두 지울까요? 되돌릴 수 없어요.")) return;
     dep = null; state = {done:{}};
+    streak = {last:null, n:0};
     try{ localStorage.removeItem(K_STATE); localStorage.removeItem(K_DEP); localStorage.removeItem(K_SURVEY);
-         localStorage.removeItem(K_CLICK); localStorage.removeItem("auday.clickCount"); }catch(e){}
+         localStorage.removeItem(K_CLICK); localStorage.removeItem(K_STREAK); localStorage.removeItem("auday.clickCount"); }catch(e){}
     el("dep").value = "";
     updateDepHint();
     renderDday(); renderLists(); renderToday();
@@ -889,6 +1380,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     var n = Number(cb.getAttribute("data-check"));
     if(cb.checked) state.done[n] = true; else delete state.done[n];
     saveState();
+    if(cb.checked) recordStreak();
     var li = cb.closest(".item");
     if(li) li.classList.toggle("done", cb.checked);
     renderProgress();
@@ -905,6 +1397,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     if(cb) cb.checked = true;
     var li = document.querySelector('.item[data-n="' + it.n + '"]');
     if(li) li.classList.add("done");
+    recordStreak();
     renderToday();
     el("todayCard").scrollIntoView({behavior:"smooth", block:"center"});
   });
@@ -933,6 +1426,11 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   });
   el("surveySend").addEventListener("click", sendSurvey);
 
+  bindFundInput("fundGoal", "goal");
+  bindFundInput("fundSaved", "saved");
+  if(el("shareSave")) el("shareSave").addEventListener("click", saveCard);
+  if(el("shareSend")) el("shareSend").addEventListener("click", shareCard);
+
   /* ───────── 시작 ───────── */
   window.addEventListener("error", function(e){
     document.documentElement.setAttribute("data-js-error", String((e && e.message) || "error").slice(0, 140));
@@ -942,6 +1440,11 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   renderDday();
   renderLists();
   renderToday();
+  renderStreak();
+  applyFundInputs();
+  renderFund();
+  renderShare();
+  initSignup();
   loadFx();
 
   if(!hasStorage()){
@@ -955,7 +1458,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
     try{
       var params = new URLSearchParams(location.search);
       var srcParam = (params.get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
-      var SRC_ALLOW = ["threads", "threads2", "threads3", "insta", "card"];
+      var SRC_ALLOW = ["threads", "threads2", "threads3", "insta", "card", "blog"];
       if(!sessionStorage.getItem("acd_v1_visit_counted")){
         sessionStorage.setItem("acd_v1_visit_counted", "1");
         /* 두 요청을 동시에 보내면 한 건이 드롭되므로, 총계가 끝난 뒤 잠깐 쉬었다가 유입원을 센다.
@@ -971,7 +1474,7 @@ footer .links a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
   }
   if(/[?&]stats=1/.test(location.search)){
     var keys = ["acd-v1-visit-total","acd-v1-src-threads","acd-v1-src-insta",
-                "acd-v1-src-threads2","acd-v1-src-threads3","acd-v1-src-card",
+                "acd-v1-src-threads2","acd-v1-src-threads3","acd-v1-src-card","acd-v1-src-blog",
                 "acd-v1-open","acd-v1-survey-total","acd-v1-survey-9900",
                 "acd-v1-survey-19000","acd-v1-survey-29000","acd-v1-survey-nobuy"];
     Promise.all(keys.map(readCounter)).then(function(vals){
