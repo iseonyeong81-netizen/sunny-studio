@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호주 간호사 3중 서류 실수 방지 체크팩 — 출시 전 사전 신청 | Sunny (써니)</title>
+<meta name="description" content="AHPRA·ANMAC·비자, 같은 서류를 세 번 준비하지 않게. 한국 RN이 먼저 막히는 서류 순서·유효기간·발송 주체를 공식 페이지로 대조한 3중 서류 체크팩. 출시 전 사전 신청.">
+<meta name="theme-color" content="#0A1628">
+<meta name="author" content="Sunny (써니)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AHPRA · ANMAC · 비자 — 3중 서류 실수 방지 체크팩">
+<meta property="og:description" content="한국 RN이 먼저 막히는 서류 함정 5가지와 순서·유효기간·비용을 한 화면에. 출시 전 사전 신청받고 있어요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<style>
+:root{
+  --navy:#0A1628; --navy-2:#122740; --ink:#0D1726; --body:#43536E; --muted:#6B798F;
+  --line:#E4E7EE; --line2:#EFF1F6; --cream:#FAF9F5; --white:#FFFFFF;
+  --gold:#C79A2E; --gold-ink:#8A6A16; --gold-lite:#FBF3DE; --gold-line:#EBD8A6;
+  --green:#0E7268; --green-lite:#E7F4F1; --red:#B23A3A;
+  --r:16px; --r-sm:11px;
+  --shadow:0 8px 26px rgba(13,23,38,.06); --shadow-lg:0 18px 44px rgba(13,23,38,.14);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:15px; line-height:1.62; letter-spacing:-.01em; overflow-wrap:break-word;
+  word-break:keep-all; font-variant-numeric:tabular-nums;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:var(--gold-ink)}
+img{max-width:100%; display:block}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 56px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* header */
+.brandline{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 0 8px; font-size:12px; color:var(--muted)}
+.brandline .l{display:flex; align-items:center; gap:9px}
+.brandline .mark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:10.5px;background:linear-gradient(145deg,#E4BC5A,#C79A2E);color:#2A1E00; letter-spacing:0}
+.brandline b{color:var(--body); font-weight:700}
+.brandline a{color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px}
+
+.hero{padding:10px 0 4px}
+.pill{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--gold-ink); background:var(--white); border:1px solid var(--gold-line); border-radius:99px; padding:4px 10px}
+.pill.green{color:var(--green); border-color:#BFE3DC; background:var(--green-lite)}
+h1{margin:10px 0 8px; font-size:clamp(25px,7vw,34px); line-height:1.22; font-weight:800; letter-spacing:-.035em}
+h1 em{font-style:normal; color:var(--gold-ink); background:var(--gold-lite); border-radius:6px; padding:.02em .16em .06em; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.sub{color:var(--body); font-size:14px; margin:0 0 14px; line-height:1.65}
+.sub b{color:var(--ink); font-weight:800}
+.meta-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px}
+.mchip{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:var(--body); background:var(--white); border:1px solid var(--line); border-radius:99px; padding:6px 11px}
+.mchip b{color:var(--ink); font-weight:800}
+.mchip.gold{color:var(--gold-ink); border-color:var(--gold-line); background:var(--gold-lite)}
+.mchip.green{color:var(--green); border-color:#BFE3DC; background:var(--green-lite)}
+
+/* cards */
+.card{background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:18px 16px; margin-bottom:12px; box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px; font-size:17px; font-weight:800; letter-spacing:-.025em}
+.card .lead{color:var(--body); font-size:13.5px; margin:0 0 12px; line-height:1.65}
+.hint{color:var(--muted); font-size:12px; line-height:1.55; margin:10px 0 0}
+.hint.bad{color:var(--red); font-weight:700}
+.hint.good{color:var(--green); font-weight:700}
+
+/* disclaimers */
+.disclaim{border:1px solid var(--gold-line); background:var(--gold-lite); border-radius:var(--r); padding:14px 15px; margin-bottom:14px; font-size:12.5px; color:#5A4A1C; line-height:1.65}
+.disclaim b{font-weight:800; color:#3E320F}
+.disclaim p{margin:0}
+.disclaim p + p{margin-top:5px}
+
+/* figures */
+.shots{display:grid; gap:14px}
+.shot{margin:0; background:var(--white); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow)}
+.shot a{display:block; line-height:0; background:#F3EFE4}
+.shot img{width:100%; height:auto}
+.shot figcaption{padding:12px 14px 14px; font-size:12.5px; color:var(--body); line-height:1.6}
+.shot figcaption b{display:block; font-size:14px; color:var(--ink); font-weight:800; margin-bottom:2px; letter-spacing:-.02em}
+.shot figcaption .src{display:block; margin-top:4px; color:var(--muted); font-size:11.5px}
+
+/* list */
+.checklist{list-style:none; margin:0; padding:0}
+.checklist li{position:relative; padding-left:22px; font-size:13.5px; color:var(--body); line-height:1.62; margin-bottom:7px}
+.checklist li:last-child{margin-bottom:0}
+.checklist li::before{content:""; position:absolute; left:2px; top:9px; width:7px; height:7px; border-radius:2px; background:var(--gold)}
+.checklist li b{color:var(--ink); font-weight:800}
+
+/* form */
+.signup{border-color:var(--gold-line); background:linear-gradient(180deg,var(--gold-lite),var(--white) 62%)}
+.signup .pill{margin-bottom:4px}
+.field{margin-top:14px}
+.field > label.flabel, legend{display:block; font-size:12.5px; font-weight:800; color:var(--body); margin:0 0 6px; padding:0; width:100%}
+.field > legend .opt, .field > label.flabel .opt{font-weight:600; color:var(--muted); margin-left:4px; font-size:11.5px}
+input[type=email], select{
+  width:100%; min-width:0; height:50px; padding:0 13px; border:1px solid var(--line); border-radius:var(--r-sm);
+  background:var(--white); color:var(--ink); font-size:15px; font-weight:600; font-family:inherit;
+}
+select{appearance:none; -webkit-appearance:none; padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B798F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+}
+input[type=email]:focus, select:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(199,154,46,.18); background-color:var(--white)}
+input::placeholder{color:var(--muted); opacity:.62}
+fieldset{border:0; margin:14px 0 0; padding:0; min-width:0}
+.radios{display:grid; gap:8px}
+.radio{
+  display:flex; align-items:center; gap:10px; padding:13px 14px; border:1px solid var(--line);
+  border-radius:12px; cursor:pointer; font-size:14px; font-weight:700; color:var(--ink);
+  background:var(--white); transition:border-color .15s, background .15s;
+}
+.radio input{appearance:none; -webkit-appearance:none; width:19px; height:19px; flex:none; border:1.5px solid var(--line); border-radius:99px; background:var(--white); position:relative; margin:0}
+.radio input:checked{border-color:var(--gold); border-width:5px}
+.radio:hover{border-color:var(--gold-line)}
+.radio:has(input:checked){border-color:var(--gold); background:var(--gold-lite)}
+.radio small{display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:1px}
+.radio span{flex:1; min-width:0; line-height:1.4}
+
+.consent{display:flex; gap:9px; align-items:flex-start; margin:14px 0 0; font-size:12.5px; color:var(--body); line-height:1.55; cursor:pointer}
+.consent input{appearance:none; -webkit-appearance:none; flex:none; width:20px; height:20px; margin:1px 0 0; border:1.5px solid var(--line); border-radius:6px; background:var(--white); position:relative; cursor:pointer; transition:background .15s, border-color .15s}
+.consent input:checked{background:var(--gold); border-color:var(--gold)}
+.consent input:checked::after{content:""; position:absolute; left:5.5px; top:1.5px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(42deg)}
+.consent input:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.consent span{flex:1; min-width:0}
+.consent b{font-weight:800; color:var(--ink)}
+.consent em{font-style:normal; color:var(--muted)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; font-family:inherit;
+  font-size:15px; font-weight:800; line-height:1; padding:0 18px; min-height:52px; width:100%;
+  border-radius:var(--r-sm); border:1px solid transparent; cursor:pointer; margin-top:14px;
+  transition:transform .12s ease, box-shadow .2s, background .2s, color .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(135deg,#E4BC5A,#C79A2E); color:#22190A; box-shadow:0 6px 16px rgba(199,154,46,.28)}
+.btn-gold:hover{box-shadow:0 8px 22px rgba(199,154,46,.4)}
+.btn[disabled]{opacity:.55; cursor:default; box-shadow:none}
+.btn-ghost{background:var(--white); border-color:var(--line); color:var(--ink); margin-top:8px; min-height:46px; font-size:13.5px}
+.privacy{margin:12px 0 0; padding:12px 13px; border:1px solid var(--line); border-radius:10px; background:var(--white); font-size:11.5px; color:var(--muted); line-height:1.7}
+.privacy b{color:var(--body); font-weight:800}
+.privacy dl{margin:0; display:grid; grid-template-columns:88px 1fr; gap:3px 8px}
+.privacy dt{font-weight:800; color:var(--body)}
+.privacy dd{margin:0}
+.privacy a{color:var(--body); font-weight:700}
+.done-box{border:1px solid var(--green); background:var(--green-lite); border-radius:12px; padding:14px 15px; margin:14px 0 0; font-size:13.5px; color:var(--ink); line-height:1.65}
+.done-box b{font-weight:800; display:block; margin-bottom:3px}
+.done-box .mail-link{display:inline-block; margin-top:8px; font-weight:800; color:var(--green); word-break:break-all}
+
+/* official links */
+.official{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px}
+.official a{font-size:12px; font-weight:700; color:var(--body); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px}
+.official a:hover{color:var(--gold-ink); border-color:var(--gold-line)}
+
+footer{margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted); line-height:1.7}
+footer p{margin:0 0 8px}
+footer .links{display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:10px}
+footer .links a{color:var(--body); font-weight:700; text-decoration:none; border-bottom:1px solid var(--line)}
+@media (min-width:640px){
+  .shots{grid-template-columns:1fr}
+  .card{padding:22px 20px}
+}
+@media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brandline">
+    <div class="l"><span class="mark">S</span><b>Sunny (써니)</b></div>
+    <a href="../au-calculator/">호주 계산기 모음</a>
+  </div>
+
+  <header class="hero">
+    <span class="pill">출시 전 사전 신청 · 수요 확인 중</span>
+    <h1>AHPRA · ANMAC · 비자,<br>같은 서류를 <em>세 번</em><br>준비하지 않게</h1>
+    <p class="sub">한국 RN이 먼저 막히는 <b>서류 순서 · 유효기간 · 발송 주체</b>를 AHPRA·NMBA, ANMAC, Department of Home Affairs 공식 페이지로 대조해 정리한 <b>3중 서류 실수 방지 체크팩</b>. 출시 전 신청자에게 먼저 안내드려요.</p>
+    <div class="meta-row">
+      <span class="mchip gold">예정가 <b>₩29,000</b> · 1회 결제 · 구독 없음</span>
+      <span class="mchip">공식 대조 <b>2026-12-18</b></span>
+      <span class="mchip green">지금은 결제 없음</span>
+    </div>
+  </header>
+
+  <div class="disclaim" role="note">
+    <p><b>공식 절차 안내용 · 비자 자문 아님.</b> 이 페이지와 체크팩은 공개된 공식 요건을 정리한 일반 정보입니다. 개인별 비자·등록 가능성 판단이나 이민·법률 자문이 아니며, 최종 요건·수수료는 각 기관 공식 페이지에서 확인해야 합니다.</p>
+  </div>
+
+  <section class="card" aria-labelledby="shotsTitle">
+    <span class="pill">화면 예시 3장</span>
+    <h2 id="shotsTitle" style="margin-top:8px">무엇을 정리해 드리나요</h2>
+    <p class="lead">아래 이미지는 출시될 체크팩 화면의 예시입니다. 수치는 모두 2026-12-18 기준 공식 페이지에서 확인한 값만 넣었습니다.</p>
+    <div class="shots">
+      <figure class="shot">
+        <a href="mockup-1.png" target="_blank" rel="noopener"><img src="mockup-1.png" width="1080" height="1350" alt="3기관 서류 통합 현황판 예시: AHPRA·ANMAC·Home Affairs의 단계와 D-day, 서류 유효기간 만료 알림" loading="lazy"></a>
+        <figcaption>
+          <b>① 3기관 서류 통합 현황판</b>
+          AHPRA·NMBA · ANMAC · 비자 단계별 D-day와 서류 유효기간/만료 알림 예시.
+          <span class="src">예시 화면 · 개인별 판단 아님</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="mockup-2.png" target="_blank" rel="noopener"><img src="mockup-2.png" width="1080" height="1350" alt="한국 RN 전용 함정 방지 체크리스트 예시: 스트림, 순서, 기관 직송과 본인 업로드, 유효기간, 기관별 영어 기준" loading="lazy"></a>
+        <figcaption>
+          <b>② 한국 RN 전용 함정 방지 체크리스트</b>
+          한국이 'likely' 국가군이 아닌 이유, ANMAC 지원 순서, 기관 직송 vs 본인 업로드, 기관별 영어 기준.
+          <span class="src">예시 화면 · 개인별 판단 아님</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="mockup-3.png" target="_blank" rel="noopener"><img src="mockup-3.png" width="1080" height="1350" alt="서류 순서와 예상 비용 타임라인 예시: AHPRA Self-check부터 ANMAC, 학생비자까지 기관 수수료와 순서" loading="lazy"></a>
+        <figcaption>
+          <b>③ 서류 순서 &amp; 예상 비용 타임라인</b>
+          AHPRA → ANMAC → 비자 순서와 기관 수수료, 중복 공증·재발급을 줄이는 요청 시점.
+          <span class="src">예시 화면 · 번역·공증·검진·OSHC·학비·생활비 제외</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="whatTitle">
+    <span class="pill">체크팩 구성</span>
+    <h2 id="whatTitle" style="margin-top:8px">담기는 내용</h2>
+    <ul class="checklist">
+      <li><b>3기관 문서 대조표</b> — AHPRA·NMBA / ANMAC / Home Affairs가 각각 요구하는 서류와 제출 형식</li>
+      <li><b>순서와 기한</b> — Self-check → Portfolio → MCQ → OSCE → 등록 → skills assessment → 비자. 공식 기한(180일·120일·60일 등) 포함</li>
+      <li><b>유효기간과 요청 시점</b> — COGS·CORS 3개월, ICHC 3개월, 영어시험 2년, 건강검진 12개월, ANMAC 결과서 2년</li>
+      <li><b>발송 주체 구분</b> — 기관 직송 vs 본인 업로드, 공증·번역 규칙(NAATI, 600dpi 원본 스캔)</li>
+      <li><b>기관별 영어 점수표</b> — AHPRA(2026-04-23 개정) · ANMAC Full · 비자 Competent 기준 차이</li>
+      <li><b>변경 예고</b> — ANMAC 명칭·수수료 개편(2027년 초), 새 점수표(2027-07-01), 학생비자 신청 규칙(2026-10-02~)</li>
+      <li>각 항목에 <b>공식 출처 링크와 확인일</b>을 붙여 정리합니다. 개인별 적합·가능성 판단은 담지 않습니다.</li>
+    </ul>
+  </section>
+
+  <!-- 사전 신청 폼 -->
+  <section class="card signup" id="waitlist" aria-labelledby="signupTitle">
+    <span class="pill green">사전 신청 · 무료</span>
+    <h2 id="signupTitle" style="margin-top:8px">출시되면 가장 먼저 알려드릴게요</h2>
+    <p class="lead">지금은 결제하지 않아요. 이메일과 지금 단계만 남기면 출시 소식과 체크리스트 안내를 보내드립니다. 광고는 보내지 않아요.</p>
+
+    <form id="signupForm" novalidate>
+      <div class="field">
+        <label class="flabel" for="signupEmail">이메일 주소</label>
+        <input id="signupEmail" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="stageSelect">지금 어느 단계인가요?</label>
+        <select id="stageSelect" name="stage" required>
+          <option value="" disabled selected>선택해 주세요</option>
+          <option value="PTE 준비 중">PTE 준비 중</option>
+          <option value="ANMAC / AHPRA 준비 중">ANMAC / AHPRA 준비 중</option>
+          <option value="호주 간호대학원 입학 예정">호주 간호대학원 입학 예정</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>출시되면 ₩29,000에 살 의향이 있나요?</legend>
+        <div class="radios">
+          <label class="radio">
+            <input type="radio" name="willing" value="₩29,000 출시 시 구매 의향 있음" required>
+            <span>₩29,000 출시 시 구매 의향 있음<small>1회 결제 · 구독 없음 · 결제는 출시 후에만</small></span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="willing" value="무료 안내만 받기">
+            <span>무료 안내만 받기<small>출시 소식과 무료 체크리스트만 받을게요</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="consent" for="agreePrivacy">
+        <input type="checkbox" id="agreePrivacy" name="agreePrivacy" required>
+        <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다. <em>수집 항목: 이메일 주소 · 목적: 체크팩 출시 안내 및 체크리스트 안내 · 보관: 출시 안내 완료 또는 삭제 요청 시까지 · 삭제 요청: iseonyeong81@gmail.com</em></span>
+      </label>
+
+      <button class="btn btn-gold" id="signupSend" type="submit">사전 신청하기</button>
+      <p class="hint" id="signupHint" aria-live="polite"></p>
+
+      <div class="privacy">
+        <dl>
+          <dt>수집 항목</dt><dd>이메일 주소, 현재 단계, 구매 의향 응답</dd>
+          <dt>수집·이용 목적</dt><dd>체크팩 출시 안내, 체크리스트·업데이트 안내</dd>
+          <dt>보관 기간</dt><dd>출시 안내 완료 또는 삭제 요청 시까지</dd>
+          <dt>제3자 제공</dt><dd>없음</dd>
+          <dt>국외 이전</dt><dd>신청 접수에 Google Forms / Google Sheets(미국 소재 Google LLC)를 사용하며, 입력 정보는 해당 서비스에 저장됩니다</dd>
+          <dt>동의 거부권</dt><dd>동의를 거부할 수 있으며, 거부 시 사전 신청이 불가합니다</dd>
+          <dt>삭제 요청</dt><dd><a href="mailto:iseonyeong81@gmail.com">iseonyeong81@gmail.com</a></dd>
+        </dl>
+      </div>
+    </form>
+
+    <div class="done-box" id="signupDone" hidden>
+      <b id="signupDoneTitle">신청을 보냈어요.</b>
+      <span id="signupDoneMsg"></span>
+      <div id="signupMailWrap" hidden>
+        <a class="mail-link" id="signupMailLink" href="#">메일로 보내기 (메일 앱이 안 열리면 여기를 눌러 주세요)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="srcTitle">
+    <h2 id="srcTitle">공식 확인처</h2>
+    <p class="lead" style="margin-bottom:6px">이 페이지의 수치는 아래 공식 페이지에서 2026-12-18에 확인했습니다. 신청 전에 한 번 더 확인하세요.</p>
+    <div class="official">
+      <a href="https://www.nursingmidwiferyboard.gov.au/Accreditation/IQNM" target="_blank" rel="noopener noreferrer">NMBA — IQNM 등록</a>
+      <a href="https://www.anmac.org.au/skilled-migrants" target="_blank" rel="noopener noreferrer">ANMAC — Skilled migrants</a>
+      <a href="https://immi.homeaffairs.gov.au" target="_blank" rel="noopener noreferrer">Department of Home Affairs</a>
+    </div>
+  </section>
+
+  <div class="disclaim" role="note">
+    <p><b>다시 한 번:</b> 개인별 비자·등록 가능성, 스트림 배정, 점수·초청 가능성은 판단해 드리지 않습니다. 그런 판단은 AHPRA·ANMAC·내무부 공식 안내나 MARA 등록 대행인·변호사에게 확인하세요.</p>
+    <p>이 페이지는 출시 전 수요 확인용이며, 게재된 수수료·점수·기한은 2026-12-18 확인 기준으로 이후 변경될 수 있습니다.</p>
+  </div>
+
+  <footer>
+    <div class="links">
+      <a href="../au-calculator/">호주 정착 계산기 모음</a>
+      <a href="../au-countdown/">호주 가는 날까지</a>
+    </div>
+    <p>© Sunny (써니) · 일반 정보 · 이민·법률 자문 아님</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ───────── 접수 설정 ─────────
+     출시 전에는 비어 있습니다. 공개 전에 전용 Google Form 응답 URL과 entry ID를 넣으면
+     자동으로 폼 전송(POST)으로 전환됩니다. 비어 있으면 메일 앱으로 신청서를 엽니다. */
+  var CHECKPACK_FORM = {
+    endpoint: "https://docs.google.com/forms/d/e/1FAIpQLSftalIlK93B-1lqpc2B2KIVsE1iJ0A7p3J1JTEUiMMs0fUczg/formResponse",
+    fields: {
+      email: "entry.1536104094",
+      stage: "entry.363554807",
+      willing: "entry.700234576",
+      consent: "entry.671893790"
+    }
+  };
+
+  var K_SIGNUP = "checkpack.signup.v1";
+  var el = function(id){ return document.getElementById(id); };
+
+  function readJSON(k, fb){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
+  function writeJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function emailLooksOK(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v); }
+  function hint(msg, kind){ var h = el("signupHint"); if(!h) return; h.textContent = msg || ""; h.className = "hint" + (kind ? " " + kind : ""); }
+
+  function srcParam(){
+    try{
+      var s = (new URLSearchParams(location.search).get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 32);
+      return s;
+    }catch(e){ return ""; }
+  }
+
+  function endpointReady(){
+    var f = CHECKPACK_FORM;
+    return !!(f.endpoint && f.fields.email && f.fields.stage && f.fields.willing && f.fields.consent);
+  }
+
+  function showDone(title, msg, mailHref){
+    el("signupForm").hidden = true;
+    el("signupDone").hidden = false;
+    el("signupDoneTitle").textContent = title;
+    el("signupDoneMsg").textContent = msg;
+    if(mailHref){
+      el("signupMailWrap").hidden = false;
+      el("signupMailLink").href = mailHref;
+    } else {
+      el("signupMailWrap").hidden = true;
+    }
+    el("signupDone").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+
+  function buildMailto(email, stage, willing, src){
+    var subject = "[3중 서류 체크팩 사전 신청] " + stage;
+    var body = [
+      "3중 서류 체크팩 사전 신청",
+      "",
+      "이메일: " + email,
+      "현재 단계: " + stage,
+      "구매 의향: " + willing,
+      "개인정보 수집·이용 동의: 동의합니다",
+      "유입: " + (src || "direct"),
+      "",
+      "보낸 날짜: " + new Date().toISOString().slice(0, 10)
+    ].join("\n");
+    return "mailto:iseonyeong81@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function onBufSubmit(e){
+    if(e) e.preventDefault();
+    var emailIn = el("signupEmail");
+    var email = (emailIn.value || "").trim();
+    var stage = el("stageSelect").value;
+    var picked = document.querySelector('input[name="willing"]:checked');
+    var willing = picked ? picked.value : "";
+    var priv = el("agreePrivacy").checked;
+
+    if(!email){ hint("이메일 주소를 적어 주세요.", "bad"); emailIn.focus(); return; }
+    if(!emailLooksOK(email)){ hint("이메일 주소를 다시 확인해 주세요. 예: name@example.com", "bad"); emailIn.focus(); return; }
+    if(!stage){ hint("지금 단계를 선택해 주세요.", "bad"); el("stageSelect").focus(); return; }
+    if(!willing){ hint("구매 의향을 하나 골라 주세요.", "bad"); return; }
+    if(!priv){ hint("개인정보 수집·이용 동의(필수)에 체크해 주세요.", "bad"); el("agreePrivacy").focus(); return; }
+
+    hint("", "");
+    var btn = el("signupSend");
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+
+    if(endpointReady()){
+      var body = new URLSearchParams();
+      body.append(CHECKPACK_FORM.fields.email, email);
+      body.append(CHECKPACK_FORM.fields.stage, stage);
+      body.append(CHECKPACK_FORM.fields.willing, willing);
+      body.append(CHECKPACK_FORM.fields.consent, "동의함");
+      fetch(CHECKPACK_FORM.endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: body.toString()
+      }).then(function(){
+        writeJSON(K_SIGNUP, {at:new Date().toISOString(), stage:stage, willing:willing, src:srcParam()});
+        showDone("사전 신청이 접수됐어요.",
+          "출시되면 " + email + " 로 체크팩 출시 소식과 체크리스트 안내를 보내드릴게요. 주소를 잘못 적었다면 iseonyeong81@gmail.com 으로 알려 주세요.");
+      }).catch(function(){
+        btn.disabled = false;
+        btn.textContent = "사전 신청하기";
+        hint("지금은 신청을 보내지 못했어요. 잠시 뒤 다시 시도하시거나 iseonyeong81@gmail.com 으로 보내 주세요.", "bad");
+      });
+      return;
+    }
+
+    /* 전용 접수 폼 연결 전: 메일 앱으로 신청서 열기 */
+    var href = buildMailto(email, stage, willing, srcParam());
+    writeJSON(K_SIGNUP, {at:new Date().toISOString(), stage:stage, willing:willing, src:srcParam(), via:"mailto"});
+    try{ window.location.href = href; }catch(err){}
+    showDone("메일 앱으로 신청서를 열었어요.",
+      "메일 앱에서 보내기를 누르면 접수돼요. 메일 앱이 열리지 않으면 아래 링크를 눌러 주세요.", href);
+  }
+
+  function init(){
+    var saved = readJSON(K_SIGNUP, null);
+    if(saved && saved.at){
+      showDone("이 브라우저에서는 이미 사전 신청을 시작했어요.",
+        "다시 받으려면 iseonyeong81@gmail.com 으로 알려 주세요.");
+    }
+    var f = el("signupForm");
+    if(f) f.addEventListener("submit", onBufSubmit);
+    /* 체크박스·라디오 변경 시 에러 문구 숨김 */
+    document.addEventListener("input", function(){ if(el("signupHint").textContent) hint("", ""); });
+  }
+
+  var y = document.getElementById("year");
+  init();
+})();
+</script>
+</body>
+</html>
