@@ -129,6 +129,7 @@ fieldset{border:0; margin:14px 0 0; padding:0; min-width:0}
   font-size:15px; font-weight:800; line-height:1; padding:0 18px; min-height:52px; width:100%;
   border-radius:var(--r-sm); border:1px solid transparent; cursor:pointer; margin-top:14px;
   transition:transform .12s ease, box-shadow .2s, background .2s, color .2s;
+  text-decoration:none; text-align:center;
 }
 .btn:active{transform:translateY(1px)}
 .btn-gold{background:linear-gradient(135deg,#E4BC5A,#C79A2E); color:#22190A; box-shadow:0 6px 16px rgba(199,154,46,.28)}
@@ -144,6 +145,10 @@ fieldset{border:0; margin:14px 0 0; padding:0; min-width:0}
 .done-box{border:1px solid var(--green); background:var(--green-lite); border-radius:12px; padding:14px 15px; margin:14px 0 0; font-size:13.5px; color:var(--ink); line-height:1.65}
 .done-box b{font-weight:800; display:block; margin-bottom:3px}
 .done-box .mail-link{display:inline-block; margin-top:8px; font-weight:800; color:var(--green); word-break:break-all}
+.done-box .btn{margin-top:12px}
+.preorder{border-color:var(--gold-line); background:linear-gradient(180deg,#FFF8E3,var(--white) 74%)}
+.preorder .btn{margin-top:12px}
+.preorder .hint a{color:var(--body); font-weight:700}
 
 /* official links */
 .official{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:6px}
@@ -174,15 +179,24 @@ footer .links a{color:var(--body); font-weight:700; text-decoration:none; border
     <h1>AHPRA · ANMAC · 비자,<br>같은 서류를 <em>세 번</em><br>준비하지 않게</h1>
     <p class="sub">한국 RN이 먼저 막히는 <b>서류 순서 · 유효기간 · 발송 주체</b>를 AHPRA·NMBA, ANMAC, Department of Home Affairs 공식 페이지로 대조해 정리한 <b>3중 서류 실수 방지 체크팩</b>. 출시 전 신청자에게 먼저 안내드려요.</p>
     <div class="meta-row">
-      <span class="mchip gold">예정가 <b>₩29,000</b> · 1회 결제 · 구독 없음</span>
+      <span class="mchip gold">사전예약가 <b>₩29,000</b> · 1회 결제 · 구독 없음</span>
       <span class="mchip">공식 대조 <b>2026-12-18</b></span>
-      <span class="mchip green">지금은 결제 없음</span>
+      <span class="mchip green">사전예약 결제 가능 · 미출시 100% 환불</span>
     </div>
   </header>
 
   <div class="disclaim" role="note">
     <p><b>공식 절차 안내용 · 비자 자문 아님.</b> 이 페이지와 체크팩은 공개된 공식 요건을 정리한 일반 정보입니다. 개인별 비자·등록 가능성 판단이나 이민·법률 자문이 아니며, 최종 요건·수수료는 각 기관 공식 페이지에서 확인해야 합니다.</p>
   </div>
+
+  <!-- 사전예약 결제 CTA -->
+  <section class="card preorder" id="preorder" aria-labelledby="preorderTitle">
+    <span class="pill">사전예약 결제 · ₩29,000</span>
+    <h2 id="preorderTitle" style="margin-top:8px">지금 사전예약하고, 출시되면 이메일로 받기</h2>
+    <p class="lead">2026-12-21 수요 판정 후 정식 출시해요. 출시되면 결제 시 입력하신 이메일로 체크팩 PDF를 보내드리고, 미출시로 확정되면 <b>2026-12-22까지 100% 전액 환불</b>해 드려요.</p>
+    <a class="btn btn-gold" id="preorderCta" href="https://litt.ly/economicfreedom/sale/gzJI4lw" target="_blank" rel="noopener">₩29,000 사전예약 결제하기 (미출시 100% 환불)</a>
+    <p class="hint">결제는 리틀리(litt.ly) 결제창에서 진행돼요 · 1회 결제 · 구독 없음 · 결제하시면 [사전예약 확인서] PDF를 바로 받아요.<br>무료 사전 신청만 원하시면 <a href="#waitlist">아래 무료 사전 신청</a>을 남겨 주세요.</p>
+  </section>
 
   <section class="card" aria-labelledby="shotsTitle">
     <span class="pill">화면 예시 3장</span>
@@ -234,7 +248,7 @@ footer .links a{color:var(--body); font-weight:700; text-decoration:none; border
   <section class="card signup" id="waitlist" aria-labelledby="signupTitle">
     <span class="pill green">사전 신청 · 무료</span>
     <h2 id="signupTitle" style="margin-top:8px">출시되면 가장 먼저 알려드릴게요</h2>
-    <p class="lead">지금은 결제하지 않아요. 이메일과 지금 단계만 남기면 출시 소식과 체크리스트 안내를 보내드립니다. 광고는 보내지 않아요.</p>
+    <p class="lead">무료 사전 신청은 결제 없이 이메일과 지금 단계만 남기는 방식이에요. 출시 소식과 체크리스트 안내를 보내드립니다. 광고는 보내지 않아요. ₩29,000 사전예약 결제는 <a href="#preorder">위 버튼</a>에서 리틀리 결제창으로 진행할 수 있어요.</p>
 
     <form id="signupForm" novalidate>
       <div class="field">
@@ -258,7 +272,7 @@ footer .links a{color:var(--body); font-weight:700; text-decoration:none; border
         <div class="radios">
           <label class="radio">
             <input type="radio" name="willing" value="₩29,000 출시 시 구매 의향 있음" required>
-            <span>₩29,000 출시 시 구매 의향 있음<small>1회 결제 · 구독 없음 · 결제는 출시 후에만</small></span>
+            <span>₩29,000 출시 시 구매 의향 있음<small>1회 결제 · 구독 없음 · 미출시 시 100% 환불</small></span>
           </label>
           <label class="radio">
             <input type="radio" name="willing" value="무료 안내만 받기">
@@ -294,6 +308,8 @@ footer .links a{color:var(--body); font-weight:700; text-decoration:none; border
       <div id="signupMailWrap" hidden>
         <a class="mail-link" id="signupMailLink" href="#">메일로 보내기 (메일 앱이 안 열리면 여기를 눌러 주세요)</a>
       </div>
+      <a class="btn btn-gold" id="signupPreorderCta" href="https://litt.ly/economicfreedom/sale/gzJI4lw" target="_blank" rel="noopener">₩29,000 사전예약 결제하기 (미출시 100% 환불)</a>
+      <p class="hint" style="margin-top:8px">지금 사전예약 결제하시면 [사전예약 확인서] PDF를 바로 받고, 미출시 확정 시 2026-12-22까지 100% 전액 환불받아요.</p>
     </div>
   </section>
 
@@ -309,7 +325,7 @@ footer .links a{color:var(--body); font-weight:700; text-decoration:none; border
 
   <div class="disclaim" role="note">
     <p><b>다시 한 번:</b> 개인별 비자·등록 가능성, 스트림 배정, 점수·초청 가능성은 판단해 드리지 않습니다. 그런 판단은 AHPRA·ANMAC·내무부 공식 안내나 MARA 등록 대행인·변호사에게 확인하세요.</p>
-    <p>이 페이지는 출시 전 수요 확인용이며, 게재된 수수료·점수·기한은 2026-12-18 확인 기준으로 이후 변경될 수 있습니다.</p>
+    <p>이 페이지는 출시 전 수요 확인용이며, 게재된 수수료·점수·기한은 2026-12-18 확인 기준으로 이후 변경될 수 있습니다. 사전예약 결제 후 미출시가 확정되면 2026-12-22까지 100% 전액 환불합니다.</p>
   </div>
 
   <footer>
